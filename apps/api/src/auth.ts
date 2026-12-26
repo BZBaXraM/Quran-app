@@ -1,20 +1,34 @@
+import { REFRESH_COOKIE } from "@oxu/shared";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { isAPIError } from "better-auth/api";
+import type { AccessTokens } from "./access-token";
 import * as authSchema from "./db/auth-schema";
 import type { Db } from "./db/client";
 import type { SendEmail } from "./email";
 import { describeError, logger } from "./logger";
-import { deleteVerifications } from "./modules/account/repo";
+import { deleteExpiredSessions, deleteVerifications } from "./modules/account/repo";
+import { firstToken, refreshTokens } from "./refresh-token";
 
-type AuthOptions = { db: Db; secret: string; baseUrl: string; sendEmail: SendEmail };
+/** Столько можно не заходить и остаться в аккаунте: каждое обновление токена продлевает срок. */
+const REFRESH_SECONDS = 30 * 24 * 60 * 60;
 
-export function createAuth({ db, secret, baseUrl, sendEmail }: AuthOptions) {
+type AuthOptions = {
+  db: Db;
+  secret: string;
+  baseUrl: string;
+  access: AccessTokens;
+  sendEmail: SendEmail;
+};
+
+export function createAuth({ db, secret, baseUrl, access, sendEmail }: AuthOptions) {
   return betterAuth({
     appName: "Oxu",
     baseURL: baseUrl,
     secret,
     database: drizzleAdapter(db, { provider: "pg", schema: authSchema, transaction: true }),
+    session: { expiresIn: REFRESH_SECONDS },
+    plugins: [refreshTokens(db, access)],
     emailAndPassword: {
       enabled: true,
       revokeSessionsOnPasswordReset: true,
@@ -42,7 +56,11 @@ export function createAuth({ db, secret, baseUrl, sendEmail }: AuthOptions) {
     databaseHooks: {
       session: {
         create: {
-          before: async (session) => ({ data: { ...session, ipAddress: null, userAgent: null } }),
+          before: async (session) => {
+            await deleteExpiredSessions(db, session.userId);
+            const token = firstToken();
+            return { data: { ...session, token, ipAddress: null, userAgent: null } };
+          },
         },
       },
     },
@@ -55,6 +73,8 @@ export function createAuth({ db, secret, baseUrl, sendEmail }: AuthOptions) {
       disableOriginCheck: false,
       disableCSRFCheck: false,
       useSecureCookies: baseUrl.startsWith("https://"),
+      cookiePrefix: "oxu",
+      cookies: { session_token: { name: REFRESH_COOKIE } },
       defaultCookieAttributes: { httpOnly: true, sameSite: "lax" },
     },
     // Подробности библиотеки не пишем: в них бывают email и параметры запросов.

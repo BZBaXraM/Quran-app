@@ -1,46 +1,56 @@
-import { fromNodeHeaders } from "better-auth/node";
+import { parseCookies } from "better-auth/cookies";
 import type { Request, RequestHandler, Response } from "express";
-import type { Auth } from "../auth";
+import type { AccessTokens } from "../access-token";
+import type { Db } from "../db/client";
+import { findLiveRole } from "../modules/account/repo";
 import { ApiError } from "./error";
 
-async function findUser(auth: Auth, req: Request) {
-  const session = await auth.api.getSession({
-    headers: fromNodeHeaders(req.headers),
-    // Продлевает сессию только /api/auth/get-session: он же обновляет срок cookie.
-    query: { disableRefresh: true },
-  });
-  return session?.user;
+/**
+ * Проверяет access-токен без обращения к базе. Если его нет, а refresh-токен есть, ответ
+ * TOKEN_EXPIRED просит клиента обновить токены и повторить запрос: молча считать такого ученика
+ * гостем нельзя.
+ */
+async function readToken(access: AccessTokens, req: Request) {
+  const cookies = parseCookies(req.headers.cookie ?? "");
+  const token = cookies.get(access.accessCookie);
+  const claims = token ? await access.verify(token) : null;
+  if (!claims && (token || cookies.has(access.refreshCookie))) {
+    throw new ApiError(401, "TOKEN_EXPIRED", "Access token expired");
+  }
+  return claims;
 }
 
-async function signIn(auth: Auth, req: Request, res: Response) {
-  const user = await findUser(auth, req);
-  if (!user) throw new ApiError(401, "UNAUTHORIZED", "Sign in required");
-  res.locals.userId = user.id;
+async function signIn(access: AccessTokens, req: Request, res: Response) {
+  const claims = await readToken(access, req);
+  if (!claims) throw new ApiError(401, "UNAUTHORIZED", "Sign in required");
+  res.locals.userId = claims.userId;
   res.set("Cache-Control", "no-store");
-  return user;
+  return claims;
 }
 
 /** Пропускает только вошедших. Личные ответы не кешируются. */
-export function requireUser(auth: Auth): RequestHandler {
+export function requireUser(access: AccessTokens): RequestHandler {
   return async (req, res, next) => {
-    await signIn(auth, req, res);
+    await signIn(access, req, res);
     next();
   };
 }
 
-/** Роль читается из базы при каждом запросе: снятая роль перестаёт действовать сразу. */
-export function requireAdmin(auth: Auth): RequestHandler {
+/** Роль и сессия читаются из базы при каждом запросе: снятая роль перестаёт действовать сразу. */
+export function requireAdmin(access: AccessTokens, db: Db): RequestHandler {
   return async (req, res, next) => {
-    const { role } = await signIn(auth, req, res);
+    const { sessionId } = await signIn(access, req, res);
+    const role = await findLiveRole(db, sessionId);
+    if (!role) throw new ApiError(401, "UNAUTHORIZED", "Session is closed");
     if (role !== "admin") throw new ApiError(403, "FORBIDDEN", "Admin role required");
     next();
   };
 }
 
 /** Гостя пропускает без userId: для адресов, где ученик видит больше гостя. */
-export function optionalUser(auth: Auth): RequestHandler {
+export function optionalUser(access: AccessTokens): RequestHandler {
   return async (req, res, next) => {
-    res.locals.userId = (await findUser(auth, req))?.id;
+    res.locals.userId = (await readToken(access, req))?.userId;
     res.set("Cache-Control", "no-store");
     next();
   };

@@ -1,3 +1,4 @@
+import { createAccessTokens } from "./access-token";
 import { createApp } from "./app";
 import { createAuth } from "./auth";
 import { createDb } from "./db/client";
@@ -9,15 +10,18 @@ import { createRevalidate } from "./revalidate";
 const env = parseEnv(process.env);
 const db = createDb(env.DATABASE_URL);
 
+const access = createAccessTokens(env.BETTER_AUTH_SECRET, env.BETTER_AUTH_URL);
 const auth = createAuth({
   db,
+  access,
   secret: env.BETTER_AUTH_SECRET,
   baseUrl: env.BETTER_AUTH_URL,
-  sendEmail: createEmailSender(env.SMTP_URL, env.EMAIL_FROM),
+  sendEmail: createEmailSender(env.RESEND_API_KEY, env.EMAIL_FROM),
 });
 const app = createApp({
   db,
   auth,
+  access,
   audioBaseUrl: env.AUDIO_BASE_URL,
   trustProxy: env.TRUST_PROXY,
   uploadDir: env.UPLOAD_DIR,

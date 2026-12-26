@@ -1,4 +1,5 @@
 import type { AddressInfo } from "node:net";
+import { createAccessTokens } from "../src/access-token";
 import { createApp } from "../src/app";
 import { createAuth } from "../src/auth";
 import { createDb } from "../src/db/client";
@@ -23,20 +24,26 @@ export async function startTestServer({
 } = {}) {
   const db = createDb(databaseUrl);
   const emails: Email[] = [];
+  const secret = "test-secret-test-secret-test-secret";
+  const access = createAccessTokens(secret, WEB_URL);
   const auth = createAuth({
     db,
-    secret: "test-secret-test-secret-test-secret",
+    access,
+    secret,
     baseUrl: WEB_URL,
     sendEmail: async (email) => {
       emails.push(email);
     },
   });
-  const server = createApp({ db, auth, audioBaseUrl, uploadDir, now, revalidate }).listen(0);
+  const server = createApp({ db, auth, access, audioBaseUrl, uploadDir, now, revalidate }).listen(
+    0,
+  );
   await new Promise((resolve) => server.once("listening", resolve));
   const { port } = server.address() as AddressInfo;
   const origin = `http://localhost:${port}`;
   return {
     db,
+    access,
     emails,
     origin,
     url: `${origin}/api/v1`,
@@ -56,6 +63,10 @@ export function createVisitor(server: TestServer) {
   return {
     get cookie() {
       return [...cookies].map(([name, value]) => `${name}=${value}`).join("; ");
+    },
+    /** Как в браузере через 15 минут: access-токен исчез, refresh-токен остался. */
+    expireAccess() {
+      cookies.delete(server.access.accessCookie);
     },
     copyCookies(cookie: string) {
       cookies = new Map(

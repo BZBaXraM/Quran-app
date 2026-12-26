@@ -2,10 +2,12 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import {
   bookmarksResponseSchema,
   DEFAULT_SETTINGS,
+  errorResponseSchema,
   readingPositionResponseSchema,
   settingsSchema,
 } from "@oxu/shared";
 import { eq, sql } from "drizzle-orm";
+import { createAccessTokens } from "../src/access-token";
 import { runMigrations } from "../src/db/migrate";
 import {
   cards,
@@ -72,15 +74,17 @@ describe("вход", () => {
     expect((await visitor.request("GET", "/api/v1/settings")).status).toBe(200);
   });
 
-  test("cookie сессии: httpOnly, sameSite=lax", async () => {
+  test("cookie обоих токенов: httpOnly, sameSite=lax", async () => {
     const res = await createVisitor(api).request("POST", "/api/auth/sign-up/email", {
       name: "Test",
       email: `${crypto.randomUUID()}@example.com`,
       password: "correct-password",
     });
-    const cookie = res.headers.getSetCookie().find((c) => c.includes("session_token"));
-    expect(cookie).toMatch(/HttpOnly/i);
-    expect(cookie).toMatch(/SameSite=Lax/i);
+    for (const name of [api.access.accessCookie, api.access.refreshCookie]) {
+      const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`));
+      expect(cookie).toMatch(/HttpOnly/i);
+      expect(cookie).toMatch(/SameSite=Lax/i);
+    }
   });
 
   test("роль нельзя выбрать при регистрации, её выдаёт только скрипт", async () => {
@@ -89,7 +93,8 @@ describe("вход", () => {
     const roles = await api.db.select({ role: user.role }).from(user).where(eq(user.role, "admin"));
     expect(roles).toHaveLength(0);
     const honest = await signedUp();
-    await honest.visitor.request("POST", "/api/auth/update-user", { role: "admin" });
+    const update = await honest.visitor.request("POST", "/api/auth/update-user", { role: "admin" });
+    expect(update.status).toBe(404);
     expect(await api.db.select().from(user).where(eq(user.role, "admin"))).toHaveLength(0);
     expect(await grantAdmin(api.db, honest.email.toUpperCase())).toBe(true);
     expect(await grantAdmin(api.db, `nobody-${email}`)).toBe(false);
@@ -111,6 +116,8 @@ describe("вход", () => {
     const body = { newPassword: "another-password", token };
     expect((await guest.request("POST", "/api/auth/reset-password", body)).status).toBe(200);
     expect((await guest.request("POST", "/api/auth/reset-password", body)).status).toBe(400);
+    visitor.expireAccess();
+    expect((await visitor.request("POST", "/api/auth/refresh")).status).toBe(401);
     expect((await visitor.request("GET", "/api/v1/settings")).status).toBe(401);
     const login = { email, password: "another-password" };
     expect((await guest.request("POST", "/api/auth/sign-in/email", login)).status).toBe(200);
@@ -160,17 +167,126 @@ test("описание ошибки базы не содержит личных 
   expect(described).not.toContain(id);
 });
 
-test("запрос к личным данным не продлевает сессию мимо cookie", async () => {
-  const { visitor, id } = await signedUp();
-  const expiresAt = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
-  await api.db.update(session).set({ expiresAt }).where(eq(session.userId, id));
-  await visitor.request("GET", "/api/v1/settings");
-  const stored = async () =>
-    (await api.db.select().from(session).where(eq(session.userId, id)))[0]?.expiresAt;
-  expect(await stored()).toEqual(expiresAt);
-  const res = await visitor.request("GET", "/api/auth/get-session");
-  expect((await stored())?.getTime()).toBeGreaterThan(expiresAt.getTime());
-  expect(res.headers.getSetCookie().join()).toContain("session_token");
+describe("токены", () => {
+  const settings = (visitor: Visitor) => visitor.request("GET", "/api/v1/settings");
+  const refresh = (visitor: Visitor) => visitor.request("POST", "/api/auth/refresh");
+  const codeOf = async (res: Response) => errorResponseSchema.parse(await res.json()).error.code;
+  const sessionOf = async (id: string) =>
+    (await api.db.select().from(session).where(eq(session.userId, id)))[0];
+  const cookiePart = (visitor: Visitor, name: string) =>
+    visitor.cookie.split("; ").find((c) => c.startsWith(`${name}=`)) ?? "";
+
+  test("access истёк: TOKEN_EXPIRED, обновление, снова 200; refresh-токен новый", async () => {
+    const { visitor, id } = await signedUp();
+    const before = await sessionOf(id);
+    visitor.expireAccess();
+    const expired = await settings(visitor);
+    expect(expired.status).toBe(401);
+    expect(await codeOf(expired)).toBe("TOKEN_EXPIRED");
+    expect((await refresh(visitor)).status).toBe(200);
+    expect((await settings(visitor)).status).toBe(200);
+    const after = await sessionOf(id);
+    expect(after?.id).toBe(before?.id as string);
+    expect(after?.token).not.toBe(before?.token as string);
+    expect(after?.expiresAt.getTime()).toBeGreaterThanOrEqual(before?.expiresAt.getTime() ?? 0);
+  });
+
+  test("в access-токене нет личных данных и refresh-токена", async () => {
+    const { visitor, id } = await signedUp();
+    const payload = cookiePart(visitor, api.access.accessCookie).split(".").at(-2) ?? "";
+    const claims = JSON.parse(Buffer.from(payload, "base64url").toString());
+    expect(Object.keys(claims).sort()).toEqual(["exp", "iat", "sid", "sub"]);
+    expect(claims.sub).toBe(id);
+    expect(claims.exp - claims.iat).toBe(15 * 60);
+  });
+
+  test("просроченный, испорченный и чужой JWT не принимаются", async () => {
+    const { id } = await signedUp();
+    const claims = { userId: id, sessionId: "s" };
+    const other = createAccessTokens("another-secret-another-secret-another", "http://localhost");
+    const unsigned = `${btoa('{"alg":"none"}')}.${btoa(`{"sub":"${id}","sid":"s"}`)}.`;
+    const tokens = [
+      await api.access.sign(claims, -1),
+      `${await api.access.sign(claims)}x`,
+      await other.sign(claims),
+      unsigned.replaceAll("=", ""),
+    ];
+    for (const token of tokens) {
+      const visitor = createVisitor(api);
+      visitor.copyCookies(`${api.access.accessCookie}=${token}`);
+      expect((await settings(visitor)).status).toBe(401);
+    }
+    const honest = createVisitor(api);
+    honest.copyCookies(`${api.access.accessCookie}=${await api.access.sign(claims)}`);
+    expect((await settings(honest)).status).toBe(200);
+  });
+
+  test("две вкладки обновляются одновременно: обе остаются в аккаунте", async () => {
+    const { visitor, id } = await signedUp();
+    visitor.expireAccess();
+    const tabs = [createVisitor(api), createVisitor(api), createVisitor(api)];
+    for (const tab of tabs) tab.copyCookies(visitor.cookie);
+    const statuses = await Promise.all(tabs.map(async (tab) => (await refresh(tab)).status));
+    expect(statuses).toEqual([200, 200, 200]);
+    for (const tab of tabs) expect((await settings(tab)).status).toBe(200);
+    const { token } = (await sessionOf(id)) ?? {};
+    const renewed = tabs.filter((tab) => tab.cookie.includes(encodeURIComponent(token ?? "?")));
+    expect(renewed).toHaveLength(1);
+  });
+
+  test.each([1, 2])("украденный старый токен после %d обновлений закрывает сессию", async (n) => {
+    const { visitor, id } = await signedUp();
+    const thief = createVisitor(api);
+    thief.copyCookies(cookiePart(visitor, api.access.refreshCookie));
+    for (let i = 0; i < n; i++) expect((await refresh(visitor)).status).toBe(200);
+    const rotatedAt = new Date(Date.now() - 2 * 60_000);
+    await api.db.update(session).set({ rotatedAt }).where(eq(session.userId, id));
+    expect((await refresh(thief)).status).toBe(401);
+    expect(thief.cookie).toBe("");
+    expect(await sessionOf(id)).toBeUndefined();
+    expect((await refresh(visitor)).status).toBe(401);
+  });
+
+  test("истёкший, испорченный и пустой refresh-токен: 401, дальше посетитель гость", async () => {
+    const { visitor, id } = await signedUp();
+    const forged = createVisitor(api);
+    forged.copyCookies(`${api.access.refreshCookie}=forged.token`);
+    expect((await refresh(forged)).status).toBe(401);
+    expect((await refresh(createVisitor(api))).status).toBe(401);
+
+    const expiresAt = new Date(Date.now() - 1000);
+    await api.db.update(session).set({ expiresAt }).where(eq(session.userId, id));
+    visitor.expireAccess();
+    expect((await visitor.request("GET", "/api/v1/session")).status).toBe(401);
+    expect((await refresh(visitor)).status).toBe(401);
+    const guest = await visitor.request("GET", "/api/v1/session");
+    expect(await guest.json()).toEqual({ user: null });
+  });
+
+  test("чужой сайт не может обновить токены", async () => {
+    const { visitor } = await signedUp();
+    const headers = { Origin: "https://evil.example" };
+    const res = await visitor.request("POST", "/api/auth/refresh", undefined, headers);
+    expect(res.status).toBe(403);
+  });
+
+  test("/session отдаёт только имя, email и роль", async () => {
+    const { visitor, email } = await signedUp();
+    const res = await visitor.request("GET", "/api/v1/session");
+    expect(await res.json()).toEqual({ user: { name: "Test", email, role: "user" } });
+    expect(res.headers.get("cache-control")).toBe("no-store");
+  });
+
+  test("админ после выхода теряет доступ сразу, даже с живым access-токеном", async () => {
+    const { visitor, email } = await signedUp();
+    await grantAdmin(api.db, email);
+    const copy = createVisitor(api);
+    copy.copyCookies(visitor.cookie);
+    expect((await copy.request("GET", "/api/v1/admin/lessons")).status).toBe(200);
+    await visitor.request("POST", "/api/auth/sign-out", {});
+    expect(visitor.cookie).toBe("");
+    expect((await copy.request("GET", "/api/v1/admin/lessons")).status).toBe(401);
+  });
 });
 
 describe("личные данные", () => {
@@ -323,9 +439,14 @@ describe("удаление аккаунта", () => {
     const { cookie } = visitor;
     const right = { password: "correct-password" };
     expect((await visitor.request("DELETE", "/api/v1/account", right)).status).toBe(204);
-    expect(visitor.cookie).not.toContain("session_token");
+    expect(visitor.cookie).toBe("");
+    // Сохранённая копия cookie: access-токен ещё жив, но записать от имени удалённого нельзя.
     visitor.copyCookies(cookie);
-    expect((await visitor.request("GET", "/api/v1/settings")).status).toBe(401);
+    const late = await visitor.request("PATCH", "/api/v1/settings", { theme: "light" });
+    expect(late.status).toBe(401);
+    expect((await visitor.request("DELETE", "/api/v1/account", right)).status).toBe(401);
+    visitor.expireAccess();
+    expect((await visitor.request("POST", "/api/auth/refresh")).status).toBe(401);
 
     expect(Object.values(await rowsOf(id)).every((n) => n === 0)).toBe(true);
     expect(await api.db.select().from(user).where(eq(user.id, id))).toHaveLength(0);

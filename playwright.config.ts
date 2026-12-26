@@ -30,6 +30,8 @@ export default defineConfig({
         API_PORT: "4010",
         BETTER_AUTH_URL: WEB_URL,
         REVALIDATE_SECRET,
+        // Письма тестов никуда не уходят, даже если ключ задан в окружении.
+        RESEND_API_KEY: "",
         AUDIO_BASE_URL: `${WEB_URL}/e2e-audio`,
       },
     },
@@ -39,7 +41,7 @@ export default defineConfig({
       cwd: "apps/web",
       url: WEB_URL,
       timeout: 120_000,
-      env: { API_INTERNAL_URL: API_URL, REVALIDATE_SECRET },
+      env: { API_INTERNAL_URL: API_URL, BETTER_AUTH_URL: WEB_URL, REVALIDATE_SECRET },
     },
   ],
 });

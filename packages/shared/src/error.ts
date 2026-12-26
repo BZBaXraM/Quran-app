@@ -3,6 +3,7 @@ import { z } from "zod";
 export const errorCodeSchema = z.enum([
   "VALIDATION",
   "UNAUTHORIZED",
+  "TOKEN_EXPIRED",
   "FORBIDDEN",
   "LESSON_LOCKED",
   "NOT_FOUND",

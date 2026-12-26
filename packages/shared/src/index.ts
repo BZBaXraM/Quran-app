@@ -1,5 +1,6 @@
 export * from "./admin";
 export * from "./app";
+export * from "./auth";
 export * from "./course";
 export * from "./default-settings";
 export * from "./error";

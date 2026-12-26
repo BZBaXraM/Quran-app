@@ -9,6 +9,9 @@ const DEV_AUDIO_BASE_URL = "https://www.everyayah.com/data";
 
 const DEV_AUTH_SECRET = "oxu-development-only-secret-do-not-deploy";
 
+// С этого адреса Resend пишет без своего домена, но только на почту владельца ключа.
+const DEV_EMAIL_FROM = "Oxu <onboarding@resend.dev>";
+
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
 
 const envSchema = z
@@ -23,7 +26,7 @@ const envSchema = z
     /** Адрес Next.js внутри сети. По умолчанию публичный. */
     WEB_INTERNAL_URL: z.url().optional(),
     UPLOAD_DIR: z.string().default("./uploads"),
-    SMTP_URL: z.url().optional(),
+    RESEND_API_KEY: z.string().optional(),
     EMAIL_FROM: z.string().optional(),
     /** Адреса прокси перед API: по ним Express находит настоящий IP посетителя. */
     TRUST_PROXY: z.string().default("loopback"),
@@ -34,7 +37,8 @@ const envSchema = z
       "DATABASE_URL",
       "BETTER_AUTH_SECRET",
       "REVALIDATE_SECRET",
-      "SMTP_URL",
+      "RESEND_API_KEY",
+      "EMAIL_FROM",
     ] as const) {
       if (!env[key]) {
         ctx.addIssue({
@@ -51,7 +55,7 @@ const envSchema = z
     BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET ?? DEV_AUTH_SECRET,
     REVALIDATE_SECRET: env.REVALIDATE_SECRET ?? DEV_REVALIDATE_SECRET,
     WEB_INTERNAL_URL: env.WEB_INTERNAL_URL ?? env.BETTER_AUTH_URL,
-    EMAIL_FROM: env.EMAIL_FROM ?? `Oxu <no-reply@${new URL(env.BETTER_AUTH_URL).hostname}>`,
+    EMAIL_FROM: env.EMAIL_FROM ?? DEV_EMAIL_FROM,
     AUDIO_BASE_URL:
       env.AUDIO_BASE_URL ?? (env.NODE_ENV === "development" ? DEV_AUDIO_BASE_URL : undefined),
   }));

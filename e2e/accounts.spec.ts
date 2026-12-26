@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { ACCESS_COOKIE, REFRESH_COOKIE } from "../packages/shared/src/auth";
 import { deleteAccount, PASSWORD, signUp, useOwnIp } from "./account";
 
 const LIMITED = "Həddindən çox cəhd";
@@ -145,4 +146,47 @@ test("формы: ошибки, сброс пароля, чужой адрес �
     if (await page.getByText(LIMITED).isVisible()) break;
   }
   await expect(page.getByText(LIMITED)).toBeVisible();
+});
+
+test("access-токен истёк: сервер и браузер обновляют его сами, без нового входа", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/qeydiyyat?next=/panel");
+  await signUp(page);
+  const cookies = async () =>
+    Object.fromEntries((await context.cookies()).map(({ name, value }) => [name, value]));
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(page).toHaveURL("/panel");
+  const title = await heading.innerText();
+
+  // Страница, собранная на сервере: токены меняет proxy.ts.
+  const first = await cookies();
+  await context.clearCookies({ name: ACCESS_COOKIE });
+  await page.reload();
+  await expect(heading).toHaveText(title);
+  const second = await cookies();
+  expect(second[ACCESS_COOKIE]).toBeTruthy();
+  expect(second[REFRESH_COOKIE]).not.toBe(first[REFRESH_COOKIE]);
+
+  // Статическая страница: токены меняет браузер, один раз на все запросы.
+  // Фоновая подгрузка ссылок идёт через proxy.ts и могла бы обновить их раньше.
+  await page.route(/[?&]_rsc=/, (route) => route.abort());
+  await context.clearCookies({ name: ACCESS_COOKIE });
+  let refreshes = 0;
+  page.on("request", (req) => {
+    if (req.url().endsWith("/api/auth/refresh")) refreshes++;
+  });
+  await page.goto("/quran/1");
+  const put = saved(page, "PUT", "/bookmarks/");
+  await expect(async () => {
+    await bookmark(page, 3).click({ timeout: 1000 });
+    await expect(bookmark(page, 3)).toHaveAttribute("aria-pressed", "true", { timeout: 2000 });
+  }).toPass();
+  expect((await put).status()).toBe(204);
+  expect(refreshes).toBe(1);
+  await page.unroute(/[?&]_rsc=/);
+
+  await deleteAccount(page);
+  expect(await cookies()).not.toHaveProperty([REFRESH_COOKIE]);
 });

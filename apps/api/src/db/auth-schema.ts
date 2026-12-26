@@ -1,4 +1,6 @@
-// Создано генератором Better Auth (bunx auth generate), затем времена заменены на timestamptz.
+// Создано генератором Better Auth (bunx auth generate), затем времена заменены на timestamptz,
+// а в session добавлены поля для смены refresh-токена.
+import { sql } from "drizzle-orm";
 import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
@@ -22,7 +24,10 @@ export const session = pgTable(
   {
     id: text("id").primaryKey(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    /** Refresh-токен вида «семья.случайная часть», см. refresh-token.ts. */
     token: text("token").notNull().unique(),
+    previousToken: text("previous_token"),
+    rotatedAt: timestamp("rotated_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .$onUpdate(() => new Date())
@@ -33,7 +38,10 @@ export const session = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
-  (table) => [index("session_userId_idx").on(table.userId)],
+  (table) => [
+    index("session_userId_idx").on(table.userId),
+    index("session_family_idx").on(sql`split_part(${table.token}, '.', 1)`),
+  ],
 );
 
 export const account = pgTable(

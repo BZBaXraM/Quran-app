@@ -23,8 +23,17 @@ function isClientError(err: unknown): boolean {
   return typeof err.status === "number" && err.status >= 400 && err.status < 500;
 }
 
+/** Аккаунт удалён, а access-токен ещё действует: запись о таком ученике база не примет. */
+function isDeletedUser(err: unknown): boolean {
+  const cause = err instanceof Error ? err.cause : undefined;
+  if (!(cause instanceof Error) || !("code" in cause) || !("constraint_name" in cause))
+    return false;
+  return cause.code === "23503" && String(cause.constraint_name).endsWith("_user_id_user_id_fk");
+}
+
 function toApiError(err: unknown): ApiError {
   if (err instanceof ApiError) return err;
+  if (isDeletedUser(err)) return new ApiError(401, "UNAUTHORIZED", "Account does not exist");
   if (isClientError(err)) return new ApiError(400, "VALIDATION", "Malformed request");
   return new ApiError(500, "INTERNAL", "Internal server error");
 }

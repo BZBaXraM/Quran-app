@@ -172,6 +172,7 @@
     "NETWORK": "Serverə qoşulmaq alınmadı. İnternet bağlantısını yoxlayın.",
     "RATE_LIMITED": "Həddindən çox cəhd. Bir az sonra yenidən yoxlayın.",
     "UNAUTHORIZED": "Əvvəlcə daxil olun.",
+    "TOKEN_EXPIRED": "Əvvəlcə daxil olun.",
     "FORBIDDEN": "Şifrə yanlışdır.",
     "VALIDATION": "Məlumat düzgün deyil.",
     "NOT_FOUND": "Tapılmadı.",

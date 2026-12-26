@@ -20,6 +20,29 @@ const errorDetails = (body: unknown) =>
 
 type Options = { body?: unknown; keepalive?: boolean };
 
+async function send(path: string, init: RequestInit) {
+  const res = await fetch(`/api${path}`, init).catch(() => {
+    throw new ClientError(0, "NETWORK");
+  });
+  const data: unknown = res.status === 204 ? undefined : await res.json().catch(() => null);
+  return { res, data };
+}
+
+let refreshing: Promise<unknown> | undefined;
+
+/**
+ * Обновляет токены один раз на все запросы, которые ждут. Неудача не ошибка: сервер сотрёт cookie,
+ * и повторный запрос ответит уже как гостю.
+ */
+function refreshTokens() {
+  refreshing ??= send("/auth/refresh", { method: "POST" })
+    .catch(() => undefined)
+    .finally(() => {
+      refreshing = undefined;
+    });
+  return refreshing;
+}
+
 export async function request<T = void>(
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
@@ -31,10 +54,11 @@ export async function request<T = void>(
     init.body = JSON.stringify(body);
     init.headers = { "Content-Type": "application/json" };
   }
-  const res = await fetch(`/api${path}`, init).catch(() => {
-    throw new ClientError(0, "NETWORK");
-  });
-  const data: unknown = res.status === 204 ? undefined : await res.json().catch(() => null);
+  let { res, data } = await send(path, init);
+  if (res.status === 401 && errorCode(data) === "TOKEN_EXPIRED") {
+    await refreshTokens();
+    ({ res, data } = await send(path, init));
+  }
   if (!res.ok) throw new ClientError(res.status, errorCode(data), errorDetails(data));
   return data as T;
 }

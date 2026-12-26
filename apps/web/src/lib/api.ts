@@ -11,6 +11,7 @@ import {
   letterListResponseSchema,
   placementResponseSchema,
   type SurahResponse,
+  sessionResponseSchema,
   surahListResponseSchema,
   surahResponseSchema,
 } from "@oxu/shared";
@@ -56,13 +57,10 @@ async function getPersonal<T extends z.ZodType>(path: string, schema: T) {
   return { status: "ok" as const, data: schema.parse(await res.json()) as z.output<T> };
 }
 
-/** Вошёл ли посетитель. disableRefresh: новую cookie отсюда до браузера не донести. */
+/** Вошёл ли посетитель. Если API не ответил, показываем страницу для гостя. */
 export async function hasSession(): Promise<boolean> {
-  const cookie = (await headers()).get("cookie") ?? "";
-  if (!cookie.includes("session_token")) return false;
-  const url = `${API_URL}/api/auth/get-session?disableRefresh=true`;
-  const res = await fetch(url, { headers: { cookie }, cache: "no-store" }).catch(() => null);
-  return res?.ok ? (await res.json()) !== null : false;
+  const session = await getPersonal("/session", sessionResponseSchema).catch(() => null);
+  return session?.status === "ok" && session.data.user !== null;
 }
 
 export const fetchDashboard = () => getPersonal("/dashboard", dashboardResponseSchema);

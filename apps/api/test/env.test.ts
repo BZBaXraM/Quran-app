@@ -6,7 +6,8 @@ const production = {
   DATABASE_URL: "postgres://u:p@db:5432/oxu",
   BETTER_AUTH_SECRET: "x".repeat(32),
   REVALIDATE_SECRET: "y".repeat(16),
-  SMTP_URL: "smtp://mail:25",
+  RESEND_API_KEY: "re_test",
+  EMAIL_FROM: "Oxu <no-reply@example.com>",
 };
 
 describe("parseEnv", () => {
@@ -22,19 +23,22 @@ describe("parseEnv", () => {
   });
 
   test("пустая строка считается незаданной", () => {
-    expect(parseEnv({ BETTER_AUTH_SECRET: "", SMTP_URL: "" }).SMTP_URL).toBeUndefined();
+    expect(parseEnv({ BETTER_AUTH_SECRET: "", RESEND_API_KEY: "" }).RESEND_API_KEY).toBeUndefined();
   });
 
   test("принимает полный набор для продакшена", () => {
     expect(parseEnv(production).NODE_ENV).toBe("production");
   });
 
-  test.each(["DATABASE_URL", "BETTER_AUTH_SECRET", "REVALIDATE_SECRET", "SMTP_URL"])(
-    "в продакшене требует %s",
-    (key) => {
-      expect(() => parseEnv({ ...production, [key]: "" })).toThrow(key);
-    },
-  );
+  test.each([
+    "DATABASE_URL",
+    "BETTER_AUTH_SECRET",
+    "REVALIDATE_SECRET",
+    "RESEND_API_KEY",
+    "EMAIL_FROM",
+  ])("в продакшене требует %s", (key) => {
+    expect(() => parseEnv({ ...production, [key]: "" })).toThrow(key);
+  });
 
   test("называет неверную переменную, но не печатает её значение", () => {
     let message = "";

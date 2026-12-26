@@ -40,7 +40,7 @@ cd apps/api && bun test -t "health"        # тесты по имени
 
 Тесты API запускай из `apps/api`: там `bunfig.toml` переключает их на базу `oxu_test`.
 
-Роль админа: `bun run admin:grant <email>`. Без `SMTP_URL` письма (ссылка на сброс пароля) выводятся в лог API.
+Роль админа: `bun run admin:grant <email>`. Без `RESEND_API_KEY` письма (ссылка на сброс пароля) выводятся в лог API.
 
 `bun run e2e` сам собирает web и поднимает серверы на портах 4010 и 3010, данные берёт из базы разработки. Тест, который регистрирует ученика, сам удаляет его и берёт свой IP через `useOwnIp`, иначе упрётся в лимит входа. Один тест: `bunx playwright test -g "басмала" --project=360`. Аудио в тестах заменено тишиной.
 
@@ -57,6 +57,7 @@ cd apps/api && bun test -t "health"        # тесты по имени
 - **Путь запроса.** Браузер ходит только на домен Next.js, `rewrites` передаёт `/api/*` в Express, поэтому CORS не нужен. Серверные компоненты обращаются к Express по `API_INTERNAL_URL` и сами передают cookie.
 - **Окружение.** Один `.env` в корне, для разработки не обязателен. API проверяет его в `src/env.ts`, web загружает в `next.config.ts`. Адрес из `API_INTERNAL_URL` записывается в сборку Next.js.
 - **Better Auth** подключается до `express.json()`, иначе тело запроса уже прочитано. Таблицы лежат в `src/db/auth-schema.ts`. При `NODE_ENV=test` библиотека сама ослабляет проверки, поэтому они заданы явно в `src/auth.ts`.
+- **Токены.** Access: JWT на 15 минут (`src/access-token.ts`), проверяется без базы. Refresh: токен сессии Better Auth, меняется при каждом `POST /api/auth/refresh` (`src/refresh-token.ts`), повтор старого закрывает сессию. На `TOKEN_EXPIRED` браузер обновляет токены сам (`apps/web/src/lib/client.ts`), для серверных страниц это делает `apps/web/src/proxy.ts`: новую страницу с личными данными добавь в его `matcher`. Новый адрес Better Auth надо открыть в `AUTH_PATHS`.
 - **Личные данные.** В API: `requireUser` на маршруте и `userIdOf(res)`, других источников `userId` нет. Новая таблица ученика ссылается на `user.id` с `onDelete: "cascade"`: тест удаления аккаунта находит такие таблицы сам и требует добавить в него строку. В браузере: `useSession()` и TanStack Query; `useQuery(sessionQuery)` напрямую не вызывай, будет ошибка гидратации.
 - **Экран чтения** (`apps/web/src/features/quran`). Аяты отрисованы на сервере, `Reader` ловит нажатия по `data-word` и `data-play`, `usePlayer` подсвечивает слово атрибутом в DOM. Не превращай слова в клиентские компоненты: в суре 2 их больше 6000.
 - **Кеш.** Страницы сур статические, личные данные догружаются на клиенте. После правки в админке API (`src/revalidate.ts`) вызывает `/internal/revalidate` в Next.js с `REVALIDATE_SECRET` и сбрасывает кеш суры.

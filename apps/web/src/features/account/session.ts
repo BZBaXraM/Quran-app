@@ -1,14 +1,18 @@
+import type { SessionResponse } from "@oxu/shared";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useSyncExternalStore } from "react";
 import { resetSettings } from "@/features/settings/store";
 import { request } from "@/lib/client";
 
-type Session = { user: { name: string; email: string; role: "user" | "admin" } };
+type Session = { user: NonNullable<SessionResponse["user"]> };
 
 /** null у гостя. Cookie сессии браузеру не видна, поэтому спрашиваем сервер. */
 export const sessionQuery = queryOptions({
   queryKey: ["session"],
-  queryFn: () => request<Session | null>("GET", "/auth/get-session"),
+  queryFn: async (): Promise<Session | null> => {
+    const { user } = await request<SessionResponse>("GET", "/v1/session");
+    return user && { user };
+  },
   staleTime: 5 * 60_000,
 });
 
