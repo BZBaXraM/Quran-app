@@ -9,18 +9,21 @@
       "intro": [
         {
           "title": "Sükunlu nun",
-          "text": "Sükunlu nundan sonra gələn hərf onun necə oxunacağını müəyyən edir. Dörd qayda var. Onlar yalnız sözlər dayanmadan, bitişik oxunanda işləyir.",
+          "text": "Sükunlu nundan sonra gələn hərf onun necə oxunacağını müəyyən edir. Dörd qayda var. Həmin hərf eyni sözün içində də, növbəti sözün əvvəlində də ola bilər. İki söz arasında qayda yalnız dayanmadan, bitişik oxuyanda işləyir.",
           "examples": []
         },
         {
           "title": "İzhar və idğam",
-          "text": "İzhar: həmzə, hə, ʿəyn, ḥa, ğəyn və xa hərflərindən əvvəl «n» aydın oxunur, nunun üstündə sükun yazılır. İdğam: yə, nun, mim və vavdan əvvəl «n» növbəti hərfə qarışır və burunda uzadılır, lam və radan əvvəl isə tamamilə itir.",
+          "text": "İzhar: həmzə, hə, ʿəyn, ḥa, ğəyn və xa hərflərindən əvvəl «n» aydın oxunur, nunun üstündə sükun yazılır. İdğam: yə, nun, mim və vavdan əvvəl «n» növbəti hərfə qarışır və burunda uzadılır, lam və radan əvvəl isə tamamilə itir. İdğam yalnız iki söz arasında olur: bir sözün içində yə və vavdan əvvəl «n» aydın oxunur.",
           "examples": [
             {
               "word": "5:110:59-60"
             },
             {
               "word": "2:90:17-18"
+            },
+            {
+              "word": "2:85:38"
             }
           ]
         },
