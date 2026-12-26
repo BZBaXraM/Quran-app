@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { ACCESS_COOKIE, REFRESH_COOKIE } from "../packages/shared/src/auth";
-import { deleteAccount, PASSWORD, signUp, useOwnIp } from "./account";
+import { confirmLink, deleteAccount, PASSWORD, signUp, useOwnIp } from "./account";
 
 const LIMITED = "Həddindən çox cəhd";
 
@@ -189,4 +189,39 @@ test("access-токен истёк: сервер и браузер обновл�
 
   await deleteAccount(page);
   expect(await cookies()).not.toHaveProperty([REFRESH_COOKIE]);
+});
+
+test("email не подтверждён: вход закрыт, письмо можно запросить снова; пароль можно показать", async ({
+  page,
+}) => {
+  await page.goto("/qeydiyyat");
+  const email = `e2e-${crypto.randomUUID()}@example.com`;
+  await page.getByLabel("Ad", { exact: true }).fill("Test");
+  await page.getByLabel("Email").fill(email);
+  const password = page.getByLabel("Yeni şifrə");
+  await password.fill(PASSWORD);
+  await expect(password).toHaveAttribute("type", "password");
+  const toggle = page.getByRole("button", { name: "Simvolları göstər" });
+  await toggle.click();
+  await expect(password).toHaveAttribute("type", "text");
+  await expect(password).toHaveValue(PASSWORD);
+  await toggle.click();
+  await expect(password).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Qeydiyyatdan keç" }).click();
+  await expect(page.getByText("məktub göndərdik")).toBeVisible();
+
+  await page.goto("/giris");
+  await signIn(page, email);
+  await expect(page.getByText("məktub göndərdik")).toBeVisible();
+  await page.getByRole("button", { name: "Yenidən göndər" }).click();
+  await expect(page.getByText("Məktub yenidən göndərildi")).toBeVisible();
+
+  const confirm = page.getByRole("button", { name: "Emaili təsdiqlə" });
+  await page.goto(confirmLink(email, "/panel", -10));
+  await confirm.click();
+  await expect(page.getByText("Keçid köhnəlib və ya")).toBeVisible();
+  await page.goto(confirmLink(email, "/kurs"));
+  await confirm.click();
+  await expect(page).toHaveURL("/kurs");
+  await deleteAccount(page);
 });

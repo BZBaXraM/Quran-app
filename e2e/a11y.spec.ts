@@ -45,6 +45,7 @@ for (const colorScheme of ["light", "dark"] as const) {
         "/giris",
         "/qeydiyyat",
         "/sifre-berpa",
+        "/email-tesdiq?token=x",
         "/parametrler",
         "/haqqinda",
       ]);

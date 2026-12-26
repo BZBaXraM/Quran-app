@@ -57,6 +57,11 @@ export async function startTestServer({
 
 export type TestServer = Awaited<ReturnType<typeof startTestServer>>;
 
+export function confirmToken(server: TestServer, email: string) {
+  const letter = server.emails.findLast((e) => e.to === email && e.text.includes("email-tesdiq"));
+  return letter?.text.match(/email-tesdiq\?token=([^\s&]+)/)?.[1];
+}
+
 /** Посетитель со своими cookie. */
 export function createVisitor(server: TestServer) {
   let cookies = new Map<string, string>();
@@ -100,6 +105,9 @@ export function createVisitor(server: TestServer) {
       const email = `${crypto.randomUUID()}@example.com`;
       const body = { name: "Test", email, password: "correct-password", ...extra };
       const res = await this.request("POST", "/api/auth/sign-up/email", body);
+      // Подтверждаем ссылкой из письма, как ученик. Без письма (регистрация отклонена) входа нет.
+      const token = confirmToken(server, email);
+      if (token) await this.request("GET", `/api/auth/verify-email?token=${token}`);
       return { email, status: res.status };
     },
   };

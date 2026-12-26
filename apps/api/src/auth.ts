@@ -31,6 +31,16 @@ export function createAuth({ db, secret, baseUrl, access, sendEmail }: AuthOptio
     plugins: [refreshTokens(db, access)],
     emailAndPassword: {
       enabled: true,
+      requireEmailVerification: true,
+      // В ответе занятый адрес не виден, о нём узнаёт только владелец. Ссылку подтверждения здесь
+      // слать нельзя: аккаунт с его адресом мог создать чужой, со своим паролем.
+      onExistingUserSignUp: async ({ user }) => {
+        void sendEmail({
+          to: user.email,
+          subject: "Oxu: hesabınız artıq var",
+          text: `Bu email ilə hesab artıq var. Daxil olun:\n${baseUrl}/giris\n\nŞifrəni unutmusunuzsa:\n${baseUrl}/sifre-berpa\n\nQeydiyyatdan siz keçməmisinizsə, məktuba fikir verməyin.`,
+        });
+      },
       revokeSessionsOnPasswordReset: true,
       // Без await: иначе по времени ответа видно, есть ли такой email.
       sendResetPassword: async ({ user, token }) => {
@@ -38,6 +48,26 @@ export function createAuth({ db, secret, baseUrl, access, sendEmail }: AuthOptio
           to: user.email,
           subject: "Oxu: şifrənin bərpası",
           text: `Yeni şifrə təyin etmək üçün keçidi açın:\n${baseUrl}/sifre-berpa?token=${token}\n\nKeçid 1 saat etibarlıdır. Bunu siz istəməmisinizsə, məktuba fikir verməyin.`,
+        });
+      },
+    },
+    emailVerification: {
+      sendOnSignUp: true,
+      sendOnSignIn: true,
+      autoSignInAfterVerification: true,
+      expiresIn: 60 * 60,
+      // Без await, как и сброс пароля.
+      sendVerificationEmail: async ({ user, url, token }) => {
+        // Из адреса возврата берём только next: страница подтверждения всегда наша.
+        const callback = new URL(new URL(url).searchParams.get("callbackURL") ?? "/", baseUrl);
+        const link = new URL("/email-tesdiq", baseUrl);
+        link.searchParams.set("token", token);
+        const next = callback.searchParams.get("next");
+        if (next) link.searchParams.set("next", next);
+        void sendEmail({
+          to: user.email,
+          subject: "Oxu: emaili təsdiqləyin",
+          text: `Hesabı açmaq üçün keçidi açın və emaili təsdiqləyin:\n${link}\n\nKeçid 1 saat etibarlıdır. Qeydiyyatdan siz keçməmisinizsə, məktuba fikir verməyin.`,
         });
       },
     },

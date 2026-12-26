@@ -25,7 +25,7 @@ import { seedLessons } from "../src/modules/lessons/seed";
 import { seedLetters } from "../src/modules/letters/service";
 import { buildTranslit, importQuran } from "../src/modules/quran/import/service";
 import { newCard } from "../src/modules/reviews/schedule";
-import { createVisitor, startTestServer, type TestServer } from "./server";
+import { confirmToken, createVisitor, startTestServer, type TestServer } from "./server";
 
 let api: TestServer;
 beforeAll(async () => {
@@ -75,11 +75,9 @@ describe("вход", () => {
   });
 
   test("cookie обоих токенов: httpOnly, sameSite=lax", async () => {
-    const res = await createVisitor(api).request("POST", "/api/auth/sign-up/email", {
-      name: "Test",
-      email: `${crypto.randomUUID()}@example.com`,
-      password: "correct-password",
-    });
+    const { email } = await signedUp();
+    const body = { email, password: "correct-password" };
+    const res = await createVisitor(api).request("POST", "/api/auth/sign-in/email", body);
     for (const name of [api.access.accessCookie, api.access.refreshCookie]) {
       const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`));
       expect(cookie).toMatch(/HttpOnly/i);
@@ -165,6 +163,104 @@ test("описание ошибки базы не содержит личных 
   expect(described).toContain("23505");
   expect(described).not.toContain(email);
   expect(described).not.toContain(id);
+});
+
+describe("подтверждение email", () => {
+  const PASSWORD = "correct-password";
+  async function unconfirmed(callbackURL?: string) {
+    const visitor = createVisitor(api);
+    const email = `${crypto.randomUUID()}@example.com`;
+    const body = { name: "Test", email, password: PASSWORD, callbackURL };
+    const res = await visitor.request("POST", "/api/auth/sign-up/email", body);
+    return { visitor, email, res };
+  }
+  const signIn = (visitor: Visitor, email: string) =>
+    visitor.request("POST", "/api/auth/sign-in/email", { email, password: PASSWORD });
+  const verify = (visitor: Visitor, token = "") =>
+    visitor.request("GET", `/api/auth/verify-email?token=${token}`);
+  const lettersTo = (email: string) => api.emails.filter((e) => e.to === email);
+
+  test("до подтверждения входа нет, вход присылает новое письмо", async () => {
+    const { visitor, email, res } = await unconfirmed();
+    expect(res.status).toBe(200);
+    expect(visitor.cookie).toBe("");
+    const denied = await signIn(visitor, email);
+    expect(denied.status).toBe(403);
+    expect(await denied.json()).toMatchObject({ code: "EMAIL_NOT_VERIFIED" });
+    expect(visitor.cookie).toBe("");
+    expect(lettersTo(email)).toHaveLength(2);
+  });
+
+  test("ссылка из письма впускает в аккаунт, но только один раз", async () => {
+    const { visitor, email } = await unconfirmed();
+    const token = confirmToken(api, email);
+    expect((await verify(visitor, token)).status).toBe(200);
+    expect((await visitor.request("GET", "/api/v1/settings")).status).toBe(200);
+    const other = createVisitor(api);
+    expect((await verify(other, token)).status).toBe(200);
+    expect(other.cookie).toBe("");
+    expect((await signIn(other, email)).status).toBe(200);
+  });
+
+  test("ссылка помнит, куда вернуться, и всегда ведёт на наш сайт", async () => {
+    const back = `/email-tesdiq?next=${encodeURIComponent("/quran/2#ayah-3")}`;
+    const { email } = await unconfirmed(back);
+    const link = new URL(lettersTo(email)[0]?.text.match(/http\S+/)?.[0] ?? "");
+    expect(link.origin + link.pathname).toBe("http://localhost:3000/email-tesdiq");
+    expect(link.searchParams.get("next")).toBe("/quran/2#ayah-3");
+    const { email: victim, res } = await unconfirmed("https://evil.example/?next=x");
+    expect(res.status).toBe(403);
+    expect(lettersTo(victim)).toHaveLength(0);
+  });
+
+  test("испорченный токен и access-токен не подтверждают", async () => {
+    const { visitor, email } = await unconfirmed();
+    const access = await api.access.sign({ userId: "x", sessionId: "x" });
+    for (const token of ["wrong", access, `${confirmToken(api, email)}x`]) {
+      expect((await verify(visitor, token)).status).toBe(401);
+    }
+    expect((await signIn(visitor, email)).status).toBe(403);
+  });
+
+  test("повторное письмо: неизвестный и подтверждённый адрес себя не выдают", async () => {
+    const { visitor, email } = await unconfirmed();
+    const confirmed = await signedUp();
+    const guest = createVisitor(api);
+    const ask = async (address: string) => {
+      const path = "/api/auth/send-verification-email";
+      const res = await guest.request("POST", path, { email: address });
+      return [res.status, await res.text()];
+    };
+    const before = lettersTo(confirmed.email).length;
+    const [known, unknown, done] = await Promise.all([
+      ask(email),
+      ask(`nobody-${email}`),
+      ask(confirmed.email),
+    ]);
+    expect(unknown).toEqual(known);
+    expect(done).toEqual(known);
+    expect(lettersTo(email)).toHaveLength(2);
+    expect(lettersTo(confirmed.email)).toHaveLength(before);
+    expect((await verify(visitor, confirmToken(api, email))).status).toBe(200);
+  });
+
+  test("занятый адрес: ответ обычный, пароль прежний, владельцу письмо без ссылки входа", async () => {
+    const { email } = await signedUp();
+    const fresh = await unconfirmed();
+    const guest = createVisitor(api);
+    const body = { name: "Test", email, password: "attacker-password" };
+    const res = await guest.request("POST", "/api/auth/sign-up/email", body);
+    expect(res.status).toBe(fresh.res.status);
+    const keys = (value: unknown) => Object.keys((value as { user: object }).user).sort();
+    expect(keys(await res.json())).toEqual(keys(await fresh.res.json()));
+    expect(guest.cookie).toBe("");
+    const letter = lettersTo(email).at(-1);
+    expect(letter?.text).toContain("/giris");
+    expect(letter?.text).not.toContain("token=");
+    const attack = { email, password: "attacker-password" };
+    expect((await guest.request("POST", "/api/auth/sign-in/email", attack)).status).toBe(401);
+    expect((await signIn(guest, email)).status).toBe(200);
+  });
 });
 
 describe("токены", () => {

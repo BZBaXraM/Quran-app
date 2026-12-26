@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { readSettings } from "@/features/settings/store";
-import { request } from "@/lib/client";
+import { ClientError, request } from "@/lib/client";
 import { AccountForm } from "./account-form";
+import { ConfirmNotice, confirmPath } from "./confirm-email";
 import { sessionQuery } from "./session";
 
 const linkClass = "inline-flex min-h-11 items-center underline";
@@ -24,12 +24,22 @@ function useEnter(next: string) {
 export function SignInForm({ next }: { next: string }) {
   const t = useTranslations("account");
   const enter = useEnter(next);
+  const [unconfirmed, setUnconfirmed] = useState<string>();
+  if (unconfirmed) return <ConfirmNotice email={unconfirmed} next={next} />;
   return (
     <AccountForm
       fields={["email", "password"]}
       submitLabel={t("signIn")}
       onSubmit={async (body) => {
-        await request("POST", "/auth/sign-in/email", { body });
+        try {
+          await request("POST", "/auth/sign-in/email", {
+            body: { ...body, callbackURL: confirmPath(next) },
+          });
+        } catch (err) {
+          if (!(err instanceof ClientError && err.code === "EMAIL_NOT_VERIFIED")) throw err;
+          setUnconfirmed(body.email); // новое письмо API уже отправил
+          return;
+        }
         await enter();
       }}
     >
@@ -47,17 +57,16 @@ export function SignInForm({ next }: { next: string }) {
 
 export function SignUpForm({ next }: { next: string }) {
   const t = useTranslations("account");
-  const enter = useEnter(next);
+  const [sentTo, setSentTo] = useState<string>();
+  if (sentTo) return <ConfirmNotice email={sentTo} next={next} />;
   return (
     <AccountForm
       fields={["name", "email", "newPassword"]}
       submitLabel={t("signUp")}
       onSubmit={async ({ name, email, newPassword }) => {
-        const body = { name, email, password: newPassword };
+        const body = { name, email, password: newPassword, callbackURL: confirmPath(next) };
         await request("POST", "/auth/sign-up/email", { body });
-        // Настройки, выбранные гостем, переходят в аккаунт. Если не вышло, вход важнее.
-        await request("PATCH", "/v1/settings", { body: readSettings() }).catch(() => undefined);
-        await enter();
+        setSentTo(email);
       }}
     >
       <p>

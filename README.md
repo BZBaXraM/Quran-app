@@ -30,7 +30,7 @@ bun run dev
 - Приложение: http://localhost:3000
 - Состояние API: http://localhost:3000/api/v1/health, ответ `{"status":"ok","db":"ok"}`
 
-Письма (сброс пароля) отправляет [Resend](https://resend.com). Без `RESEND_API_KEY` они выводятся в лог API. Без `EMAIL_FROM` Resend доставляет письма только владельцу ключа.
+Письма (подтверждение email, сброс пароля) отправляет [Resend](https://resend.com). Без `RESEND_API_KEY` они выводятся в лог API. Без отправителя на своём домене (`EMAIL_FROM`) Resend доставляет письма только владельцу ключа: регистрируйтесь с его адресом.
 
 Админка открывается по адресу http://localhost:3000/admin после `bun run admin:grant <email>`.
 

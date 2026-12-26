@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 // Свои порты: E2E не мешают запущенному bun run dev.
 const API_URL = "http://localhost:4010";
 const WEB_URL = "http://localhost:3010";
+/** Им же e2e/account.ts подписывает ссылку подтверждения: писем в тестах нет. */
+export const AUTH_SECRET = "e2e-auth-secret-e2e-auth-secret-e2e";
 const REVALIDATE_SECRET = "e2e-revalidate-secret";
 
 export default defineConfig({
@@ -29,6 +31,7 @@ export default defineConfig({
       env: {
         API_PORT: "4010",
         BETTER_AUTH_URL: WEB_URL,
+        BETTER_AUTH_SECRET: AUTH_SECRET,
         REVALIDATE_SECRET,
         // Письма тестов никуда не уходят, даже если ключ задан в окружении.
         RESEND_API_KEY: "",

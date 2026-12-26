@@ -26,6 +26,8 @@ const MINUTE = 60_000;
 
 /** Адреса, где можно подбирать пароль или засыпать письмами. */
 const SENSITIVE = [
+  "/api/auth/sign-up/email",
+  "/api/auth/send-verification-email",
   "/api/auth/sign-in/email",
   "/api/auth/request-password-reset",
   "/api/auth/reset-password",
@@ -34,6 +36,7 @@ const SENSITIVE = [
 
 /** Остальные адреса Better Auth закрыты: они принимают refresh-токен вместо access-токена. */
 const AUTH_PATHS = [
+  "/api/auth/send-verification-email",
   "/api/auth/sign-up/email",
   "/api/auth/sign-in/email",
   "/api/auth/sign-out",
@@ -69,6 +72,7 @@ export function createApp(options: AppOptions): Express {
   app.use("/api", limitByIp(300, MINUTE));
   // Обязательно до express.json(): Better Auth читает тело запроса сам.
   app.post(AUTH_PATHS, limitBody, toNodeHandler(auth));
+  app.get("/api/auth/verify-email", toNodeHandler(auth));
   app.use(express.json({ limit: "100kb" }));
 
   app.use("/api/v1/audio", express.static(uploadDir, { index: false, maxAge: "1h" }));

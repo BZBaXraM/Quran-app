@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { type FormEvent, type ReactNode, useId, useState } from "react";
+import { type ComponentProps, type FormEvent, type ReactNode, useId, useState } from "react";
 import { useErrorText } from "@/lib/use-error-text";
+import { PasswordInput } from "./password-input";
 
 const FIELDS = {
   name: { type: "text", autoComplete: "name", maxLength: 80 },
@@ -23,6 +24,9 @@ type Props<F extends Field> = {
   onSubmit: (values: Record<F, string>) => Promise<void>;
   children?: ReactNode;
 };
+
+const FieldInput = (props: ComponentProps<"input">) =>
+  props.type === "password" ? <PasswordInput {...props} /> : <input {...props} />;
 
 export function AccountForm<F extends Field>(props: Props<F>) {
   const { fields, submitLabel, onSubmit, children } = props;
@@ -61,17 +65,20 @@ export function AccountForm<F extends Field>(props: Props<F>) {
     // method="post": если скрипт ещё не загрузился, пароль не попадёт в адрес страницы.
     <form method="post" noValidate onSubmit={submit} className="flex flex-col gap-4">
       {fields.map((field) => (
-        <label key={field} className="flex flex-col gap-1">
-          <span className="text-muted text-sm">{t(field as Field)}</span>
-          <input
+        <div key={field} className="flex flex-col gap-1">
+          <label htmlFor={`${id}-${field}`} className="text-muted text-sm">
+            {t(field as Field)}
+          </label>
+          <FieldInput
             {...FIELDS[field]}
+            id={`${id}-${field}`}
             name={field}
             required
             className="field"
             aria-invalid={error?.field === field}
             aria-describedby={error?.field === field ? `${id}-error` : undefined}
           />
-        </label>
+        </div>
       ))}
       <p id={`${id}-error`} role="alert" className="text-danger empty:hidden">
         {error?.text}
