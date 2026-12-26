@@ -10,9 +10,7 @@ x-api: &api
     NODE_ENV: development
     DATABASE_URL: postgres://oxu:oxu@db:5432/oxu
     BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
-    BETTER_AUTH_URL: &site ${SITE_URL:-http://localhost:3000}
-    # Другие адреса, с которых можно войти: через запятую.
-    BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:3000,${TRUSTED_ORIGINS:-}
+    BETTER_AUTH_URL: http://localhost:3000
     REVALIDATE_SECRET: &revalidate ${REVALIDATE_SECRET:-oxu-local-docker-revalidate}
     WEB_INTERNAL_URL: http://web:3000
     RESEND_API_KEY: ${RESEND_API_KEY:-}
@@ -63,11 +61,10 @@ services:
     image: oxu-web
     environment:
       API_INTERNAL_URL: http://api:4000
-      BETTER_AUTH_URL: *site
+      BETTER_AUTH_URL: http://localhost:3000
       REVALIDATE_SECRET: *revalidate
     ports:
-      # Снаружи компьютера закрыто. Доступ по домашнему Wi-Fi: WEB_BIND=0.0.0.0, см. README.
-      - "${WEB_BIND:-127.0.0.1}:3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       api: { condition: service_healthy }
     healthcheck:
