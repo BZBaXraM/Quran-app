@@ -10,11 +10,13 @@ import { requestLog } from "./middleware/request-log";
 import { optionalUser, requireUser } from "./middleware/session";
 import { accountRoutes } from "./modules/account/routes";
 import { bookmarkRoutes } from "./modules/bookmarks/routes";
+import { dashboardRoutes } from "./modules/dashboard/routes";
 import { healthRoutes } from "./modules/health/routes";
 import { lessonRoutes } from "./modules/lessons/routes";
 import { letterRoutes } from "./modules/letters/routes";
 import { quranRoutes } from "./modules/quran/routes";
 import { readingRoutes } from "./modules/reading/routes";
+import { reviewRoutes } from "./modules/reviews/routes";
 import { settingsRoutes } from "./modules/settings/routes";
 
 const MINUTE = 60_000;
@@ -35,10 +37,13 @@ type AppOptions = {
   trustProxy?: string;
   /** Папка с загруженным аудио букв. */
   uploadDir: string;
+  /** Часы: тесты переводят их на другой день. */
+  now?: () => Date;
 };
 
 /** Собирает приложение без listen, чтобы тесты могли поднять его сами. */
-export function createApp({ db, auth, audioBaseUrl, trustProxy, uploadDir }: AppOptions): Express {
+export function createApp(options: AppOptions): Express {
+  const { db, auth, audioBaseUrl, trustProxy, uploadDir, now = () => new Date() } = options;
   const app = express();
   app.set("trust proxy", trustProxy ?? "loopback");
   app.use(helmet());
@@ -61,7 +66,14 @@ export function createApp({ db, auth, audioBaseUrl, trustProxy, uploadDir }: App
     bookmarkRoutes(db, onlyUser),
     readingRoutes(db, onlyUser),
     accountRoutes(auth, onlyUser),
-    lessonRoutes(db, { requireUser: onlyUser, optionalUser: optionalUser(auth), audioBaseUrl }),
+    lessonRoutes(db, {
+      requireUser: onlyUser,
+      optionalUser: optionalUser(auth),
+      audioBaseUrl,
+      now,
+    }),
+    reviewRoutes(db, { requireUser: onlyUser, audioBaseUrl, now }),
+    dashboardRoutes(db, onlyUser, now),
   );
   app.use(notFound);
   app.use(errorHandler);

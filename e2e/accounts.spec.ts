@@ -13,6 +13,13 @@ async function signIn(page: Page, email: string, password = PASSWORD) {
 
 const saved = (page: Page, method: string, path: string) =>
   page.waitForResponse((res) => res.request().method() === method && res.url().includes(path));
+/** Пока страница догружается, аяты лежат в скрытом блоке, и прокрутка к ним ничего не делает. */
+async function scrollToAyah(page: Page, number: number) {
+  const ayah = page.locator(`#ayah-${number}`);
+  await expect(ayah).toBeVisible();
+  await ayah.evaluate((el) => el.scrollIntoView());
+  await expect(ayah).toBeInViewport();
+}
 const bookmark = (page: Page, number: number) => page.locator(`#ayah-${number} [data-bookmark]`); // поиск по роли среди 6000 слов занимает секунды
 
 test("гость ставит закладку: вход, возврат к аяту, закладка, удаление аккаунта", async ({
@@ -58,7 +65,7 @@ test("место чтения сохраняется при прокрутке, 
   await signUp(page);
   await page.goto("/quran/2");
   const put = saved(page, "PUT", "/reading-position");
-  await page.locator("#ayah-40").evaluate((el) => el.scrollIntoView());
+  await scrollToAyah(page, 40);
   const { ayahId } = (await put).request().postDataJSON();
   expect(Math.abs(ayahId - 7 - 40)).toBeLessThanOrEqual(1);
 
@@ -71,7 +78,7 @@ test("место чтения сохраняется при прокрутке, 
   // Уход по ссылке внутри приложения сохраняет место, не дожидаясь пяти секунд.
   await link.click();
   await expect(page.locator("#ayah-40")).toBeInViewport();
-  await page.locator("#ayah-80").evaluate((el) => el.scrollIntoView());
+  await scrollToAyah(page, 80);
   const onLeave = saved(page, "PUT", "/reading-position");
   await page.getByRole("link", { name: "Quran", exact: true }).click();
   expect(Math.abs((await onLeave).request().postDataJSON().ayahId - 7 - 80)).toBeLessThanOrEqual(1);
@@ -130,7 +137,7 @@ test("формы: ошибки, сброс пароля, чужой адрес �
   await page.goto("/giris?next=//evil.example");
   await expect(page.getByRole("link", { name: "Qeydiyyatdan keç" })).toHaveAttribute(
     "href",
-    "/qeydiyyat?next=%2Fquran",
+    "/qeydiyyat?next=%2Fpanel",
   );
   for (let i = 0; i < 12; i++) {
     await signIn(page, "nobody@example.com", "wrong-password");

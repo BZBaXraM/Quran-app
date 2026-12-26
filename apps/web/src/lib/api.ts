@@ -1,5 +1,7 @@
 import {
   courseResponseSchema,
+  dashboardResponseSchema,
+  dueResponseSchema,
   lessonResponseSchema,
   letterListResponseSchema,
   placementResponseSchema,
@@ -48,6 +50,19 @@ async function getPersonal<T extends z.ZodType>(path: string, schema: T) {
   if (!res.ok) throw new Error(`API ${path}: ${res.status}`);
   return { status: "ok" as const, data: schema.parse(await res.json()) as z.output<T> };
 }
+
+/** Вошёл ли посетитель. disableRefresh: новую cookie отсюда до браузера не донести. */
+export async function hasSession(): Promise<boolean> {
+  const cookie = (await headers()).get("cookie") ?? "";
+  if (!cookie.includes("session_token")) return false;
+  const url = `${API_URL}/api/auth/get-session?disableRefresh=true`;
+  const res = await fetch(url, { headers: { cookie }, cache: "no-store" }).catch(() => null);
+  return res?.ok ? (await res.json()) !== null : false;
+}
+
+export const fetchDashboard = () => getPersonal("/dashboard", dashboardResponseSchema);
+
+export const fetchDue = () => getPersonal("/reviews/due", dueResponseSchema);
 
 export const fetchCourse = () => getPersonal("/course", courseResponseSchema);
 

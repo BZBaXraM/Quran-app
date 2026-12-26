@@ -11,6 +11,8 @@ const PATHS = {
   bookmark: "M6 3h12v18l-6-4-6 4zm2 2v12.300l4-2.700 4 2.700V5z",
   bookmarked: "M6 3h12v18l-6-4-6 4z",
   course: "M12 3 1 9l11 6 9-4.900V17h2V9zM5 13.200v4L12 21l7-3.800v-4L12 17z",
+  home: "M12 3 3 10.500V21h6v-6h6v6h6V10.500z",
+  repeat: "M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z",
   lock: "M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2 0h6V7a3 3 0 0 0-6 0z",
   check: "m9 16.200-3.500-3.500L4 14.100l5 5 11-11-1.400-1.400z",
   cross:

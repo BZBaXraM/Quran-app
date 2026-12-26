@@ -11,10 +11,12 @@ export async function startTestServer({
   databaseUrl = parseEnv(process.env).DATABASE_URL,
   audioBaseUrl,
   uploadDir = "./uploads",
+  now = () => new Date(),
 }: {
   databaseUrl?: string;
   audioBaseUrl?: string;
   uploadDir?: string;
+  now?: () => Date;
 } = {}) {
   const db = createDb(databaseUrl);
   const emails: Email[] = [];
@@ -26,7 +28,7 @@ export async function startTestServer({
       emails.push(email);
     },
   });
-  const server = createApp({ db, auth, audioBaseUrl, uploadDir }).listen(0);
+  const server = createApp({ db, auth, audioBaseUrl, uploadDir, now }).listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   const { port } = server.address() as AddressInfo;
   const origin = `http://localhost:${port}`;

@@ -1,11 +1,14 @@
 import { APP_NAME } from "@oxu/shared";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Arabic } from "@/components/arabic";
 import { Icon } from "@/components/icons";
+import { hasSession } from "@/lib/api";
 
-export default function HomePage() {
-  const t = useTranslations("home");
+export default async function HomePage() {
+  if (await hasSession()) redirect("/panel");
+  const t = await getTranslations("home");
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 px-6 py-12">
       <p className="font-semibold text-accent">{APP_NAME}</p>

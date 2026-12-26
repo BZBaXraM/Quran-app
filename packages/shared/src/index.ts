@@ -8,4 +8,5 @@ export * from "./letter-slugs";
 export * from "./letters";
 export * from "./personal";
 export * from "./quran";
+export * from "./reviews";
 export * from "./settings";

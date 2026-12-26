@@ -8,8 +8,10 @@ import {
 import { eq, sql } from "drizzle-orm";
 import { runMigrations } from "../src/db/migrate";
 import {
+  cards,
   lessonAttempts,
   lessons,
+  reviewLogs,
   session,
   translitOverrides,
   user,
@@ -20,6 +22,7 @@ import { grantAdmin } from "../src/modules/account/repo";
 import { seedLessons } from "../src/modules/lessons/seed";
 import { seedLetters } from "../src/modules/letters/service";
 import { buildTranslit, importQuran } from "../src/modules/quran/import/service";
+import { newCard } from "../src/modules/reviews/schedule";
 import { createVisitor, startTestServer, type TestServer } from "./server";
 
 let api: TestServer;
@@ -301,6 +304,13 @@ describe("удаление аккаунта", () => {
       .insert(lessonAttempts)
       .values({ ...attempt, answers: {}, score: 0, passed: false });
 
+    const card = { id: crypto.randomUUID(), itemKey: "letter:ba", dueAt: new Date() };
+    await api.db.insert(cards).values({ ...card, userId: id, fsrs: newCard(card.dueAt) });
+    const review = { rating: 3 };
+    await visitor.request("POST", `/api/v1/reviews/${card.id}`, review); // и activity_days
+    const logs = () => api.db.$count(reviewLogs, eq(reviewLogs.cardId, card.id));
+    expect(await logs()).toBe(1);
+
     const before = await rowsOf(id);
     expect(Object.keys(before).length).toBeGreaterThanOrEqual(6);
     expect(Object.values(before).every((n) => n > 0)).toBe(true);
@@ -320,6 +330,7 @@ describe("удаление аккаунта", () => {
     expect(Object.values(await rowsOf(id)).every((n) => n === 0)).toBe(true);
     expect(await api.db.select().from(user).where(eq(user.id, id))).toHaveLength(0);
     expect(await tokensOf()).toHaveLength(0);
+    expect(await logs()).toBe(0);
     // Правка транскрипции остаётся, но без автора.
     const [kept] = await api.db.delete(translitOverrides).returning();
     expect(kept).toMatchObject({ wordId: 1, authorId: null });

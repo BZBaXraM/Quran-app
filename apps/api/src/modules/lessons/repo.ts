@@ -38,7 +38,7 @@ export async function listPassedLessonIds(db: Db, userId: string): Promise<numbe
 
 export async function findContent(db: Db, lessonId: number) {
   const [lesson] = await db
-    .select({ intro: lessons.intro, exercises: lessons.exercises })
+    .select({ intro: lessons.intro, exercises: lessons.exercises, items: lessons.items })
     .from(lessons)
     .where(eq(lessons.id, lessonId));
   return lesson;

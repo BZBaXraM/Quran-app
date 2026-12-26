@@ -14,7 +14,9 @@
     "quran": "Quran",
     "alphabet": "Əlifba",
     "settings": "Parametrlər",
-    "course": "Kurs"
+    "course": "Kurs",
+    "panel": "Panel",
+    "review": "Təkrar"
   },
   "state": {
     "loading": "Yüklənir…",
@@ -62,7 +64,8 @@
     "light": "Açıq",
     "dark": "Tünd",
     "timezone": "Saat qurşağı",
-    "timezoneHint": "Günlük hesab bu vaxtla aparılır."
+    "timezoneHint": "Günlük hesab bu vaxtla aparılır.",
+    "newCards": "Gündə yeni kartlar"
   },
   "player": {
     "label": "Pleyer",
@@ -230,5 +233,38 @@
     "guestResult": "Nəticəni saxlamaq və növbəti dərsi açmaq üçün qeydiyyatdan keçin.",
     "placementTitle": "Test: {title}",
     "placementIntro": "15 sual. Keçmək üçün ən azı 90% düzgün cavab lazımdır. Cavablar testin sonunda yoxlanılır."
+  },
+  "panel": {
+    "title": "Panel",
+    "nextLesson": "Növbəti dərs",
+    "allDone": "Bütün dərsləri keçdiniz",
+    "due": "Bu günün kartları",
+    "dueCount": "{count} kart",
+    "noDue": "Bu gün üçün kart yoxdur",
+    "streak": "Ardıcıl günlər",
+    "streakDays": "{count} gün",
+    "streakKeep": "Seriyanı davam etdirmək üçün bu gün məşq edin.",
+    "streakDone": "Bu gün məşq etmisiniz.",
+    "streakStart": "Dərs keçin və ya kart təkrarlayın, seriya başlasın.",
+    "position": "Son oxuduğunuz yer",
+    "noPosition": "Hələ oxumağa başlamamısınız",
+    "alphabet": "Əlifba",
+    "settings": "Parametrlər"
+  },
+  "review": {
+    "title": "Təkrar",
+    "left": "Qalıb: {count}",
+    "new": "Yeni",
+    "reveal": "Göstər",
+    "again": "Unutdum",
+    "hard": "Çətin",
+    "good": "Yaxşı",
+    "easy": "Asan",
+    "rate": "Nə dərəcədə xatırladınız?",
+    "emptyTitle": "Bu gün üçün kart yoxdur",
+    "emptyText": "Kartlar dərsləri keçdikcə yaranır.",
+    "doneTitle": "Bu günlük bu qədər",
+    "doneText": "Təkrarlanan kartlar: {count}",
+    "toPanel": "Panelə qayıt"
   }
 }

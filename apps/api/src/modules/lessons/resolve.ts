@@ -40,13 +40,19 @@ export type Resolver = {
   uploaded: (key: string) => Clip | null;
 };
 
+type ResolverInput = {
+  exercises: Exercise[];
+  intro?: LessonContent["intro"];
+  extra?: ArabicRef[];
+};
+
 /** Одним проходом собирает из базы всё, на что ссылаются упражнения. */
 export async function createResolver(
   db: Db,
-  { exercises, intro = [] }: { exercises: Exercise[]; intro?: LessonContent["intro"] },
+  { exercises, intro = [], extra = [] }: ResolverInput,
   audioBaseUrl?: string,
 ): Promise<Resolver> {
-  const refs = [...exercises.flatMap(refsOf), ...intro.flatMap((card) => card.examples)];
+  const refs = [...exercises.flatMap(refsOf), ...intro.flatMap((card) => card.examples), ...extra];
   const wordRefs = refs.flatMap((ref) => {
     if (typeof ref === "string") return isWordRef(ref) ? [ref] : [];
     return "word" in ref ? [ref.word] : [];

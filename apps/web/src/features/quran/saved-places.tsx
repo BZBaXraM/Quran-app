@@ -6,10 +6,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { QueryError } from "@/components/query-error";
 import { useSession } from "@/features/account/session";
-import { positionQuery } from "./position";
+import { placeHref, positionQuery } from "./position";
 import { bookmarksQuery } from "./use-bookmarks";
-
-const placeHref = ({ surahId, number }: AyahPlace) => `/quran/${surahId}#ayah-${number}`;
 
 /** Место чтения и закладки ученика. Гостю ничего не показывает. */
 export function SavedPlaces() {

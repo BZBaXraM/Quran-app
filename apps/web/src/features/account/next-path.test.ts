@@ -15,5 +15,5 @@ test.each([
   "/\t/evil.example",
   "javascript:alert(1)",
 ])("чужой или неверный адрес %p заменяется", (next) => {
-  expect(safeNextPath(next)).toBe("/quran");
+  expect(safeNextPath(next)).toBe("/panel");
 });

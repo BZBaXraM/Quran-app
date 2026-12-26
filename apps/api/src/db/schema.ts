@@ -1,6 +1,7 @@
 import type { Attempt, LessonContent, Settings, WordTiming } from "@oxu/shared";
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -13,6 +14,7 @@ import {
   unique,
   uuid,
 } from "drizzle-orm/pg-core";
+import type { StoredCard } from "../modules/reviews/schedule";
 import { user } from "./auth-schema";
 
 export * from "./auth-schema";
@@ -218,4 +220,41 @@ export const lessonAttempts = pgTable(
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index().on(t.userId, t.lessonId), index().on(t.lessonId)],
+);
+
+export const cards = pgTable(
+  "cards",
+  {
+    id: uuid().primaryKey(),
+    userId: ownerId(),
+    /** letter:ba, syllable:ba:fatha или word:1:2:1. */
+    itemKey: text().notNull(),
+    fsrs: jsonb().$type<StoredCard>().notNull(),
+    dueAt: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [unique().on(t.userId, t.itemKey), index().on(t.userId, t.dueAt)],
+);
+
+export const reviewLogs = pgTable(
+  "review_logs",
+  {
+    /** Создаёт клиент: повторная отправка не засчитает оценку дважды. */
+    id: uuid().primaryKey(),
+    cardId: uuid()
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    rating: smallint().notNull(),
+    reviewedAt: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [index().on(t.cardId)],
+);
+
+export const activityDays = pgTable(
+  "activity_days",
+  {
+    userId: ownerId(),
+    /** Дата по часовому поясу ученика в момент занятия. */
+    day: date({ mode: "string" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })],
 );

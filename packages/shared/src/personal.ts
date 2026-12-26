@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const ayahIdSchema = z.coerce.number().int().positive();
 
-const ayahPlaceSchema = z.object({
+export const ayahPlaceSchema = z.object({
   ayahId: z.number(),
   surahId: z.number(),
   surahNameAz: z.string(),

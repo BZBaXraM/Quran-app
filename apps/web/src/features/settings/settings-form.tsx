@@ -6,6 +6,8 @@ import { useSession } from "@/features/account/session";
 import { Choice, ReaderFields } from "./fields";
 import { useSettings } from "./use-settings";
 
+const NEW_CARDS = [0, 5, 10, 20, 30, 50];
+
 export function SettingsForm() {
   const t = useTranslations("readerSettings");
   const titles = useTranslations("settings");
@@ -29,6 +31,22 @@ export function SettingsForm() {
           options={{ system: t("system"), light: t("light"), dark: t("dark") }}
           onChange={(theme) => update({ theme })}
         />
+        {session && (
+          <label className="mt-4 flex flex-col gap-1">
+            <span className="text-muted text-sm">{t("newCards")}</span>
+            <select
+              className="field"
+              value={settings.newCardsPerDay}
+              onChange={(event) => update({ newCardsPerDay: Number(event.target.value) })}
+            >
+              {[...new Set([...NEW_CARDS, settings.newCardsPerDay])]
+                .sort((a, b) => a - b)
+                .map((count) => (
+                  <option key={count}>{count}</option>
+                ))}
+            </select>
+          </label>
+        )}
         {session && (
           <label className="mt-4 flex flex-col gap-1">
             <span className="text-muted text-sm">{t("timezone")}</span>

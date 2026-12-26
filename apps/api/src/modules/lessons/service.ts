@@ -11,6 +11,8 @@ import {
 } from "@oxu/shared";
 import type { Db } from "../../db/client";
 import { ApiError } from "../../middleware/error";
+import { recordActivity } from "../progress/service";
+import { addCards } from "../reviews/service";
 import { lessonStatuses, moduleStatus } from "./access";
 import { pickQuestions } from "./placement";
 import * as repo from "./repo";
@@ -39,6 +41,15 @@ export async function getCourse(db: Db, userId: string | undefined): Promise<Cou
       lessons: items.map(({ slug, titleAz, status }) => ({ slug, titleAz, status })),
     })),
   };
+}
+
+/** Урок, с которого ученику продолжать. null, если пройдены все. */
+export async function getNextLesson(db: Db, userId: string) {
+  const lessons = await getLessonsWithStatus(db, userId);
+  const next = lessons.find((lesson) => lesson.status === "available");
+  if (!next) return null;
+  const { slug, titleAz, moduleTitleAz } = next;
+  return { slug, titleAz, moduleTitleAz };
 }
 
 function assertOpen(isLocked: boolean, userId: string | undefined) {
@@ -83,6 +94,7 @@ export async function submitAttempt(
   slug: string,
   userId: string,
   { id, answers }: Attempt,
+  now: Date,
 ): Promise<AttemptResponse> {
   const lesson = await openLesson(db, slug, userId);
   const resolver = await createResolver(db, lesson);
@@ -100,6 +112,9 @@ export async function submitAttempt(
     passed,
   });
   if (!saved) throw new ApiError(400, "VALIDATION", "Attempt id is already used");
+  // Повторная отправка той же попытки доделает то, что не успело сохраниться.
+  if (saved.passed) await addCards(db, userId, lesson.items, now);
+  await recordActivity(db, userId, now);
   const { next } = lesson;
   const isNextOpen = next && (saved.passed || next.status !== "locked");
   return { ...saved, nextLesson: isNextOpen ? { slug: next.slug, titleAz: next.titleAz } : null };
@@ -156,6 +171,7 @@ export async function submitPlacement(
   moduleSlug: string,
   userId: string,
   { id, answers }: Attempt,
+  now: Date,
 ): Promise<AttemptResponse> {
   const { lessons, questions, next } = await openPlacement(db, moduleSlug, userId, id);
   const score = scoreOf(questions.map((q, i) => isCorrect(q, answers[String(i)])));
@@ -174,6 +190,7 @@ export async function submitPlacement(
       })),
     );
   }
+  await recordActivity(db, userId, now);
   return {
     score,
     passed,

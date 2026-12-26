@@ -9,10 +9,11 @@ type Options = {
   requireUser: RequestHandler;
   optionalUser: RequestHandler;
   audioBaseUrl: string | undefined;
+  now: () => Date;
 };
 
 export function lessonRoutes(db: Db, options: Options): Router {
-  const { requireUser, optionalUser, audioBaseUrl } = options;
+  const { requireUser, optionalUser, audioBaseUrl, now } = options;
   const router = Router();
   router.get("/course", optionalUser, async (_req, res) => {
     res.json(await getCourse(db, maybeUserIdOf(res)));
@@ -23,7 +24,7 @@ export function lessonRoutes(db: Db, options: Options): Router {
   });
   router.post("/lessons/:slug/attempts", requireUser, async (req, res) => {
     const attempt = parseInput(attemptSchema, req.body);
-    res.json(await submitAttempt(db, String(req.params.slug), userIdOf(res), attempt));
+    res.json(await submitAttempt(db, String(req.params.slug), userIdOf(res), attempt, now()));
   });
   router.get("/modules/:slug/placement", requireUser, async (req, res) => {
     const id = parseInput(placementIdSchema, req.query.id);
@@ -31,7 +32,7 @@ export function lessonRoutes(db: Db, options: Options): Router {
   });
   router.post("/modules/:slug/placement", requireUser, async (req, res) => {
     const attempt = parseInput(attemptSchema, req.body);
-    res.json(await submitPlacement(db, String(req.params.slug), userIdOf(res), attempt));
+    res.json(await submitPlacement(db, String(req.params.slug), userIdOf(res), attempt, now()));
   });
   return router;
 }

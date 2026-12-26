@@ -5,12 +5,11 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Icon } from "./icons";
 
-// Panel и Təkrar добавятся вместе со своими экранами.
 const ITEMS = [
+  { href: "/panel", icon: "home", label: "panel" },
   { href: "/kurs", icon: "course", label: "course" },
+  { href: "/tekrar", icon: "repeat", label: "review" },
   { href: "/quran", icon: "book", label: "quran" },
-  { href: "/elifba", icon: "letters", label: "alphabet" },
-  { href: "/parametrler", icon: "settings", label: "settings" },
 ] as const;
 
 export function BottomNav() {

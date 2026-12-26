@@ -80,7 +80,7 @@ const clipSchema = z.object({
 });
 export type Clip = z.infer<typeof clipSchema>;
 
-const arabicViewSchema = z.object({
+export const arabicViewSchema = z.object({
   text: z.string(),
   translit: z.string(),
   audio: clipSchema.nullable(),
