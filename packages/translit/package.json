@@ -1,0 +1,13 @@
+{
+  "name": "@oxu/translit",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0"
+  }
+}

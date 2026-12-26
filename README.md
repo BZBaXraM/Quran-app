@@ -25,3 +25,7 @@ bun run build
 ```
 
 `bun run db:down` останавливает базу, данные сохраняются.
+
+## Источники
+
+Арабский текст: [Tanzil](https://tanzil.net), Uthmani, версия 1.1, лицензия CC BY 3.0. Файл `data/raw/quran-uthmani.xml` хранится без изменений.
