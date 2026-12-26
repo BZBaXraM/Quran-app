@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Веб-приложение для обучения чтению Корана с азербайджанской транскрипцией. Интерфейс на азербайджанском (латиница), ТЗ на русском.
 
-**Состояние:** готовы этапы 1 (каркас) и 2 (транскрипция). Таблиц в базе, импорта, авторизации и уроков ещё нет. ТЗ лежит в корне, в `SPEC.md` (само оно называет себя `docs/SPEC.md`). Обновляй этот абзац в конце каждого этапа.
+**Состояние:** готовы этапы 1 (каркас), 2 (транскрипция) и 3 (данные Корана в базе). Экранов чтения, авторизации и уроков ещё нет. ТЗ лежит в корне, в `SPEC.md` (само оно называет себя `docs/SPEC.md`). Обновляй этот абзац в конце каждого этапа.
 
 ## Порядок работы
 
@@ -20,6 +20,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 bun run db:up         # PostgreSQL в Docker, базы oxu и oxu_test
+bun run db:migrate
+bun run data:import   # Коран, перевод, тайминги, транскрипция; повторный запуск безопасен
 bun run dev           # api (4000) и web (3000) вместе
 bun run check         # biome + tsc + тесты; нужна запущенная база
 bun run format        # автоисправление Biome
@@ -29,11 +31,15 @@ cd apps/api && bun test test/env.test.ts   # один файл
 cd apps/api && bun test -t "health"        # тесты по имени
 ```
 
+Не запускай `check` и `build` одновременно: оба пишут в `apps/web/.next`.
+
+После правки `apps/api/src/db/schema.ts`: `cd apps/api && bun run db:generate --name <имя>`.
+
 Транскрипция: `cd packages/translit && bun test`. Слова в её тестах задаются ссылкой `"сура:аят:слово"` через `translit()` из `test/quran.ts`.
 
 Тесты API запускай из `apps/api`: там `bunfig.toml` переключает их на базу `oxu_test`.
 
-Появятся на следующих этапах (раздел 13 ТЗ): `db:migrate`, `data:import`, `db:seed`, `e2e`, `admin:grant <email>`.
+Появятся на следующих этапах (раздел 13 ТЗ): `db:seed`, `e2e`, `admin:grant <email>`.
 
 Только Bun для пакетов и скриптов: npm, yarn и pnpm не использовать. `next build` и `next start` работают на Node.js 22+; `bun --bun next` не включать без прогона всех E2E.
 
@@ -49,7 +55,7 @@ cd apps/api && bun test -t "health"        # тесты по имени
 - **Окружение.** Один `.env` в корне, для разработки не обязателен. API проверяет его в `src/env.ts`, web загружает в `next.config.ts`. Адрес из `API_INTERNAL_URL` записывается в сборку Next.js.
 - **Better Auth** подключается до `express.json()`, иначе тело запроса уже прочитано.
 - **Кеш.** Страницы сур статические, личные данные догружаются на клиенте. После правки в админке API вызывает обработчик Next.js, защищённый `REVALIDATE_SECRET`, и сбрасывает кеш суры.
-- **Данные Корана.** Tanzil XML → таблица `words` → `packages/translit` → колонки `translit_full` и `translit_simple`. Правки из `translit_overrides` важнее алгоритма. `simple` всегда строится механической заменой из `full`.
+- **Данные Корана** (`apps/api/src/modules/quran/import`). Файлы из `data/raw` сверяются по SHA-256. Номера аятов и слов сквозные и постоянные, на них ссылаются правки. Tanzil XML → таблица `words` → `packages/translit` → колонки `translit_full` и `translit_simple`. Правки из `translit_overrides` важнее алгоритма. `simple` всегда строится механической заменой из `full`.
 - **Транскрипция** (`packages/translit/src/transliterate.ts`): слово делится на буквы со знаками, из них строятся сегменты «согласная + гласная», правила 9 и 10 меняют последний сегмент, затем идёт вывод. Неверно прочитанные отдельные слова не исправляй в алгоритме, а заноси в список для `translit_overrides` в `docs/decisions.md`.
 - **Уроки** лежат в `data/lessons/*.json` и ссылаются на слова Корана как `"сура:аят:слово"`, без копии текста и транскрипции.
 - **Доступ и баллы.** Статус модулей и уроков вычисляется из `lesson_attempts`, отдельного поля нет. Балл считает сервер, присланному не доверять. Отправка урока идемпотентна по UUID попытки от клиента.

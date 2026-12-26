@@ -13,7 +13,7 @@ export async function startTestServer(databaseUrl = parseEnv(process.env).DATABA
     async stop() {
       server.closeAllConnections();
       server.close();
-      await db.end({ timeout: 1 });
+      await db.$client.end({ timeout: 1 });
     },
   };
 }

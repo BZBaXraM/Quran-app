@@ -9,6 +9,8 @@
 ```bash
 bun install
 bun run db:up
+bun run db:migrate
+bun run data:import   # около 3 секунд
 bun run dev
 ```
 
@@ -28,4 +30,10 @@ bun run build
 
 ## Источники
 
-Арабский текст: [Tanzil](https://tanzil.net), Uthmani, версия 1.1, лицензия CC BY 3.0. Файл `data/raw/quran-uthmani.xml` хранится без изменений.
+Файлы лежат в `data/raw` без изменений, их SHA-256 проверяется при импорте.
+
+| Данные | Источник | Условия |
+|---|---|---|
+| Арабский текст, версия 1.1, и метаданные | [Tanzil](https://tanzil.net) | CC BY 3.0, текст не менять |
+| Перевод на азербайджанский, Əlixan Musayev, версия 1.0.4, и названия сур | [QuranEnc.com](https://quranenc.com/en/browse/azeri_musayev) | Не менять, указывать источник и версию |
+| Тайминги слов, выпуск 2016-11-24 | [cpfair/quran-align](https://github.com/cpfair/quran-align) | CC BY 4.0 |

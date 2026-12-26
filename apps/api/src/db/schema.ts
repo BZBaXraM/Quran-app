@@ -1,0 +1,115 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  serial,
+  smallint,
+  text,
+  timestamp,
+  unique,
+} from "drizzle-orm/pg-core";
+
+export const surahs = pgTable("surahs", {
+  id: smallint().primaryKey(),
+  nameAr: text().notNull(),
+  nameAz: text().notNull(),
+  ayahCount: smallint().notNull(),
+  revelation: text({ enum: ["meccan", "medinan"] }).notNull(),
+  /** Строка над аятом 1. У сур 1 и 9 её нет, у 95 и 97 написание своё. */
+  bismillah: text(),
+});
+
+export const ayahs = pgTable(
+  "ayahs",
+  {
+    id: integer().primaryKey(),
+    surahId: smallint()
+      .notNull()
+      .references(() => surahs.id),
+    number: smallint().notNull(),
+    juz: smallint().notNull(),
+    page: smallint().notNull(),
+    textUthmani: text().notNull(),
+    textSearch: text().notNull(),
+    translitReviewed: boolean().notNull().default(false),
+  },
+  (t) => [unique().on(t.surahId, t.number)],
+);
+
+export const words = pgTable(
+  "words",
+  {
+    id: integer().primaryKey(),
+    ayahId: integer()
+      .notNull()
+      .references(() => ayahs.id),
+    position: smallint().notNull(),
+    text: text().notNull(),
+    leadingMark: text(),
+    trailingMark: text(),
+    translitFull: text().notNull().default(""),
+    translitSimple: text().notNull().default(""),
+  },
+  (t) => [unique().on(t.ayahId, t.position)],
+);
+
+export const translitOverrides = pgTable("translit_overrides", {
+  wordId: integer()
+    .primaryKey()
+    .references(() => words.id),
+  translitFull: text().notNull(),
+  note: text(),
+  // Этап 5: внешний ключ на user.id с ON DELETE SET NULL.
+  authorId: text(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const translations = pgTable("translations", {
+  id: serial().primaryKey(),
+  key: text().notNull().unique(),
+  name: text().notNull(),
+  version: text().notNull(),
+  sourceUrl: text().notNull(),
+});
+
+export const ayahTranslations = pgTable(
+  "ayah_translations",
+  {
+    translationId: integer()
+      .notNull()
+      .references(() => translations.id),
+    ayahId: integer()
+      .notNull()
+      .references(() => ayahs.id),
+    text: text().notNull(),
+    footnotes: text(),
+  },
+  (t) => [primaryKey({ columns: [t.translationId, t.ayahId] }), index().on(t.ayahId)],
+);
+
+export const reciters = pgTable("reciters", {
+  id: serial().primaryKey(),
+  key: text().notNull().unique(),
+  name: text().notNull(),
+});
+
+/** Позиция слова (с 1), начало и конец в миллисекундах. */
+export type WordTiming = [position: number, startMs: number, endMs: number];
+
+export const ayahAudio = pgTable(
+  "ayah_audio",
+  {
+    reciterId: integer()
+      .notNull()
+      .references(() => reciters.id),
+    ayahId: integer()
+      .notNull()
+      .references(() => ayahs.id),
+    path: text().notNull(),
+    timing: jsonb().$type<WordTiming[]>(),
+  },
+  (t) => [primaryKey({ columns: [t.reciterId, t.ayahId] }), index().on(t.ayahId)],
+);

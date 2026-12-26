@@ -16,7 +16,7 @@ const server = createApp({ db }).listen(env.API_PORT, (err) => {
 
 function shutdown() {
   server.close(async () => {
-    await db.end({ timeout: 5 });
+    await db.$client.end({ timeout: 5 });
     process.exit(0);
   });
 }
