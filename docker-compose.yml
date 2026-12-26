@@ -1,4 +1,26 @@
+# Всё приложение на своём компьютере: docker compose up -d --build --wait, затем http://localhost:3000
+# Только база для bun run dev: bun run db:up. Для сервера есть docker-compose.prod.yml.
 name: oxu
+
+x-api: &api
+  build: { context: ., target: api }
+  image: oxu-api
+  environment:
+    # Как bun run dev: секреты и ключ почты не обязательны, аудио аятов включено.
+    NODE_ENV: development
+    DATABASE_URL: postgres://oxu:oxu@db:5432/oxu
+    BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+    BETTER_AUTH_URL: http://localhost:3000
+    REVALIDATE_SECRET: &revalidate ${REVALIDATE_SECRET:-oxu-local-docker-revalidate}
+    WEB_INTERNAL_URL: http://web:3000
+    RESEND_API_KEY: ${RESEND_API_KEY:-}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    AUDIO_BASE_URL: ${AUDIO_BASE_URL:-}
+    TRUST_PROXY: uniquelocal
+  volumes:
+    # Та же папка, что у bun run dev: база у них общая, значит и аудио букв тоже.
+    - ./apps/api/uploads:/uploads
+
 services:
   db:
     image: postgres:17-alpine
@@ -17,5 +39,39 @@ services:
       interval: 1s
       timeout: 3s
       retries: 60
+  # Миграции, Коран и уроки. Повторный запуск безопасен.
+  setup:
+    <<: *api
+    command: ["sh", "-c", "bun run db:migrate && bun run data:import && bun run db:seed"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *api
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build: { context: ., target: web }
+    image: oxu-web
+    environment:
+      API_INTERNAL_URL: http://api:4000
+      BETTER_AUTH_URL: http://localhost:3000
+      REVALIDATE_SECRET: *revalidate
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/haqqinda"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
 volumes:
   db-data:

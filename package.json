@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "db:up": "docker compose up -d --wait",
+    "db:up": "docker compose up -d --wait db",
     "db:down": "docker compose down",
     "db:migrate": "bun run --filter @oxu/api db:migrate",
     "data:import": "bun run --filter @oxu/api data:import",

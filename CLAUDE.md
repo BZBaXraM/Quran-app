@@ -44,7 +44,7 @@ cd apps/api && bun test -t "health"        # тесты по имени
 
 `bun run e2e` сам собирает web и поднимает серверы на портах 4010 и 3010, данные берёт из базы разработки. Тест, который регистрирует ученика, сам удаляет его и берёт свой IP через `useOwnIp`, иначе упрётся в лимит входа. Один тест: `bunx playwright test -g "басмала" --project=360`. Аудио в тестах заменено тишиной.
 
-Боевой запуск: `docker compose -f docker-compose.prod.yml up -d --build --wait`, переменные из `.env` по образцу `.env.prod.example`, подробности в `README.md`. В `.dockerignore` не добавляй `**/test`: так называется страница `/kurs/test`.
+Всё в Docker локально: `docker compose up -d --build --wait` (сайт на 3000, база и `uploads` общие с `bun run dev`). Боевой запуск: `docker compose -f docker-compose.prod.yml up -d --build --wait`, переменные из `.env` по образцу `.env.prod.example`, подробности в `README.md`. В `.dockerignore` не добавляй `**/test`: так называется страница `/kurs/test`.
 
 Только Bun для пакетов и скриптов: npm, yarn и pnpm не использовать. `next build` и `next start` работают на Node.js 22+; `bun --bun next` не включать без прогона всех E2E.
 
