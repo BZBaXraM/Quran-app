@@ -1,0 +1,120 @@
+# Боевой запуск: docker compose -f docker-compose.prod.yml up -d --build
+# Переменные берутся из .env, образец в .env.prod.example.
+name: oxu-prod
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+x-api: &api
+  build: { context: ., target: api }
+  image: oxu-api
+  environment: &api-env
+    DATABASE_URL: postgres://oxu:${POSTGRES_PASSWORD:?задайте в .env}@db:5432/oxu
+    BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?задайте в .env}
+    BETTER_AUTH_URL: ${SITE_URL:?задайте в .env}
+    REVALIDATE_SECRET: ${REVALIDATE_SECRET:?задайте в .env}
+    WEB_INTERNAL_URL: http://web:3000
+    RESEND_API_KEY: ${RESEND_API_KEY:?задайте в .env}
+    EMAIL_FROM: ${EMAIL_FROM:?задайте в .env}
+    AUDIO_BASE_URL: ${AUDIO_BASE_URL:-}
+    # Перед API только контейнер web из внутренней сети.
+    TRUST_PROXY: uniquelocal
+  logging: *logging
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: oxu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте в .env}
+      POSTGRES_DB: oxu
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      # -h 127.0.0.1: во время initdb сервер слушает только сокет
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U oxu -d oxu"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    logging: *logging
+
+  # Миграции, Коран и уроки. Повторный запуск безопасен, правки из админки сохраняются.
+  setup:
+    <<: *api
+    command: ["sh", "-c", "bun run db:migrate && bun run data:import && bun run db:seed"]
+    restart: "no"
+    # Том создаётся здесь, пока его не занял backup: иначе владельцем папки стал бы root.
+    volumes: ["uploads:/uploads"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *api
+    restart: unless-stopped
+    volumes: ["uploads:/uploads"]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build: { context: ., target: web }
+    image: oxu-web
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:4000
+      BETTER_AUTH_URL: ${SITE_URL:?задайте в .env}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:?задайте в .env}
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/haqqinda"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging: *logging
+
+  # Единственный вход снаружи: сертификат HTTPS и настоящий IP посетителя.
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_URL: ${SITE_URL:?задайте в .env}
+    ports:
+      - "${HTTP_PORT:-80}:${HTTP_PORT:-80}"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      web: { condition: service_healthy }
+    logging: *logging
+
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    entrypoint: ["sh", "/backup.sh"]
+    command: ["daily"]
+    environment:
+      PGHOST: db
+      PGUSER: oxu
+      PGDATABASE: oxu
+      PGPASSWORD: ${POSTGRES_PASSWORD:?задайте в .env}
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./docker/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+      - uploads:/uploads
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    logging: *logging
+
+volumes:
+  db-data:
+  uploads:
+  caddy-data:

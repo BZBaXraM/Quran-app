@@ -1,0 +1,17 @@
+# Присланный снаружи X-Forwarded-For Caddy заменяет настоящим IP: на нём держится лимит входа.
+{$SITE_URL} {
+	encode zstd gzip
+	header {
+		# defer: после ответа приложения, иначе заголовки helmet задвоятся.
+		defer
+		-Server
+		-X-Powered-By
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000"
+	}
+	# Сброс кеша нужен только API, и он ходит внутри сети.
+	respond /internal/* 404
+	reverse_proxy web:3000
+}

@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   // Правила для агентов лежат в корневом CLAUDE.md, версии закреплены в ТЗ.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // Только для Docker: next start с такой сборкой не работает.
+  ...(process.env.NEXT_OUTPUT === "standalone" && {
+    output: "standalone" as const,
+    outputFileTracingRoot: fileURLToPath(new URL("../..", import.meta.url)),
+  }),
   transpilePackages: ["@oxu/shared"],
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
