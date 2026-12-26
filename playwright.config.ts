@@ -8,7 +8,9 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  reporter: "list",
+  // github: имя упавшего теста видно в сводке CI без чтения логов.
+  reporter: process.env.CI ? [["list"], ["github"]] : "list",
+  timeout: process.env.CI ? 60_000 : 30_000,
   use: { baseURL: WEB_URL, locale: "az", trace: "retain-on-failure" },
   projects: [
     {

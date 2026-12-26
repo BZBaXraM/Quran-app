@@ -13,16 +13,19 @@ async function signIn(page: Page, email: string, password = PASSWORD) {
 
 const saved = (page: Page, method: string, path: string) =>
   page.waitForResponse((res) => res.request().method() === method && res.url().includes(path));
-const bookmark = (page: Page, number: number) =>
-  page.getByRole("button", { name: `${number}. ayəyə əlfəcin`, exact: true });
+const bookmark = (page: Page, number: number) => page.locator(`#ayah-${number} [data-bookmark]`); // поиск по роли среди 6000 слов занимает секунды
 
 test("гость ставит закладку: вход, возврат к аяту, закладка, удаление аккаунта", async ({
   page,
 }) => {
   await page.goto("/quran/2");
   await page.locator("#ayah-3").scrollIntoViewIfNeeded();
-  await bookmark(page, 3).click();
-  await expect(page).toHaveURL(/\/giris\?next=/);
+  await expect(bookmark(page, 3)).toHaveAccessibleName("3. ayəyə əlfəcin");
+  // Нажатие до загрузки скрипта ничего не делает, поэтому повторяем.
+  await expect(async () => {
+    if (await bookmark(page, 3).isVisible()) await bookmark(page, 3).click({ timeout: 1000 });
+    await expect(page).toHaveURL(/\/giris\?next=/, { timeout: 2000 });
+  }).toPass();
   await page.getByRole("link", { name: "Qeydiyyatdan keç" }).click();
   const email = await signUp(page);
   await expect(page).toHaveURL("/quran/2#ayah-3");

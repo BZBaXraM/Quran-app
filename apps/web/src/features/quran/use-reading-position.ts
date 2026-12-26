@@ -21,7 +21,7 @@ export function useReadingPosition(root: RefObject<HTMLElement | null>, firstAya
   const queryClient = useQueryClient();
   const { data: session } = useSession();
   const isSignedIn = Boolean(session);
-  // Прокрутка могла случиться раньше, чем пришёл ответ о входе: её нельзя потерять.
+  // Прокрутить могли раньше, чем загрузился скрипт или пришёл ответ о входе: это тоже чтение.
   const wasActive = useRef(false);
 
   // Layout: при уходе со страницы очистка должна успеть, пока аяты ещё в документе.
@@ -51,7 +51,7 @@ export function useReadingPosition(root: RefObject<HTMLElement | null>, firstAya
       if (timer && document.visibilityState === "hidden") save();
     };
 
-    if (wasActive.current) onActivity();
+    if (wasActive.current || window.scrollY > 0) onActivity();
     window.addEventListener("scroll", onActivity, { passive: true });
     window.addEventListener("click", onActivity);
     document.addEventListener("visibilitychange", onLeave);
