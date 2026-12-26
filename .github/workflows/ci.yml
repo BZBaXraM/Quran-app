@@ -64,4 +64,9 @@ jobs:
           curl --fail --silent http://localhost/quran/1 | grep --quiet 'data-word="1:1"'
           docker compose -f docker-compose.prod.yml exec -T backup sh /backup.sh once
       - if: failure()
-        run: docker compose -f docker-compose.prod.yml logs --tail 100
+        # Сводка видна на странице запуска без чтения логов. %0A: перевод строки в аннотации.
+        run: |
+          docker compose -f docker-compose.prod.yml logs --tail 100
+          state=$(docker compose -f docker-compose.prod.yml ps -a --format '{{.Service}}: {{.Status}}')
+          log=$(docker compose -f docker-compose.prod.yml logs --no-color --tail 8 | cut -c1-200)
+          printf '::error title=Состояние контейнеров::%s\n' "$(printf '%s\n\n%s' "$state" "$log" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
