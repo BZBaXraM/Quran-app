@@ -164,7 +164,8 @@
       "required": "Bütün sahələri doldurun.",
       "email": "Email düzgün yazılmayıb.",
       "newPassword": "Şifrə ən azı 8 simvol olmalıdır."
-    }
+    },
+    "admin": "İdarəetmə"
   },
   "errors": {
     "INTERNAL": "Xəta baş verdi. Bir az sonra yenidən cəhd edin.",
@@ -232,7 +233,8 @@
     "again": "Yenidən",
     "guestResult": "Nəticəni saxlamaq və növbəti dərsi açmaq üçün qeydiyyatdan keçin.",
     "placementTitle": "Test: {title}",
-    "placementIntro": "15 sual. Keçmək üçün ən azı 90% düzgün cavab lazımdır. Cavablar testin sonunda yoxlanılır."
+    "placementIntro": "15 sual. Keçmək üçün ən azı 90% düzgün cavab lazımdır. Cavablar testin sonunda yoxlanılır.",
+    "rule": "Burada hansı qayda var?"
   },
   "panel": {
     "title": "Panel",
@@ -249,7 +251,14 @@
     "position": "Son oxuduğunuz yer",
     "noPosition": "Hələ oxumağa başlamamısınız",
     "alphabet": "Əlifba",
-    "settings": "Parametrlər"
+    "settings": "Parametrlər",
+    "offerTitle": "Transkripsiyaya daha az baxın",
+    "offerTap": "Artıq hecaları özünüz oxuya bilirsiniz. Transkripsiyanı yalnız sözə toxunanda göstərək?",
+    "offerHidden": "Kursu bitirdiniz. İndi transkripsiyanı tamamilə gizlədib ərəbcə oxumağa keçək?",
+    "offerAccept": "Bəli, dəyiş",
+    "offerDecline": "Xeyr, belə qalsın",
+    "offerAccepted": "Dəyişdirildi. Bunu parametrlərdə geri qaytara bilərsiniz.",
+    "offerDeclined": "Yaxşı, heç nə dəyişmədi. Bunu parametrlərdə özünüz dəyişə bilərsiniz."
   },
   "review": {
     "title": "Təkrar",
@@ -266,5 +275,95 @@
     "doneTitle": "Bu günlük bu qədər",
     "doneText": "Təkrarlanan kartlar: {count}",
     "toPanel": "Panelə qayıt"
+  },
+  "rules": {
+    "nun_izhar": "İzhar",
+    "nun_idgham": "İdğam",
+    "nun_iqlab": "İqlab",
+    "nun_ikhfa": "İxfa",
+    "mim_izhar": "Mimin izharı",
+    "mim_idgham": "Mimin idğamı",
+    "mim_ikhfa": "Mimin ixfası",
+    "qalqala": "Qalqalə",
+    "ghunna": "Ğunnə",
+    "madd_natural": "Təbii mədd",
+    "madd_muttasil": "Müttəsil mədd",
+    "madd_munfasil": "Münfəsil mədd",
+    "madd_lazim": "Lazım mədd",
+    "stop_must": "Dayanmaq lazımdır",
+    "stop_better": "Dayanmaq daha yaxşıdır",
+    "stop_may": "Hər ikisi olar",
+    "go_better": "Davam etmək daha yaxşıdır",
+    "stop_never": "Dayanmayın",
+    "stop_one": "İki yerdən birində dayanın"
+  },
+  "admin": {
+    "title": "İdarəetmə",
+    "edited": "Dəyişdirilib",
+    "lesson": "Dərsin redaktəsi",
+    "save": "Yadda saxla",
+    "saved": "Yadda saxlanıldı.",
+    "notPublished": "Yadda saxlanıldı, amma surə səhifəsi bir saata qədər köhnə qala bilər.",
+    "remove": "Sil",
+    "lessonTitle": "Dərsin adı",
+    "intro": "İzah kartları",
+    "card": "Kart {number}",
+    "cardTitle": "Başlıq",
+    "cardText": "Mətn",
+    "examples": "Nümunələr: hər sətirdə bir hərf, heca və ya sözə keçid (1:2:1)",
+    "addCard": "Kart əlavə et",
+    "exercises": "Tapşırıqlar",
+    "exercisesHint": "8–12 tapşırıq. Quran sözü keçidlə verilir: surə:ayə:söz (1:2:1) və ya bir neçə söz (1:2:1-4). Söz yadda saxladıqdan sonra tapşırığın altında görünür.",
+    "exercise": "Tapşırıq {number}",
+    "addExercise": "Tapşırıq əlavə et",
+    "type": "Növ",
+    "prompt": "Sual: hərf, heca və ya sözə keçid",
+    "audioKey": "Audio açarı (letter:ba)",
+    "options": "Variantlar, hər sətirdə biri",
+    "pairs": "Cütlər: hər sətirdə hərf, boşluq və onun forması",
+    "tiles": "Hərflər, hər sətirdə biri",
+    "answer": "Düzgün variantın nömrəsi",
+    "order": "Hərflərin düzgün sırası (məsələn: 2 1 3)",
+    "items": "Təkrar kartları, hər sətirdə biri (word:1:2:1)",
+    "types": {
+      "see_choose_translit": "Ərəbcəyə baxıb oxunuşu seç",
+      "translit_choose_arabic": "Oxunuşa baxıb ərəbcəni seç",
+      "listen_choose": "Dinlə və seç",
+      "choose_rule": "Təcvid qaydasını seç",
+      "match_forms": "Hərf formalarını birləşdir",
+      "build_word": "Sözü yığ",
+      "read_aloud": "Ucadan oxu"
+    },
+    "problem": {
+      "answer": "Tapşırıq {number}: göstərilən cavab düzgün deyil və ya bir neçə variant düzgündür.",
+      "duplicates": "Tapşırıq {number}: variantlar təkrarlanır.",
+      "pairs": "Tapşırıq {number}: hərf və forması uyğun gəlmir.",
+      "build": "Tapşırıq {number}: hərflərdən bu söz alınmır.",
+      "ref": "Belə söz və ya hərf yoxdur: {value}"
+    },
+    "audioTitle": "Hərflərin audiosu",
+    "audioRules": "Yalnız MP3, 1 MB-a qədər.",
+    "audioCount": "Yüklənib: {count} / {total}",
+    "name": "Adı",
+    "harakat": {
+      "fatha": "Fəthə",
+      "kasra": "Kəsrə",
+      "damma": "Dammə"
+    },
+    "upload": "Yüklə",
+    "replace": "Əvəz et",
+    "uploading": "Yüklənir…",
+    "translitTitle": "Transkripsiya",
+    "ayah": "Surə:ayə",
+    "open": "Aç",
+    "ayahMissing": "Belə ayə yoxdur. Nümunə: 11:41",
+    "toCheck": "Yoxlanmalı ayələr",
+    "overrides": "Düzəlişlər",
+    "noOverrides": "Hələ düzəliş yoxdur.",
+    "reviewed": "Müəllim bu ayənin transkripsiyasını yoxlayıb",
+    "overridden": "Düzəliş edilib",
+    "translit": "Dəqiq transkripsiya",
+    "note": "Qeyd",
+    "restore": "Alqoritmin variantına qayıt"
   }
 }

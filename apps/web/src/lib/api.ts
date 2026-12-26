@@ -1,4 +1,9 @@
 import {
+  adminAudioListSchema,
+  adminAyahSchema,
+  adminLessonListSchema,
+  adminLessonSchema,
+  adminOverrideListSchema,
   courseResponseSchema,
   dashboardResponseSchema,
   dueResponseSchema,
@@ -46,7 +51,7 @@ async function getPersonal<T extends z.ZodType>(path: string, schema: T) {
   const res = await fetch(`${API_URL}/api/v1${path}`, { headers: { cookie }, cache: "no-store" });
   if (res.status === 401) return { status: "guest" as const };
   if (res.status === 403) return { status: "locked" as const };
-  if (res.status === 404) return { status: "missing" as const };
+  if (res.status === 404 || res.status === 400) return { status: "missing" as const };
   if (!res.ok) throw new Error(`API ${path}: ${res.status}`);
   return { status: "ok" as const, data: schema.parse(await res.json()) as z.output<T> };
 }
@@ -73,3 +78,15 @@ export const fetchLesson = cache((slug: string) =>
 
 export const fetchPlacement = (module: string, id: string) =>
   getPersonal(`/modules/${encodeURIComponent(module)}/placement?id=${id}`, placementResponseSchema);
+
+export const fetchAdminLessons = () => getPersonal("/admin/lessons", adminLessonListSchema);
+
+export const fetchAdminLesson = (slug: string) =>
+  getPersonal(`/admin/lessons/${encodeURIComponent(slug)}`, adminLessonSchema);
+
+export const fetchAdminAudio = () => getPersonal("/admin/audio", adminAudioListSchema);
+
+export const fetchOverrides = () => getPersonal("/admin/translit", adminOverrideListSchema);
+
+export const fetchAdminAyah = (surah: string, ayah: string) =>
+  getPersonal(`/admin/translit/${surah}/${ayah}`, adminAyahSchema);

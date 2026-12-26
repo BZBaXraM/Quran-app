@@ -20,6 +20,10 @@ export type Review = z.infer<typeof reviewSchema>;
 export const reviewResponseSchema = z.object({ dueAt: z.string(), isDueToday: z.boolean() });
 export type ReviewResponse = z.infer<typeof reviewResponseSchema>;
 
+export const translitOfferSchema = z.enum(["tap", "hidden"]);
+export type TranslitOffer = z.infer<typeof translitOfferSchema>;
+export const declineOfferSchema = z.object({ offer: translitOfferSchema });
+
 export const dashboardResponseSchema = z.object({
   /** null, если пройдены все уроки. */
   nextLesson: z
@@ -28,5 +32,7 @@ export const dashboardResponseSchema = z.object({
   dueCount: z.number(),
   streak: z.object({ days: z.number(), isTodayDone: z.boolean() }),
   position: ayahPlaceSchema.nullable(),
+  /** Предложение реже показывать транскрипцию (после модулей 4 и 8). */
+  translitOffer: translitOfferSchema.nullable(),
 });
 export type DashboardResponse = z.infer<typeof dashboardResponseSchema>;

@@ -3,7 +3,7 @@ import { useCallback, useSyncExternalStore } from "react";
 import { resetSettings } from "@/features/settings/store";
 import { request } from "@/lib/client";
 
-type Session = { user: { name: string; email: string } };
+type Session = { user: { name: string; email: string; role: "user" | "admin" } };
 
 /** null у гостя. Cookie сессии браузеру не видна, поэтому спрашиваем сервер. */
 export const sessionQuery = queryOptions({

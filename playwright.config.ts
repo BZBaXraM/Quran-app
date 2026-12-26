@@ -3,6 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 // Свои порты: E2E не мешают запущенному bun run dev.
 const API_URL = "http://localhost:4010";
 const WEB_URL = "http://localhost:3010";
+const REVALIDATE_SECRET = "e2e-revalidate-secret";
 
 export default defineConfig({
   testDir: "e2e",
@@ -28,6 +29,7 @@ export default defineConfig({
       env: {
         API_PORT: "4010",
         BETTER_AUTH_URL: WEB_URL,
+        REVALIDATE_SECRET,
         AUDIO_BASE_URL: `${WEB_URL}/e2e-audio`,
       },
     },
@@ -37,7 +39,7 @@ export default defineConfig({
       cwd: "apps/web",
       url: WEB_URL,
       timeout: 120_000,
-      env: { API_INTERNAL_URL: API_URL },
+      env: { API_INTERNAL_URL: API_URL, REVALIDATE_SECRET },
     },
   ],
 });

@@ -1,0 +1,989 @@
+{
+  "slug": "sureler",
+  "position": 8,
+  "titleAz": "Surələri oxumaq",
+  "lessons": [
+    {
+      "slug": "sure-1",
+      "titleAz": "1. əl-Fatihə",
+      "intro": [
+        {
+          "title": "əl-Fatihə surəsi",
+          "text": "Bu surə Quranı açır və hər namazda oxunur. 7 ayədən ibarətdir, birinci ayə bəsmələdir.",
+          "examples": []
+        },
+        {
+          "title": "Ayə-ayə oxuyun",
+          "text": "Hər ayəni əvvəlcə özünüz ucadan oxuyun, sonra «Göstər» düyməsi ilə yoxlayın və qiraətçini dinləyin. Ayənin sonunda dayanın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "1:1:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "1:7:4-6"
+          },
+          "options": ["1:7:7-9", "1:7:4-6", "1:4:1-3", "1:2:1-2"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "1:2:1-4"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "1:4:1-3",
+          "options": [
+            {
+              "word": "1:5:1-2"
+            },
+            {
+              "word": "1:2:3-4"
+            },
+            {
+              "word": "1:5:3-4"
+            },
+            {
+              "word": "1:4:1-3"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "1:3:1-2"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "1:6:1-3"
+          },
+          "options": ["1:6:1-3", "1:5:3-4", "1:2:3-4", "1:1:1-2"],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "1:4:1-3"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "1:5:3",
+          "options": [
+            {
+              "word": "1:5:1"
+            },
+            {
+              "word": "1:7:8"
+            },
+            {
+              "word": "1:5:3"
+            },
+            {
+              "word": "1:2:2"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "1:5:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "1:1:1"
+          },
+          "options": ["1:2:3", "1:1:1", "1:7:5", "1:4:2"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "1:6:1-3"
+          }
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "1:7:1-9"
+          }
+        }
+      ],
+      "items": [
+        "word:1:1:1",
+        "word:1:1:2",
+        "word:1:1:3",
+        "word:1:1:4",
+        "word:1:2:1",
+        "word:1:2:2",
+        "word:1:2:3",
+        "word:1:2:4",
+        "word:1:4:1",
+        "word:1:4:2"
+      ]
+    },
+    {
+      "slug": "sure-112",
+      "titleAz": "112. əl-İxlas",
+      "intro": [
+        {
+          "title": "əl-İxlas surəsi",
+          "text": "Bu surə 4 ayədən ibarətdir. Surəyə başlamazdan əvvəl bəsmələ oxunur.",
+          "examples": []
+        },
+        {
+          "title": "Ayə-ayə oxuyun",
+          "text": "Hər ayəni əvvəlcə özünüz ucadan oxuyun, sonra «Göstər» düyməsi ilə yoxlayın və qiraətçini dinləyin. Ayənin sonunda dayanın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "112:1:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "112:4:4-5"
+          },
+          "options": ["112:4:4-5", "112:3:1-2", "112:3:3-4", "112:1:3-4"],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "112:2:1-2"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "112:1:1-2",
+          "options": [
+            {
+              "word": "112:1:3-4"
+            },
+            {
+              "word": "112:1:1-2"
+            },
+            {
+              "word": "112:3:1-2"
+            },
+            {
+              "word": "112:3:3-4"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "112:3:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "112:4:1-3"
+          },
+          "options": ["112:3:1-2", "112:4:1-3", "112:1:1-2", "112:3:3-4"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "112:4:1-5"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "112:3:1-2",
+          "options": [
+            {
+              "word": "112:1:1-2"
+            },
+            {
+              "word": "112:1:3-4"
+            },
+            {
+              "word": "112:3:1-2"
+            },
+            {
+              "word": "112:3:3-4"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "112:2:2"
+          },
+          "options": ["112:3:2", "112:1:4", "112:2:2", "112:3:4"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "112:4:2",
+          "options": [
+            {
+              "word": "112:3:3"
+            },
+            {
+              "word": "112:3:2"
+            },
+            {
+              "word": "112:4:2"
+            },
+            {
+              "word": "112:3:4"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "112:3:4"
+          },
+          "options": ["112:3:4", "112:3:3", "112:3:2", "112:1:4"],
+          "answer": 0
+        }
+      ],
+      "items": [
+        "word:112:1:3",
+        "word:112:1:4",
+        "word:112:2:2",
+        "word:112:3:2",
+        "word:112:3:3",
+        "word:112:3:4",
+        "word:112:4:2",
+        "word:112:4:3",
+        "word:112:4:4"
+      ]
+    },
+    {
+      "slug": "sure-113",
+      "titleAz": "113. əl-Fələq",
+      "intro": [
+        {
+          "title": "əl-Fələq surəsi",
+          "text": "Bu surə 5 ayədən ibarətdir. Surəyə başlamazdan əvvəl bəsmələ oxunur.",
+          "examples": []
+        },
+        {
+          "title": "Ayə-ayə oxuyun",
+          "text": "Hər ayəni əvvəlcə özünüz ucadan oxuyun, sonra «Göstər» düyməsi ilə yoxlayın və qiraətçini dinləyin. Ayənin sonunda dayanın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "113:1:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "113:4:4-5"
+          },
+          "options": ["113:2:3-4", "113:4:4-5", "113:5:4-5", "113:3:4-5"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "113:2:1-4"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "113:2:1-2",
+          "options": [
+            {
+              "word": "113:5:4-5"
+            },
+            {
+              "word": "113:2:1-2"
+            },
+            {
+              "word": "113:2:3-4"
+            },
+            {
+              "word": "113:3:4-5"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "113:3:1-5"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "113:3:4-5"
+          },
+          "options": ["113:3:4-5", "113:2:3-4", "113:2:1-2", "113:5:4-5"],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "113:4:1-5"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "113:1:3-4",
+          "options": [
+            {
+              "word": "113:5:4-5"
+            },
+            {
+              "word": "113:1:3-4"
+            },
+            {
+              "word": "113:2:3-4"
+            },
+            {
+              "word": "113:4:4-5"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "113:5:1-5"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "113:1:2"
+          },
+          "options": ["113:3:1", "113:2:4", "113:2:2", "113:1:2"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "113:5:5",
+          "options": [
+            {
+              "word": "113:2:4"
+            },
+            {
+              "word": "113:3:1"
+            },
+            {
+              "word": "113:5:5"
+            },
+            {
+              "word": "113:3:5"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "113:5:3"
+          },
+          "options": ["113:3:1", "113:3:3", "113:5:5", "113:5:3"],
+          "answer": 3
+        }
+      ],
+      "items": [
+        "word:113:1:2",
+        "word:113:1:3",
+        "word:113:1:4",
+        "word:113:2:2",
+        "word:113:2:4",
+        "word:113:3:1",
+        "word:113:3:3",
+        "word:113:3:4",
+        "word:113:3:5",
+        "word:113:4:3"
+      ]
+    },
+    {
+      "slug": "sure-114",
+      "titleAz": "114. ən-Nas",
+      "intro": [
+        {
+          "title": "ən-Nas surəsi",
+          "text": "Bu surə 6 ayədən ibarətdir. Surəyə başlamazdan əvvəl bəsmələ oxunur.",
+          "examples": []
+        },
+        {
+          "title": "Ayə-ayə oxuyun",
+          "text": "Hər ayəni əvvəlcə özünüz ucadan oxuyun, sonra «Göstər» düyməsi ilə yoxlayın və qiraətçini dinləyin. Ayənin sonunda dayanın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "114:1:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "114:1:1-2"
+          },
+          "options": ["114:2:1-2", "114:1:1-2", "114:5:4-5", "114:4:1-2"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "114:2:1-2"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "114:2:1-2",
+          "options": [
+            {
+              "word": "114:1:3-4"
+            },
+            {
+              "word": "114:3:1-2"
+            },
+            {
+              "word": "114:5:4-5"
+            },
+            {
+              "word": "114:2:1-2"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "114:3:1-2"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "114:4:3-4"
+          },
+          "options": ["114:3:1-2", "114:2:1-2", "114:1:3-4", "114:4:3-4"],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "114:4:1-4"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "114:1:2",
+          "options": [
+            {
+              "word": "114:5:4"
+            },
+            {
+              "word": "114:5:1"
+            },
+            {
+              "word": "114:4:2"
+            },
+            {
+              "word": "114:1:2"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "114:5:1-5"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "114:4:3"
+          },
+          "options": ["114:6:2", "114:4:4", "114:4:3", "114:5:2"],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "114:6:1-3"
+          }
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "114:3:1",
+          "options": [
+            {
+              "word": "114:3:1"
+            },
+            {
+              "word": "114:1:4"
+            },
+            {
+              "word": "114:2:1"
+            },
+            {
+              "word": "114:4:2"
+            }
+          ],
+          "answer": 0
+        }
+      ],
+      "items": [
+        "word:114:1:2",
+        "word:114:1:3",
+        "word:114:1:4",
+        "word:114:2:1",
+        "word:114:3:1",
+        "word:114:4:2",
+        "word:114:4:3",
+        "word:114:4:4",
+        "word:114:5:1",
+        "word:114:5:2"
+      ]
+    },
+    {
+      "slug": "sure-108",
+      "titleAz": "108. əl-Kovsər",
+      "intro": [
+        {
+          "title": "əl-Kovsər surəsi",
+          "text": "Bu surə 3 ayədən ibarətdir. Surəyə başlamazdan əvvəl bəsmələ oxunur.",
+          "examples": []
+        },
+        {
+          "title": "Ayə-ayə oxuyun",
+          "text": "Hər ayəni əvvəlcə özünüz ucadan oxuyun, sonra «Göstər» düyməsi ilə yoxlayın və qiraətçini dinləyin. Ayənin sonunda dayanın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "108:1:1-3"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "108:1:1-3"
+          },
+          "options": ["108:3:1-2", "108:3:3-4", "108:1:1-3", "108:2:1-3"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "108:2:1-3",
+          "options": [
+            {
+              "word": "108:2:1-3"
+            },
+            {
+              "word": "108:3:1-2"
+            },
+            {
+              "word": "108:1:1-3"
+            },
+            {
+              "word": "108:3:3-4"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "108:2:1-3"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "108:3:1-2"
+          },
+          "options": ["108:3:3-4", "108:1:1-3", "108:2:1-3", "108:3:1-2"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "108:3:3-4",
+          "options": [
+            {
+              "word": "108:1:1-3"
+            },
+            {
+              "word": "108:3:3-4"
+            },
+            {
+              "word": "108:3:1-2"
+            },
+            {
+              "word": "108:2:1-3"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "108:3:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "108:2:2"
+          },
+          "options": ["108:2:2", "108:3:1", "108:3:2", "108:3:4"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "108:3:4",
+          "options": [
+            {
+              "word": "108:2:3"
+            },
+            {
+              "word": "108:1:1"
+            },
+            {
+              "word": "108:3:4"
+            },
+            {
+              "word": "108:1:3"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "108:1:1"
+          },
+          "options": ["108:2:3", "108:3:1", "108:1:1", "108:3:4"],
+          "answer": 2
+        }
+      ],
+      "items": [
+        "word:108:1:1",
+        "word:108:1:2",
+        "word:108:1:3",
+        "word:108:2:1",
+        "word:108:2:2",
+        "word:108:2:3",
+        "word:108:3:1",
+        "word:108:3:2",
+        "word:108:3:4"
+      ]
+    },
+    {
+      "slug": "sure-103",
+      "titleAz": "103. əl-Əsr",
+      "intro": [
+        {
+          "title": "əl-Əsr surəsi",
+          "text": "Bu surə 3 ayədən ibarətdir. Surəyə başlamazdan əvvəl bəsmələ oxunur.",
+          "examples": []
+        },
+        {
+          "title": "Ayə-ayə oxuyun",
+          "text": "Hər ayəni əvvəlcə özünüz ucadan oxuyun, sonra «Göstər» düyməsi ilə yoxlayın və qiraətçini dinləyin. Ayənin sonunda dayanın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "103:1:1"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "103:3:4-6"
+          },
+          "options": ["103:3:1-3", "103:3:7-9", "103:3:4-6", "103:2:1-2"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "103:2:1-2",
+          "options": [
+            {
+              "word": "103:1:1"
+            },
+            {
+              "word": "103:3:1-3"
+            },
+            {
+              "word": "103:2:3-4"
+            },
+            {
+              "word": "103:2:1-2"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "103:2:1-4"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "103:2:3-4"
+          },
+          "options": ["103:1:1", "103:2:3-4", "103:2:1-2", "103:3:1-3"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "103:3:7-9",
+          "options": [
+            {
+              "word": "103:3:1-3"
+            },
+            {
+              "word": "103:3:4-6"
+            },
+            {
+              "word": "103:1:1"
+            },
+            {
+              "word": "103:3:7-9"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "103:3:1-9"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "103:3:3"
+          },
+          "options": ["103:3:1", "103:2:3", "103:2:1", "103:3:3"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "103:2:3",
+          "options": [
+            {
+              "word": "103:2:1"
+            },
+            {
+              "word": "103:2:4"
+            },
+            {
+              "word": "103:3:2"
+            },
+            {
+              "word": "103:2:3"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "103:3:2"
+          },
+          "options": ["103:2:1", "103:2:3", "103:3:2", "103:3:1"],
+          "answer": 2
+        }
+      ],
+      "items": [
+        "word:103:1:1",
+        "word:103:2:1",
+        "word:103:2:2",
+        "word:103:2:3",
+        "word:103:2:4",
+        "word:103:3:1",
+        "word:103:3:2",
+        "word:103:3:3",
+        "word:103:3:4",
+        "word:103:3:5"
+      ]
+    },
+    {
+      "slug": "sure-110",
+      "titleAz": "110. ən-Nəsr",
+      "intro": [
+        {
+          "title": "ən-Nəsr surəsi",
+          "text": "Bu surə 3 ayədən ibarətdir. Surəyə başlamazdan əvvəl bəsmələ oxunur.",
+          "examples": []
+        },
+        {
+          "title": "Ayə-ayə oxuyun",
+          "text": "Hər ayəni əvvəlcə özünüz ucadan oxuyun, sonra «Göstər» düyməsi ilə yoxlayın və qiraətçini dinləyin. Ayənin sonunda dayanın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "110:1:1-5"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "110:3:6-7"
+          },
+          "options": ["110:3:6-7", "110:1:1-3", "110:2:6-7", "110:1:4-5"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "110:3:4-5",
+          "options": [
+            {
+              "word": "110:3:6-7"
+            },
+            {
+              "word": "110:2:6-7"
+            },
+            {
+              "word": "110:3:4-5"
+            },
+            {
+              "word": "110:2:4-5"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "110:2:1-7"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "110:3:1-3"
+          },
+          "options": ["110:3:4-5", "110:2:6-7", "110:3:1-3", "110:1:1-3"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "110:1:4-5",
+          "options": [
+            {
+              "word": "110:2:4-5"
+            },
+            {
+              "word": "110:1:4-5"
+            },
+            {
+              "word": "110:3:6-7"
+            },
+            {
+              "word": "110:2:6-7"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "110:3:1-7"
+          }
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "110:3:3"
+          },
+          "options": ["110:3:6", "110:3:3", "110:2:1", "110:3:1"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "110:1:5",
+          "options": [
+            {
+              "word": "110:3:1"
+            },
+            {
+              "word": "110:2:1"
+            },
+            {
+              "word": "110:3:6"
+            },
+            {
+              "word": "110:1:5"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "110:3:4"
+          },
+          "options": ["110:3:1", "110:1:3", "110:3:4", "110:1:5"],
+          "answer": 2
+        }
+      ],
+      "items": [
+        "word:110:1:1",
+        "word:110:1:2",
+        "word:110:1:3",
+        "word:110:1:4",
+        "word:110:1:5",
+        "word:110:2:1",
+        "word:110:2:2",
+        "word:110:2:3",
+        "word:110:2:5",
+        "word:110:2:7"
+      ]
+    }
+  ]
+}

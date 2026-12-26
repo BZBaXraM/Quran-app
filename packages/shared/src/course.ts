@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { RULES } from "./tajweed";
 
-export const wordRefSchema = z.string().regex(/^\d{1,3}:\d{1,3}:\d{1,3}$/);
+/** Слово "сура:аят:слово" или несколько слов подряд "сура:аят:от-до". */
+export const wordRefSchema = z.string().regex(/^\d{1,3}:\d{1,3}:\d{1,3}(-\d{1,3})?$/);
 
 /** Буква или слог текстом, слово Корана только ссылкой "сура:аят:слово". */
 export const arabicRefSchema = z.union([
@@ -43,6 +45,13 @@ export const exerciseSchema = z.discriminatedUnion("type", [
     target: arabicRefSchema,
     tiles: z.array(z.string()).min(2),
     answer: z.array(index).min(2),
+  }),
+  /** Какое правило таджвида есть в этих словах. Ответ сверяется со знаками в самом тексте. */
+  z.object({
+    type: z.literal("choose_rule"),
+    prompt: z.object({ word: wordRefSchema }).strict(),
+    options: z.array(z.enum(RULES)).min(2),
+    answer: index,
   }),
   z.object({ type: z.literal("read_aloud"), prompt: arabicRefSchema }),
 ]);
@@ -97,10 +106,16 @@ const chooseSchema = z.object({
   prompt: z.string(),
   options: z.array(arabicViewSchema),
 });
+const ruleSchema = z.object({
+  type: z.literal("choose_rule"),
+  prompt: arabicViewSchema,
+  options: z.array(z.enum(RULES)),
+});
 
 const exerciseViewSchema = z.discriminatedUnion("type", [
   seeSchema.extend({ answer: index }),
   chooseSchema.extend({ answer: index }),
+  ruleSchema.extend({ answer: index }),
   z.object({
     type: z.literal("listen_choose"),
     audio: clipSchema,
@@ -172,7 +187,7 @@ export const placementResponseSchema = z.object({
   questions: z.array(
     z.object({
       key: z.string(),
-      exercise: z.discriminatedUnion("type", [seeSchema, chooseSchema]),
+      exercise: z.discriminatedUnion("type", [seeSchema, chooseSchema, ruleSchema]),
     }),
   ),
 });

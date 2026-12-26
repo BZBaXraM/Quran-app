@@ -7,8 +7,9 @@ import { limitBody } from "./middleware/body-limit";
 import { errorHandler, notFound } from "./middleware/error";
 import { limitByIp } from "./middleware/rate-limit";
 import { requestLog } from "./middleware/request-log";
-import { optionalUser, requireUser } from "./middleware/session";
+import { optionalUser, requireAdmin, requireUser } from "./middleware/session";
 import { accountRoutes } from "./modules/account/routes";
+import { adminRoutes } from "./modules/admin/routes";
 import { bookmarkRoutes } from "./modules/bookmarks/routes";
 import { dashboardRoutes } from "./modules/dashboard/routes";
 import { healthRoutes } from "./modules/health/routes";
@@ -18,6 +19,7 @@ import { quranRoutes } from "./modules/quran/routes";
 import { readingRoutes } from "./modules/reading/routes";
 import { reviewRoutes } from "./modules/reviews/routes";
 import { settingsRoutes } from "./modules/settings/routes";
+import type { Revalidate } from "./revalidate";
 
 const MINUTE = 60_000;
 
@@ -37,13 +39,16 @@ type AppOptions = {
   trustProxy?: string;
   /** Папка с загруженным аудио букв. */
   uploadDir: string;
+  /** Сброс кеша суры в Next.js после правки в админке. */
+  revalidate: Revalidate;
   /** Часы: тесты переводят их на другой день. */
   now?: () => Date;
 };
 
 /** Собирает приложение без listen, чтобы тесты могли поднять его сами. */
 export function createApp(options: AppOptions): Express {
-  const { db, auth, audioBaseUrl, trustProxy, uploadDir, now = () => new Date() } = options;
+  const { db, auth, audioBaseUrl, trustProxy, uploadDir, revalidate } = options;
+  const { now = () => new Date() } = options;
   const app = express();
   app.set("trust proxy", trustProxy ?? "loopback");
   app.use(helmet());
@@ -74,6 +79,7 @@ export function createApp(options: AppOptions): Express {
     }),
     reviewRoutes(db, { requireUser: onlyUser, audioBaseUrl, now }),
     dashboardRoutes(db, onlyUser, now),
+    adminRoutes(db, { requireAdmin: requireAdmin(auth), uploadDir, revalidate, now }),
   );
   app.use(notFound);
   app.use(errorHandler);

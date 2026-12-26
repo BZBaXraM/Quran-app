@@ -4,6 +4,7 @@ import { createAuth } from "../src/auth";
 import { createDb } from "../src/db/client";
 import type { Email } from "../src/email";
 import { parseEnv } from "../src/env";
+import type { Revalidate } from "../src/revalidate";
 
 const WEB_URL = "http://localhost:3000";
 
@@ -12,11 +13,13 @@ export async function startTestServer({
   audioBaseUrl,
   uploadDir = "./uploads",
   now = () => new Date(),
+  revalidate = async () => true,
 }: {
   databaseUrl?: string;
   audioBaseUrl?: string;
   uploadDir?: string;
   now?: () => Date;
+  revalidate?: Revalidate;
 } = {}) {
   const db = createDb(databaseUrl);
   const emails: Email[] = [];
@@ -28,7 +31,7 @@ export async function startTestServer({
       emails.push(email);
     },
   });
-  const server = createApp({ db, auth, audioBaseUrl, uploadDir, now }).listen(0);
+  const server = createApp({ db, auth, audioBaseUrl, uploadDir, now, revalidate }).listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   const { port } = server.address() as AddressInfo;
   const origin = `http://localhost:${port}`;

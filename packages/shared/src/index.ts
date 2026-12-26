@@ -1,3 +1,4 @@
+export * from "./admin";
 export * from "./app";
 export * from "./course";
 export * from "./default-settings";
@@ -10,3 +11,4 @@ export * from "./personal";
 export * from "./quran";
 export * from "./reviews";
 export * from "./settings";
+export * from "./tajweed";

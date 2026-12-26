@@ -1,5 +1,5 @@
 import type { LessonContent } from "@oxu/shared";
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/client";
 import {
   audioAssets,
@@ -67,6 +67,8 @@ export function findWords(db: Db, refs: string[], reciterKey: string) {
       ref,
       position: words.position,
       text: words.text,
+      leadingMark: words.leadingMark,
+      trailingMark: words.trailingMark,
       translit: words.translitFull,
       audioPath: ayahAudio.path,
       timing: ayahAudio.timing,
@@ -118,11 +120,16 @@ export async function saveModules(db: Db, rows: ModuleRow[]) {
         .returning({ id: modules.id });
       if (!saved) throw new Error(`Модуль ${slug} не сохранён`);
       for (const [i, { slug: lessonSlug, ...content }] of moduleLessons.entries()) {
-        const set = { ...content, moduleId: saved.id, position: i + 1 };
+        const place = { moduleId: saved.id, position: i + 1 };
         await tx
           .insert(lessons)
-          .values({ slug: lessonSlug, ...set })
-          .onConflictDoUpdate({ target: lessons.slug, set });
+          .values({ slug: lessonSlug, ...content, ...place })
+          .onConflictDoUpdate({
+            target: lessons.slug,
+            set: content,
+            setWhere: isNull(lessons.editedAt),
+          });
+        await tx.update(lessons).set(place).where(eq(lessons.slug, lessonSlug));
       }
     }
   });

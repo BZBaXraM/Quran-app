@@ -46,7 +46,7 @@ export function AccountSection() {
     }
   };
 
-  const { name, email } = session.data.user;
+  const { name, email, role } = session.data.user;
   return (
     <div className="flex flex-col items-start gap-4">
       <p className="wrap-anywhere">
@@ -54,6 +54,11 @@ export function AccountSection() {
         <br />
         <span className="text-muted">{email}</span>
       </p>
+      {role === "admin" && (
+        <Link className="button" href="/admin">
+          {t("admin")}
+        </Link>
+      )}
       <button type="button" className="button" onClick={signOut}>
         {t("signOut")}
       </button>

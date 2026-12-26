@@ -1,4 +1,4 @@
-import type { Attempt, LessonContent, Settings, WordTiming } from "@oxu/shared";
+import type { Attempt, LessonContent, Settings, TranslitOffer, WordTiming } from "@oxu/shared";
 import {
   boolean,
   date,
@@ -161,6 +161,8 @@ export const lessons = pgTable(
     exercises: jsonb().$type<LessonContent["exercises"]>().notNull(),
     items: jsonb().$type<LessonContent["items"]>().notNull(),
     isPublished: boolean().notNull().default(true),
+    /** Урок исправлен в админке: сид его содержание больше не меняет. */
+    editedAt: timestamp({ withTimezone: true }),
   },
   (t) => [index().on(t.moduleId)],
 );
@@ -179,6 +181,8 @@ export const userSettings = pgTable("user_settings", {
   theme: text().$type<Settings["theme"]>().notNull(),
   timezone: text().notNull(),
   newCardsPerDay: smallint().notNull(),
+  /** Последнее отклонённое предложение убрать транскрипцию. */
+  declinedOffer: text().$type<TranslitOffer>(),
 });
 
 export const bookmarks = pgTable(

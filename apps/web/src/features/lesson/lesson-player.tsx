@@ -39,11 +39,14 @@ function LessonRun({ lesson, onRetry }: { lesson: LessonResponse; onRetry: () =>
           {introCard.title}
         </h1>
         <p className="whitespace-pre-line text-lg">{introCard.text}</p>
-        <ul dir="rtl" className="grid grid-cols-4 gap-2 empty:hidden">
+        <ul
+          dir="rtl"
+          className={`grid gap-2 empty:hidden ${introCard.examples.some(({ text }) => text.length > 4) ? "grid-cols-2" : "grid-cols-4"}`}
+        >
           {introCard.examples.map((example) => (
             <li
               key={example.text}
-              className="flex flex-col items-center rounded-xl border border-line bg-surface pb-2"
+              className="flex flex-col items-center px-2 text-center rounded-xl border border-line bg-surface pb-2"
             >
               <Arabic>{example.text}</Arabic>
               <span className="text-muted">{example.translit}</span>
@@ -121,9 +124,14 @@ function Feedback({ exercise, given, onContinue }: FeedbackProps) {
 
 function WrongText({ exercise }: { exercise: ExerciseView }) {
   const t = useTranslations("lesson");
+  const rules = useTranslations("rules");
   switch (exercise.type) {
     case "see_choose_translit":
       return t("wrong", { answer: exercise.options[exercise.answer] ?? "" });
+    case "choose_rule": {
+      const right = exercise.options[exercise.answer];
+      return t("wrong", { answer: right ? rules(right) : "" });
+    }
     case "translit_choose_arabic":
     case "listen_choose": {
       const right = exercise.options[exercise.answer];

@@ -228,6 +228,7 @@ describe("панель", () => {
       dueCount: 0,
       streak: { days: 0, isTodayDone: false },
       position: null,
+      translitOffer: null,
     });
   });
 

@@ -4,6 +4,7 @@ import { createDb } from "./db/client";
 import { createEmailSender } from "./email";
 import { parseEnv } from "./env";
 import { logger } from "./logger";
+import { createRevalidate } from "./revalidate";
 
 const env = parseEnv(process.env);
 const db = createDb(env.DATABASE_URL);
@@ -20,6 +21,7 @@ const app = createApp({
   audioBaseUrl: env.AUDIO_BASE_URL,
   trustProxy: env.TRUST_PROXY,
   uploadDir: env.UPLOAD_DIR,
+  revalidate: createRevalidate(env.WEB_INTERNAL_URL, env.REVALIDATE_SECRET),
 });
 
 const server = app.listen(env.API_PORT, (err) => {

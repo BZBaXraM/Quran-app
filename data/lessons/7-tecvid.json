@@ -1,0 +1,914 @@
+{
+  "slug": "tecvid",
+  "position": 7,
+  "titleAz": "Təcvidin əsasları",
+  "lessons": [
+    {
+      "slug": "tecvid-1",
+      "titleAz": "Sükunlu nun: dörd qayda",
+      "intro": [
+        {
+          "title": "Sükunlu nun",
+          "text": "Sükunlu nundan sonra gələn hərf onun necə oxunacağını müəyyən edir. Dörd qayda var. Onlar yalnız sözlər dayanmadan, bitişik oxunanda işləyir.",
+          "examples": []
+        },
+        {
+          "title": "İzhar və idğam",
+          "text": "İzhar: həmzə, hə, ʿəyn, ḥa, ğəyn və xa hərflərindən əvvəl «n» aydın oxunur, nunun üstündə sükun yazılır. İdğam: yə, nun, mim və vavdan əvvəl «n» növbəti hərfə qarışır və burunda uzadılır, lam və radan əvvəl isə tamamilə itir.",
+          "examples": [
+            {
+              "word": "5:110:59-60"
+            },
+            {
+              "word": "2:90:17-18"
+            }
+          ]
+        },
+        {
+          "title": "İqlab",
+          "text": "Bə hərfindən əvvəl «n» səsi «m» kimi, burunda deyilir. Yazıda nunun üstündə kiçik mim olur.",
+          "examples": [
+            {
+              "word": "2:27:5-6"
+            }
+          ]
+        },
+        {
+          "title": "İxfa",
+          "text": "Qalan on beş hərfdən əvvəl «n» gizli, burunda deyilir: nə tam aydın, nə də tam qarışıq. Nunun üstündə işarə olmur.",
+          "examples": [
+            {
+              "word": "2:23:18-19"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:265:19-20"
+          },
+          "options": ["nun_iqlab", "nun_ikhfa", "nun_idgham", "nun_izhar"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:140:18-19"
+          },
+          "options": ["nun_izhar", "nun_iqlab", "nun_ikhfa", "nun_idgham"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:107:14-15"
+          },
+          "options": ["nun_iqlab", "nun_idgham", "nun_ikhfa", "nun_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:49:16-17"
+          },
+          "options": ["nun_idgham", "nun_ikhfa", "nun_iqlab", "nun_izhar"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:62:8-9"
+          },
+          "options": ["nun_idgham", "nun_izhar", "nun_ikhfa", "nun_iqlab"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:89:11-12"
+          },
+          "options": ["nun_idgham", "nun_izhar", "nun_iqlab", "nun_ikhfa"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:230:6-7"
+          },
+          "options": ["nun_ikhfa", "nun_iqlab", "nun_idgham", "nun_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:51:9-10"
+          },
+          "options": ["nun_izhar", "nun_idgham", "nun_iqlab", "nun_ikhfa"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:217:12-13"
+          },
+          "options": ["nun_izhar", "nun_iqlab", "nun_ikhfa", "nun_idgham"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "12:24:17-18"
+          },
+          "options": ["nun_ikhfa", "nun_iqlab", "nun_izhar", "nun_idgham"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:25:10-11"
+          },
+          "options": ["nun_iqlab", "nun_idgham", "nun_ikhfa", "nun_izhar"],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:23:18-19"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "tecvid-2",
+      "titleAz": "Tənvin: həmin dörd qayda",
+      "intro": [
+        {
+          "title": "Tənvin də nundur",
+          "text": "Tənvinin sonunda «n» səsi var, ona görə sükunlu nunun dörd qaydası tənvinə də aiddir.",
+          "examples": [
+            {
+              "word": "2:38:13-14"
+            },
+            {
+              "word": "6:161:6-7"
+            }
+          ]
+        },
+        {
+          "title": "Növbəti hərfə baxın",
+          "text": "Tənvinli sözdən sonrakı sözün birinci hərfini tapın və qaydanı ona görə seçin. Fəthə tənvinindən sonrakı əlif sayılmır.",
+          "examples": [
+            {
+              "word": "3:119:25-26"
+            },
+            {
+              "word": "65:12:17-18"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "4:173:16-17"
+          },
+          "options": ["nun_izhar", "nun_iqlab", "nun_ikhfa", "nun_idgham"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:54:17-18"
+          },
+          "options": ["nun_izhar", "nun_ikhfa", "nun_iqlab", "nun_idgham"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:48:8-9"
+          },
+          "options": ["nun_ikhfa", "nun_iqlab", "nun_idgham", "nun_izhar"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "11:39:5-6"
+          },
+          "options": ["nun_ikhfa", "nun_idgham", "nun_iqlab", "nun_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "5:38:5-6"
+          },
+          "options": ["nun_idgham", "nun_iqlab", "nun_izhar", "nun_ikhfa"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "17:22:5-6"
+          },
+          "options": ["nun_ikhfa", "nun_idgham", "nun_iqlab", "nun_izhar"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:25:8-9"
+          },
+          "options": ["nun_iqlab", "nun_idgham", "nun_izhar", "nun_ikhfa"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "10:19:9-10"
+          },
+          "options": ["nun_iqlab", "nun_izhar", "nun_ikhfa", "nun_idgham"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "3:153:23-24"
+          },
+          "options": ["nun_ikhfa", "nun_iqlab", "nun_idgham", "nun_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:29:8-9"
+          },
+          "options": ["nun_izhar", "nun_ikhfa", "nun_iqlab", "nun_idgham"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "4:64:4-5"
+          },
+          "options": ["nun_izhar", "nun_iqlab", "nun_idgham", "nun_ikhfa"],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "65:12:17-18"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "tecvid-3",
+      "titleAz": "Sükunlu mim",
+      "intro": [
+        {
+          "title": "Üç qayda",
+          "text": "Sükunlu mimin üç qaydası var. Onları da növbəti hərf müəyyən edir.",
+          "examples": []
+        },
+        {
+          "title": "İdğam və ixfa",
+          "text": "Növbəti hərf mim olanda iki mim birləşir və burunda uzadılır: idğam. Növbəti hərf bə olanda mim yumşaq, burunda deyilir: ixfa.",
+          "examples": [
+            {
+              "word": "3:22:9-10"
+            },
+            {
+              "word": "10:51:9-10"
+            }
+          ]
+        },
+        {
+          "title": "İzhar",
+          "text": "Qalan bütün hərflərdən əvvəl mim aydın oxunur. Mimin üstündə sükun yazılır.",
+          "examples": [
+            {
+              "word": "2:281:13-14"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "7:64:11-12"
+          },
+          "options": ["mim_idgham", "mim_izhar", "mim_ikhfa"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:39:8-9"
+          },
+          "options": ["mim_izhar", "mim_idgham", "mim_ikhfa"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "29:22:2-3"
+          },
+          "options": ["mim_izhar", "mim_idgham", "mim_ikhfa"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:7:10-11"
+          },
+          "options": ["mim_ikhfa", "mim_idgham", "mim_izhar"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "1:7:7-8"
+          },
+          "options": ["mim_izhar", "mim_idgham", "mim_ikhfa"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "4:157:25-26"
+          },
+          "options": ["mim_idgham", "mim_ikhfa", "mim_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "6:24:7-8"
+          },
+          "options": ["mim_idgham", "mim_izhar", "mim_ikhfa"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:107:10-11"
+          },
+          "options": ["mim_izhar", "mim_ikhfa", "mim_idgham"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:253:40-41"
+          },
+          "options": ["mim_ikhfa", "mim_izhar", "mim_idgham"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "3:66:5-6"
+          },
+          "options": ["mim_idgham", "mim_ikhfa", "mim_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "3:22:9-10"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "tecvid-4",
+      "titleAz": "Qalqalə",
+      "intro": [
+        {
+          "title": "Qalqalə",
+          "text": "Qaf, ṭa, bə, cim və dəl hərfləri sükunlu olanda yüngül titrəyişlə, səs sıçrayır kimi deyilir. Amma onlara sait əlavə etmək olmaz.",
+          "examples": [
+            {
+              "word": "2:102:57"
+            },
+            {
+              "word": "2:89:12"
+            }
+          ]
+        },
+        {
+          "title": "Dayananda",
+          "text": "Söz bu beş hərfdən biri ilə bitirsə və siz orada dayanırsınızsa, qalqalə daha güclü olur.",
+          "examples": []
+        },
+        {
+          "title": "Başqa qaydalarla birlikdə",
+          "text": "Tapşırıqlarda keçdiyiniz qaydalar da var. Əvvəlcə sükunlu və şəddəli hərfləri tapın.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:60:14"
+          },
+          "options": ["qalqala", "nun_ikhfa", "ghunna", "mim_izhar"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:237:25"
+          },
+          "options": ["ghunna", "qalqala", "mim_izhar", "nun_ikhfa"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:117:6"
+          },
+          "options": ["nun_ikhfa", "mim_izhar", "qalqala", "ghunna"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:120:11"
+          },
+          "options": ["qalqala", "ghunna", "mim_izhar", "nun_ikhfa"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:25:9"
+          },
+          "options": ["nun_ikhfa", "qalqala", "mim_izhar", "ghunna"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:28:7"
+          },
+          "options": ["qalqala", "ghunna", "mim_izhar", "nun_ikhfa"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "13:16:14"
+          },
+          "options": ["mim_izhar", "nun_ikhfa", "qalqala", "ghunna"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:23:2"
+          },
+          "options": ["qalqala", "mim_izhar", "nun_ikhfa", "ghunna"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:4:9"
+          },
+          "options": ["mim_izhar", "ghunna", "qalqala", "nun_ikhfa"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:54:19"
+          },
+          "options": ["mim_izhar", "nun_ikhfa", "ghunna", "qalqala"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "20:81:7"
+          },
+          "options": ["nun_ikhfa", "ghunna", "mim_izhar", "qalqala"],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:102:57"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "tecvid-5",
+      "titleAz": "Ğunnə",
+      "intro": [
+        {
+          "title": "Ğunnə",
+          "text": "Ğunnə burundan gələn səsdir. Şəddəli nun və şəddəli mim həmişə ğunnə ilə, iki hərəkə uzunluğunda oxunur.",
+          "examples": [
+            {
+              "word": "2:120:11"
+            },
+            {
+              "word": "2:28:7"
+            }
+          ]
+        },
+        {
+          "title": "Yoxlayın",
+          "text": "Ağzınızı bağlı saxlayıb burnunuzu tutsanız, ğunnə səsi kəsilməlidir. Kəsilmirsə, səs burundan gəlmir.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:102:57"
+          },
+          "options": ["qalqala", "mim_izhar", "ghunna", "nun_izhar"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:281:13-14"
+          },
+          "options": ["nun_izhar", "qalqala", "mim_izhar", "ghunna"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:25:15"
+          },
+          "options": ["ghunna", "qalqala", "nun_izhar", "mim_izhar"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:117:6"
+          },
+          "options": ["qalqala", "ghunna", "nun_izhar", "mim_izhar"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:74:12"
+          },
+          "options": ["mim_izhar", "qalqala", "nun_izhar", "ghunna"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:60:14"
+          },
+          "options": ["ghunna", "nun_izhar", "mim_izhar", "qalqala"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "4:140:32"
+          },
+          "options": ["nun_izhar", "ghunna", "qalqala", "mim_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "3:10:6"
+          },
+          "options": ["mim_izhar", "nun_izhar", "qalqala", "ghunna"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:25:6"
+          },
+          "options": ["mim_izhar", "qalqala", "ghunna", "nun_izhar"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:61:33"
+          },
+          "options": ["nun_izhar", "mim_izhar", "ghunna", "qalqala"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "4:97:11"
+          },
+          "options": ["nun_izhar", "ghunna", "qalqala", "mim_izhar"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:28:7"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "tecvid-6",
+      "titleAz": "Məddin növləri",
+      "intro": [
+        {
+          "title": "Təbii mədd",
+          "text": "Adi uzun sait iki hərəkə uzadılır. Üstündə məddə işarəsi yoxdur.",
+          "examples": [
+            {
+              "word": "2:15:5"
+            }
+          ]
+        },
+        {
+          "title": "Müttəsil və münfəsil",
+          "text": "Müttəsil: uzun saitdən sonra həmzə eyni sözdədir. Münfəsil: uzun sait sözün sonundadır, həmzə isə növbəti sözün əvvəlində. Hər ikisi təbii məddən çox, dörd və ya beş hərəkə uzadılır.",
+          "examples": [
+            {
+              "word": "2:27:18"
+            },
+            {
+              "word": "2:210:3-4"
+            }
+          ]
+        },
+        {
+          "title": "Lazım mədd",
+          "text": "Uzun saitdən sonra eyni sözdə şəddə və ya daimi sükun gəlirsə, altı hərəkə uzadılır.",
+          "examples": [
+            {
+              "word": "2:164:33"
+            }
+          ]
+        },
+        {
+          "title": "Ayənin sonunda",
+          "text": "Dayananda sonuncu hərf sükunlu olur. Ondan əvvəlki uzun saiti iki, dörd və ya altı hərəkə uzatmaq olar. Bu, arız məddir.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "7:57:9-10"
+          },
+          "options": ["madd_muttasil", "madd_lazim", "madd_natural", "madd_munfasil"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:2:3"
+          },
+          "options": ["madd_lazim", "madd_muttasil", "madd_natural", "madd_munfasil"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "6:7:11-12"
+          },
+          "options": ["madd_lazim", "madd_natural", "madd_muttasil", "madd_munfasil"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:208:7"
+          },
+          "options": ["madd_muttasil", "madd_lazim", "madd_natural", "madd_munfasil"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "4:43:27"
+          },
+          "options": ["madd_lazim", "madd_munfasil", "madd_natural", "madd_muttasil"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:35:12"
+          },
+          "options": ["madd_lazim", "madd_munfasil", "madd_muttasil", "madd_natural"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "6:37:12-13"
+          },
+          "options": ["madd_lazim", "madd_muttasil", "madd_munfasil", "madd_natural"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:17:8"
+          },
+          "options": ["madd_muttasil", "madd_lazim", "madd_munfasil", "madd_natural"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "6:38:2-3"
+          },
+          "options": ["madd_munfasil", "madd_natural", "madd_muttasil", "madd_lazim"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:90:18"
+          },
+          "options": ["madd_lazim", "madd_muttasil", "madd_munfasil", "madd_natural"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "6:41:9"
+          },
+          "options": ["madd_muttasil", "madd_munfasil", "madd_lazim", "madd_natural"],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:27:18"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "tecvid-7",
+      "titleAz": "Dayanma işarələri",
+      "intro": [
+        {
+          "title": "Kiçik işarələr",
+          "text": "Sözlərin üstündəki kiçik hərflər harada dayanmağı göstərir. Onlar sözün hissəsi deyil və oxunmur.",
+          "examples": []
+        },
+        {
+          "title": "Dayanın",
+          "text": "Kiçik mim: burada dayanmaq lazımdır. Qaf ilə lam: dayanmaq daha yaxşıdır, amma davam etmək də olar.",
+          "examples": [
+            {
+              "word": "2:212:8-9"
+            },
+            {
+              "word": "2:61:35-36"
+            }
+          ]
+        },
+        {
+          "title": "Seçim sizindir",
+          "text": "Kiçik cim: dayanmaq da, davam etmək də olar. Ṣad ilə lam: davam etmək daha yaxşıdır, amma dayanmaq da olar.",
+          "examples": [
+            {
+              "word": "2:19:15-16"
+            },
+            {
+              "word": "2:5:4-5"
+            }
+          ]
+        },
+        {
+          "title": "Dayanmayın",
+          "text": "Lam-əlif: burada dayanmayın. Üç nöqtə iki yerdə qoyulur: onlardan yalnız birində dayanmaq olar.",
+          "examples": [
+            {
+              "word": "2:120:22-23"
+            },
+            {
+              "word": "2:2:3-4"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:253:5-6"
+          },
+          "options": ["go_better", "stop_never", "stop_may", "stop_must"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:159:14-15"
+          },
+          "options": ["stop_better", "stop_never", "stop_may", "stop_must"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "5:41:18-19"
+          },
+          "options": ["stop_one", "go_better", "stop_may", "stop_never"],
+          "answer": 0
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:74:31-32"
+          },
+          "options": ["stop_may", "stop_better", "stop_must", "stop_one"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "4:118:1-2"
+          },
+          "options": ["stop_one", "stop_must", "stop_never", "go_better"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:20:12-13"
+          },
+          "options": ["go_better", "stop_must", "stop_may", "stop_better"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:61:43-44"
+          },
+          "options": ["stop_must", "stop_one", "stop_better", "stop_may"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:10:5-6"
+          },
+          "options": ["stop_must", "go_better", "stop_may", "stop_better"],
+          "answer": 1
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:22:16-17"
+          },
+          "options": ["stop_better", "stop_may", "stop_never", "go_better"],
+          "answer": 3
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:26:10-11"
+          },
+          "options": ["go_better", "stop_better", "stop_may", "stop_one"],
+          "answer": 2
+        },
+        {
+          "type": "choose_rule",
+          "prompt": {
+            "word": "2:262:13-14"
+          },
+          "options": ["stop_better", "stop_never", "stop_must", "go_better"],
+          "answer": 1
+        }
+      ],
+      "items": []
+    }
+  ]
+}

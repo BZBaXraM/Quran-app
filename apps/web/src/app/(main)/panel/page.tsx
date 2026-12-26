@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { TranslitOffer } from "@/features/panel/translit-offer";
 import { placeHref } from "@/features/quran/position";
 import { fetchDashboard } from "@/lib/api";
 
@@ -17,7 +18,7 @@ export default async function PanelPage() {
   if (result.status !== "ok") throw new Error(`Панель недоступна: ${result.status}`);
   const t = await getTranslations("panel");
   const places = await getTranslations("places");
-  const { nextLesson, dueCount, streak, position } = result.data;
+  const { nextLesson, dueCount, streak, position, translitOffer } = result.data;
   const streakHint = streak.isTodayDone
     ? "streakDone"
     : streak.days > 0
@@ -27,6 +28,7 @@ export default async function PanelPage() {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="font-semibold text-2xl">{t("title")}</h1>
+      {translitOffer && <TranslitOffer key={translitOffer} offer={translitOffer} />}
       <Card title={t("nextLesson")} href={nextLesson && `/kurs/${nextLesson.slug}`} isMain>
         {nextLesson ? `${nextLesson.moduleTitleAz}: ${nextLesson.titleAz}` : t("allDone")}
       </Card>

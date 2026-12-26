@@ -18,7 +18,8 @@ import { audioAssets, lessonAttempts, lessons, user } from "../src/db/schema";
 import { lessonStatuses, moduleStatus } from "../src/modules/lessons/access";
 import { pickQuestions } from "../src/modules/lessons/placement";
 import { createResolver } from "../src/modules/lessons/resolve";
-import { findMistake, readModules, seedLessons } from "../src/modules/lessons/seed";
+import { readModules, seedLessons } from "../src/modules/lessons/seed";
+import { findMistake } from "../src/modules/lessons/validate";
 import { seedLetters } from "../src/modules/letters/service";
 import { buildTranslit, importQuran } from "../src/modules/quran/import/service";
 import { createVisitor, startTestServer, type TestServer } from "./server";
@@ -125,6 +126,11 @@ describe("файлы уроков", () => {
     }
   });
 
+  test("в тексте объяснений нет арабского: он показывается только примерами", () => {
+    const cards = modules.flatMap((m) => m.lessons.flatMap((l) => l.intro));
+    for (const card of cards) expect(card.title + card.text).not.toMatch(/\p{Script=Arabic}/u);
+  });
+
   test("модуль 1 знакомит со всеми 29 буквами по одному разу", () => {
     const items = modules[0]?.lessons.flatMap((lesson) => lesson.items) ?? [];
     expect(new Set(items).size).toBe(29);
@@ -170,11 +176,38 @@ describe("файлы уроков", () => {
   });
 });
 
+describe("отрезок аята и правило", () => {
+  const open = async (exercises: Exercise[], base?: string) => {
+    const resolver = await createResolver(api.db, { exercises }, base);
+    return { resolver, mistakes: exercises.map((e) => findMistake(e, resolver)) };
+  };
+
+  test("текст, транскрипция и запись отрезка", async () => {
+    const { resolver } = await open([{ type: "read_aloud", prompt: { word: "112:1:1-4" } }]);
+    expect(resolver.arabic({ word: "112:1:1-4" }).translit).toBe("qul huvə llāhu əḥəd");
+    expect(resolver.arabic({ word: "112:1:1-4" }).text.split(" ")).toHaveLength(4);
+    for (const word of ["112:1:1-5", "112:1:3-2", "112:9:1"]) {
+      expect(open([{ type: "read_aloud", prompt: { word } }])).rejects.toThrow(word);
+    }
+  });
+
+  test("правило сверяется с текстом", async () => {
+    const rule = (word: string, answer: number): Exercise => ({
+      type: "choose_rule",
+      prompt: { word },
+      options: ["qalqala", "ghunna", "madd_muttasil"],
+      answer,
+    });
+    const { mistakes } = await open([rule("112:3:4", 0), rule("112:3:4", 1), rule("112:2:1", 0)]);
+    expect(mistakes).toEqual([null, "answer", "answer"]);
+  });
+});
+
 describe("курс", () => {
   test("гость: открыт только первый урок, ответы не принимаются", async () => {
     const guest = createVisitor(api);
     const { modules, lessons } = await statusesOf(guest);
-    expect(modules).toEqual(["available", "locked", "locked"]);
+    expect(modules).toEqual(["available", ...Array(7).fill("locked")]);
     expect(Object.values(lessons).filter((s) => s === "available")).toHaveLength(1);
     const res = await guest.request("GET", "/api/v1/lessons/herfler-1");
     const lesson = lessonResponseSchema.parse(await res.json());
@@ -328,13 +361,21 @@ describe("тест для пропуска модуля", () => {
       return res.json();
     };
     expect(await send(2)).toEqual({ score: 86, passed: false, nextLesson: null });
-    expect((await statusesOf(visitor)).modules).toEqual(["available", "locked", "locked"]);
+    expect((await statusesOf(visitor)).modules.slice(0, 3)).toEqual([
+      "available",
+      "locked",
+      "locked",
+    ]);
     expect(await send(1)).toMatchObject({
       score: 93,
       passed: true,
       nextLesson: { slug: "formalar-1" },
     });
-    expect((await statusesOf(visitor)).modules).toEqual(["passed", "available", "locked"]);
+    expect((await statusesOf(visitor)).modules.slice(0, 3)).toEqual([
+      "passed",
+      "available",
+      "locked",
+    ]);
 
     // Повтор не добавляет строк, а урок, пройденный раньше, сохраняет свою попытку.
     const count = () =>

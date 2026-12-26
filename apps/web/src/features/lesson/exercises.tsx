@@ -9,6 +9,18 @@ import { PlayButton } from "./play-button";
 
 const BIG = "[--arabic-size:3.5rem]";
 
+/** Отрезок аята не помещается ни в крупный размер, ни в половину строки. */
+const isLong = (texts: string[]) => texts.some((text) => text.length > 18);
+
+function Prompt({ text }: { text: string }) {
+  const size = isLong([text]) ? "[--arabic-size:2.25rem]" : BIG;
+  return (
+    <Arabic as="p" className={`text-center ${size}`}>
+      {text}
+    </Arabic>
+  );
+}
+
 type Of<T extends ExerciseView["type"]> = Extract<ExerciseView, { type: T }>;
 type Props<E> = {
   exercise: E;
@@ -21,6 +33,7 @@ type Props<E> = {
 export function Exercise(props: Props<ExerciseView | PlacementQuestion>) {
   const { exercise, given, onAnswer } = props;
   const t = useTranslations("lesson");
+  const rules = useTranslations("rules");
   const right = "answer" in exercise ? exercise.answer : undefined;
   const choice = { given, right: typeof right === "number" ? right : undefined, onAnswer };
 
@@ -29,21 +42,30 @@ export function Exercise(props: Props<ExerciseView | PlacementQuestion>) {
       return (
         <>
           <Title>{t("see")}</Title>
-          <Arabic as="p" className={`text-center ${BIG}`}>
-            {exercise.prompt.text}
-          </Arabic>
-          <Options {...choice}>{exercise.options}</Options>
+          <Prompt text={exercise.prompt.text} />
+          <Options {...choice} isWide={isLong(exercise.options)}>
+            {exercise.options}
+          </Options>
         </>
       );
     case "translit_choose_arabic":
       return (
         <>
           <Title>{t("choose", { prompt: exercise.prompt })}</Title>
-          <Options {...choice}>
+          <Options {...choice} isWide={isLong(exercise.options.map((option) => option.text))}>
             {exercise.options.map((option) => (
               <Arabic key={option.text}>{option.text}</Arabic>
             ))}
           </Options>
+        </>
+      );
+    case "choose_rule":
+      return (
+        <>
+          <Title>{t("rule")}</Title>
+          <Prompt text={exercise.prompt.text} />
+          {exercise.prompt.audio && <PlayButton clip={exercise.prompt.audio} />}
+          <Options {...choice}>{exercise.options.map((rule) => rules(rule))}</Options>
         </>
       );
     case "listen_choose":
@@ -91,12 +113,13 @@ type OptionsProps = {
   given: Answer | undefined;
   right: number | undefined;
   onAnswer: (answer: number) => void;
+  isWide?: boolean;
 };
 
-function Options({ children, given, right, onAnswer }: OptionsProps) {
+function Options({ children, given, right, onAnswer, isWide = false }: OptionsProps) {
   const isDone = given !== undefined;
   return (
-    <ul className="grid grid-cols-2 gap-3">
+    <ul className={`grid gap-3 ${isWide ? "" : "grid-cols-2"}`}>
       {children.map((option, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: порядок вариантов не меняется
         <li key={i}>
@@ -271,9 +294,7 @@ function ReadAloud({ exercise, given, onAnswer }: Props<Of<"read_aloud">>) {
     <>
       <Title>{t("readAloud")}</Title>
       <p className="text-muted">{t("readAloudHint")}</p>
-      <Arabic as="p" className={`text-center ${BIG}`}>
-        {text}
-      </Arabic>
+      <Prompt text={text} />
       {isRevealed ? (
         <>
           <p role="status" className="text-center text-2xl">

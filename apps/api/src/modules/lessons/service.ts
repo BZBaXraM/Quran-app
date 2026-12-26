@@ -1,4 +1,5 @@
 import {
+  type ArabicRef,
   type Attempt,
   type AttemptResponse,
   type CourseResponse,
@@ -6,6 +7,7 @@ import {
   LESSON_PASS_PERCENT,
   type LessonResponse,
   PLACEMENT_PASS_PERCENT,
+  type PlacementQuestion,
   type PlacementResponse,
   scoreOf,
 } from "@oxu/shared";
@@ -14,9 +16,9 @@ import { ApiError } from "../../middleware/error";
 import { recordActivity } from "../progress/service";
 import { addCards } from "../reviews/service";
 import { lessonStatuses, moduleStatus } from "./access";
-import { pickQuestions } from "./placement";
+import { pickQuestions, type Question } from "./placement";
 import * as repo from "./repo";
-import { createResolver, toView } from "./resolve";
+import { createResolver, type Resolver, toView } from "./resolve";
 
 async function getLessonsWithStatus(db: Db, userId: string | undefined) {
   const [lessons, passed] = await Promise.all([
@@ -41,6 +43,12 @@ export async function getCourse(db: Db, userId: string | undefined): Promise<Cou
       lessons: items.map(({ slug, titleAz, status }) => ({ slug, titleAz, status })),
     })),
   };
+}
+
+/** Slug модулей, которые ученик прошёл целиком. */
+export async function listPassedModules(db: Db, userId: string): Promise<string[]> {
+  const { modules } = await getCourse(db, userId);
+  return modules.filter((module) => module.status === "passed").map((module) => module.slug);
 }
 
 /** Урок, с которого ученику продолжать. null, если пройдены все. */
@@ -131,6 +139,25 @@ async function openPlacement(db: Db, moduleSlug: string, userId: string, id: str
   return { lessons, questions, next };
 }
 
+function withoutAnswer(question: Question, { arabic, label }: Resolver): PlacementQuestion {
+  // Аудио и транскрипция рядом с вариантом подсказали бы ответ.
+  const plain = (ref: ArabicRef) => ({ text: arabic(ref).text, translit: "", audio: null });
+  switch (question.type) {
+    case "see_choose_translit": {
+      const { type, prompt, options } = question;
+      return { type, prompt: plain(prompt), options: options.map(label) };
+    }
+    case "translit_choose_arabic": {
+      const { type, prompt, options } = question;
+      return { type, prompt: label(prompt), options: options.map(plain) };
+    }
+    case "choose_rule": {
+      const { type, prompt, options } = question;
+      return { type, prompt: plain(prompt), options };
+    }
+  }
+}
+
 export async function getPlacement(
   db: Db,
   moduleSlug: string,
@@ -138,30 +165,13 @@ export async function getPlacement(
   id: string,
 ): Promise<PlacementResponse> {
   const { lessons, questions } = await openPlacement(db, moduleSlug, userId, id);
-  const { arabic, label } = await createResolver(db, { exercises: questions });
+  const resolver = await createResolver(db, { exercises: questions });
   return {
     titleAz: lessons[0]?.moduleTitleAz ?? "",
-    questions: questions.map((question, i) => {
-      // Аудио и транскрипция рядом с вариантом подсказали бы ответ.
-      const plain = (ref: Parameters<typeof arabic>[0]) => ({
-        text: arabic(ref).text,
-        translit: "",
-        audio: null,
-      });
-      const exercise =
-        question.type === "see_choose_translit"
-          ? {
-              type: question.type,
-              prompt: plain(question.prompt),
-              options: question.options.map(label),
-            }
-          : {
-              type: question.type,
-              prompt: label(question.prompt),
-              options: question.options.map(plain),
-            };
-      return { key: String(i), exercise };
-    }),
+    questions: questions.map((question, i) => ({
+      key: String(i),
+      exercise: withoutAnswer(question, resolver),
+    })),
   };
 }
 

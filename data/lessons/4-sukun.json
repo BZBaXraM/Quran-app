@@ -1,0 +1,710 @@
+{
+  "slug": "sukun",
+  "position": 4,
+  "titleAz": "Sükun, şəddə, tənvin",
+  "lessons": [
+    {
+      "slug": "sukun-1",
+      "titleAz": "Sükun",
+      "intro": [
+        {
+          "title": "Sükun nədir",
+          "text": "Hərfin üstündəki kiçik dairə sükundur. O bildirir ki, hərfdən sonra sait yoxdur: hərf əvvəlki hecanı bağlayır.",
+          "examples": [
+            {
+              "word": "2:74:30"
+            },
+            {
+              "word": "2:80:8"
+            }
+          ]
+        },
+        {
+          "title": "Necə oxunur",
+          "text": "Əvvəlki hərfi öz saiti ilə oxuyun və sükunlu hərfə bitişdirin. Arada əlavə sait deməyin.",
+          "examples": [
+            {
+              "word": "2:11:3"
+            },
+            {
+              "word": "2:58:17"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:74:30"
+          },
+          "options": ["7:17:6", "2:217:21", "2:62:8", "2:74:30"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:80:8",
+          "options": [
+            {
+              "word": "2:4:11"
+            },
+            {
+              "word": "2:100:7"
+            },
+            {
+              "word": "3:20:3"
+            },
+            {
+              "word": "2:80:8"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:11:3"
+          },
+          "options": ["2:25:32", "2:11:3", "2:18:4", "2:58:17"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:58:17",
+          "options": [
+            {
+              "word": "2:11:3"
+            },
+            {
+              "word": "2:58:17"
+            },
+            {
+              "word": "2:25:32"
+            },
+            {
+              "word": "2:6:8"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "6:73:15"
+          },
+          "tiles": ["ب", "ي", "و", "ت", "م"],
+          "answer": [1, 2, 4]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:4:11"
+          },
+          "options": ["2:6:8", "2:4:11", "2:18:4", "2:11:3"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:37:7",
+          "options": [
+            {
+              "word": "2:252:5"
+            },
+            {
+              "word": "2:97:15"
+            },
+            {
+              "word": "1:7:4"
+            },
+            {
+              "word": "2:37:7"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "2:102:57"
+          },
+          "tiles": ["ق", "م", "و", "ل", "د", "ذ"],
+          "answer": [2, 3, 0, 4]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "6:73:15"
+          },
+          "options": ["10:98:8", "7:14:4", "5:119:4", "6:73:15"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:102:57",
+          "options": [
+            {
+              "word": "2:102:57"
+            },
+            {
+              "word": "2:7:10"
+            },
+            {
+              "word": "2:75:5"
+            },
+            {
+              "word": "7:43:24"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:60:14"
+          }
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:25:32"
+          }
+        }
+      ],
+      "items": [
+        "word:2:74:30",
+        "word:2:80:8",
+        "word:2:11:3",
+        "word:2:58:17",
+        "word:2:4:11",
+        "word:2:37:7",
+        "word:6:73:15",
+        "word:2:102:57"
+      ]
+    },
+    {
+      "slug": "sukun-2",
+      "titleAz": "Şəddə",
+      "intro": [
+        {
+          "title": "Şəddə nədir",
+          "text": "Hərfin üstündəki bu işarə hərfin iki dəfə oxunduğunu göstərir: birincisi sükunlu, ikincisi saitli.",
+          "examples": [
+            {
+              "word": "2:28:7"
+            },
+            {
+              "word": "2:20:23"
+            }
+          ]
+        },
+        {
+          "title": "Şəddə və hərəkə",
+          "text": "Fəthə və dammə şəddənin üstündə, kəsrə isə şəddənin və ya hərfin altında yazılır. Səsi uzatmayın, qoşa samit kimi deyin.",
+          "examples": [
+            {
+              "word": "2:260:4"
+            },
+            {
+              "word": "3:12:7"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:28:7"
+          },
+          "options": ["2:28:7", "76:20:3", "2:187:8", "2:228:17"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:20:23",
+          "options": [
+            {
+              "word": "4:11:24"
+            },
+            {
+              "word": "2:276:9"
+            },
+            {
+              "word": "2:20:23"
+            },
+            {
+              "word": "2:60:16"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:260:4"
+          },
+          "options": ["6:164:7", "19:21:4", "2:260:4", "27:91:5"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "3:12:7",
+          "options": [
+            {
+              "word": "2:206:10"
+            },
+            {
+              "word": "3:12:7"
+            },
+            {
+              "word": "4:23:28"
+            },
+            {
+              "word": "2:228:8"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "2:29:17"
+          },
+          "tiles": ["ب", "ن", "ت", "ك", "ل"],
+          "answer": [0, 3, 4]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:276:8"
+          },
+          "options": ["2:228:7", "2:276:8", "2:26:29", "6:164:7"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:29:17",
+          "options": [
+            {
+              "word": "17:12:20"
+            },
+            {
+              "word": "2:20:23"
+            },
+            {
+              "word": "2:29:17"
+            },
+            {
+              "word": "4:11:24"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "6:21:9"
+          },
+          "tiles": ["ث", "د", "ك", "ب", "ذ"],
+          "answer": [2, 4, 3]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "6:21:9"
+          },
+          "options": ["39:32:7", "2:87:26", "22:42:4", "6:21:9"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:108:16",
+          "options": [
+            {
+              "word": "2:276:9"
+            },
+            {
+              "word": "6:24:6"
+            },
+            {
+              "word": "2:108:16"
+            },
+            {
+              "word": "12:42:3"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:173:2"
+          }
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:95:5"
+          }
+        }
+      ],
+      "items": [
+        "word:2:28:7",
+        "word:2:20:23",
+        "word:2:260:4",
+        "word:3:12:7",
+        "word:2:276:8",
+        "word:2:29:17",
+        "word:6:21:9",
+        "word:2:108:16"
+      ]
+    },
+    {
+      "slug": "sukun-3",
+      "titleAz": "Tənvin",
+      "intro": [
+        {
+          "title": "Tənvin nədir",
+          "text": "Sözün sonunda hərəkə qoşa yazılanda sonda «n» səsi eşidilir. Bu «n» hərflə yazılmır.",
+          "examples": [
+            {
+              "word": "2:54:17"
+            },
+            {
+              "word": "2:76:11"
+            }
+          ]
+        },
+        {
+          "title": "Üç tənvin",
+          "text": "Qoşa fəthə «ən» və ya «an», qoşa kəsrə «in», qoşa dammə «un» oxunur. Qoşa fəthədən sonra adətən əlif yazılır, bu əlif oxunmur.",
+          "examples": [
+            {
+              "word": "2:158:20"
+            },
+            {
+              "word": "2:76:11"
+            },
+            {
+              "word": "2:54:17"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:54:17"
+          },
+          "options": ["2:105:14", "2:158:20", "2:54:17", "2:38:13"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:76:11",
+          "options": [
+            {
+              "word": "2:85:27"
+            },
+            {
+              "word": "2:76:11"
+            },
+            {
+              "word": "2:283:13"
+            },
+            {
+              "word": "2:36:11"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "3:86:4"
+          },
+          "options": ["5:11:10", "3:117:14", "2:59:4", "3:86:4"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:259:31",
+          "options": [
+            {
+              "word": "2:254:11"
+            },
+            {
+              "word": "4:20:4"
+            },
+            {
+              "word": "2:259:31"
+            },
+            {
+              "word": "2:48:2"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "2:281:10"
+          },
+          "tiles": ["ف", "ث", "ق", "س", "ن"],
+          "answer": [4, 0, 3]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "4:157:28"
+          },
+          "options": ["5:95:22", "4:157:28", "6:80:23", "3:66:7"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:116:12",
+          "options": [
+            {
+              "word": "2:116:12"
+            },
+            {
+              "word": "4:130:5"
+            },
+            {
+              "word": "4:95:23"
+            },
+            {
+              "word": "8:54:15"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "2:36:12"
+          },
+          "tiles": ["د", "غ", "و", "ع", "ذ"],
+          "answer": [3, 0, 2]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:281:10"
+          },
+          "options": ["4:11:63", "2:48:5", "2:72:3", "2:281:10"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:36:12",
+          "options": [
+            {
+              "word": "9:72:16"
+            },
+            {
+              "word": "2:36:12"
+            },
+            {
+              "word": "8:54:15"
+            },
+            {
+              "word": "2:97:4"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:245:7"
+          }
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:26:7"
+          }
+        }
+      ],
+      "items": [
+        "word:2:54:17",
+        "word:2:76:11",
+        "word:3:86:4",
+        "word:2:259:31",
+        "word:4:157:28",
+        "word:2:116:12",
+        "word:2:281:10",
+        "word:2:36:12"
+      ]
+    },
+    {
+      "slug": "sukun-4",
+      "titleAz": "Təkrar: sükun, şəddə, tənvin",
+      "intro": [
+        {
+          "title": "Hamısı birlikdə",
+          "text": "Bu sözlərdə sükun, şəddə və tənvin birlikdə işlənir. Hecaları ayırın, sonra sözü bütöv oxuyun.",
+          "examples": [
+            {
+              "word": "2:36:12"
+            },
+            {
+              "word": "2:180:14"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:54:17"
+          },
+          "options": ["2:54:17", "2:158:20", "2:105:14", "2:38:13"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:46:5",
+          "options": [
+            {
+              "word": "3:195:3"
+            },
+            {
+              "word": "2:46:5"
+            },
+            {
+              "word": "2:76:21"
+            },
+            {
+              "word": "3:198:4"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:76:11"
+          },
+          "options": ["2:283:13", "2:85:27", "2:76:11", "3:96:3"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "3:86:4",
+          "options": [
+            {
+              "word": "2:59:4"
+            },
+            {
+              "word": "3:86:4"
+            },
+            {
+              "word": "3:117:14"
+            },
+            {
+              "word": "5:11:10"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "4:157:28"
+          },
+          "tiles": ["م", "غ", "ل", "ع"],
+          "answer": [3, 2, 0]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:259:31"
+          },
+          "options": ["2:254:11", "4:20:4", "2:259:31", "2:48:2"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "4:157:28",
+          "options": [
+            {
+              "word": "3:66:7"
+            },
+            {
+              "word": "5:95:22"
+            },
+            {
+              "word": "6:80:23"
+            },
+            {
+              "word": "4:157:28"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "2:281:10"
+          },
+          "tiles": ["ف", "ص", "ب", "س", "ن"],
+          "answer": [4, 0, 3]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "2:116:12"
+          },
+          "options": ["4:130:5", "2:116:12", "8:54:15", "5:5:9"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:281:10",
+          "options": [
+            {
+              "word": "4:11:63"
+            },
+            {
+              "word": "2:72:3"
+            },
+            {
+              "word": "2:281:10"
+            },
+            {
+              "word": "2:48:5"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:36:12"
+          }
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:180:14"
+          }
+        }
+      ],
+      "items": [
+        "word:2:54:17",
+        "word:2:46:5",
+        "word:2:76:11",
+        "word:3:86:4",
+        "word:2:259:31",
+        "word:4:157:28",
+        "word:2:116:12",
+        "word:2:281:10"
+      ]
+    }
+  ]
+}
