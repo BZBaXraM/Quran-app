@@ -1,4 +1,4 @@
-import type { Settings, WordTiming } from "@oxu/shared";
+import type { Attempt, LessonContent, Settings, WordTiming } from "@oxu/shared";
 import {
   boolean,
   index,
@@ -11,6 +11,7 @@ import {
   text,
   timestamp,
   unique,
+  uuid,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth-schema";
 
@@ -130,6 +131,38 @@ export const letters = pgTable("letters", {
   hintAz: text().notNull(),
 });
 
+/** Загруженное аудио букв и слогов. key: "letter:ba", "syllable:ba:fatha". */
+export const audioAssets = pgTable("audio_assets", {
+  key: text().primaryKey(),
+  path: text().notNull(),
+  uploadedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const modules = pgTable("modules", {
+  id: serial().primaryKey(),
+  slug: text().notNull().unique(),
+  position: smallint().notNull(),
+  titleAz: text().notNull(),
+});
+
+export const lessons = pgTable(
+  "lessons",
+  {
+    id: serial().primaryKey(),
+    moduleId: integer()
+      .notNull()
+      .references(() => modules.id),
+    slug: text().notNull().unique(),
+    position: smallint().notNull(),
+    titleAz: text().notNull(),
+    intro: jsonb().$type<LessonContent["intro"]>().notNull(),
+    exercises: jsonb().$type<LessonContent["exercises"]>().notNull(),
+    items: jsonb().$type<LessonContent["items"]>().notNull(),
+    isPublished: boolean().notNull().default(true),
+  },
+  (t) => [index().on(t.moduleId)],
+);
+
 const ownerId = () =>
   text()
     .notNull()
@@ -168,4 +201,21 @@ export const readingPosition = pgTable(
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index().on(t.ayahId)],
+);
+
+export const lessonAttempts = pgTable(
+  "lesson_attempts",
+  {
+    /** Создаёт клиент: повторная отправка не создаёт вторую попытку. */
+    id: uuid().primaryKey(),
+    userId: ownerId(),
+    lessonId: integer()
+      .notNull()
+      .references(() => lessons.id),
+    answers: jsonb().$type<Attempt["answers"] | { placement: string }>().notNull(),
+    score: smallint().notNull(),
+    passed: boolean().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId, t.lessonId), index().on(t.lessonId)],
 );

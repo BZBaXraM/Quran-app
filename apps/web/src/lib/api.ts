@@ -1,9 +1,13 @@
 import {
+  courseResponseSchema,
+  lessonResponseSchema,
   letterListResponseSchema,
+  placementResponseSchema,
   type SurahResponse,
   surahListResponseSchema,
   surahResponseSchema,
 } from "@oxu/shared";
+import { headers } from "next/headers";
 import { cache } from "react";
 import "server-only";
 import type { z } from "zod";
@@ -33,3 +37,24 @@ export const fetchSurah = cache(
 export async function fetchLetters() {
   return (await get("/letters", letterListResponseSchema, "letters"))?.letters ?? [];
 }
+
+/** Запрос от имени посетителя: передаём его cookie и ничего не кешируем. */
+async function getPersonal<T extends z.ZodType>(path: string, schema: T) {
+  const cookie = (await headers()).get("cookie") ?? "";
+  const res = await fetch(`${API_URL}/api/v1${path}`, { headers: { cookie }, cache: "no-store" });
+  if (res.status === 401) return { status: "guest" as const };
+  if (res.status === 403) return { status: "locked" as const };
+  if (res.status === 404) return { status: "missing" as const };
+  if (!res.ok) throw new Error(`API ${path}: ${res.status}`);
+  return { status: "ok" as const, data: schema.parse(await res.json()) as z.output<T> };
+}
+
+export const fetchCourse = () => getPersonal("/course", courseResponseSchema);
+
+/** cache: страница и её метаданные делят один ответ. */
+export const fetchLesson = cache((slug: string) =>
+  getPersonal(`/lessons/${encodeURIComponent(slug)}`, lessonResponseSchema),
+);
+
+export const fetchPlacement = (module: string, id: string) =>
+  getPersonal(`/modules/${encodeURIComponent(module)}/placement?id=${id}`, placementResponseSchema);

@@ -1,0 +1,715 @@
+{
+  "slug": "formalar",
+  "position": 2,
+  "titleAz": "Hərflərin formaları",
+  "lessons": [
+    {
+      "slug": "formalar-1",
+      "titleAz": "Nöqtəli hərflər sözdə",
+      "intro": [
+        {
+          "title": "Hərf formasını dəyişir",
+          "text": "Sözün içində hərflər bir-birinə birləşir. Buna görə hərfin dörd forması var: ayrı, əvvəldə, ortada və sonda.",
+          "examples": [
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ب\u200d"
+            },
+            {
+              "text": "\u200dب\u200d"
+            },
+            {
+              "text": "\u200dب"
+            }
+          ]
+        },
+        {
+          "title": "Nöqtələr qalır",
+          "text": "Bə, tə, s̱ə, nun və yə sözün əvvəlində və ortasında eyni kiçik dişə çevrilir. Onları yalnız nöqtələr ayırır.",
+          "examples": [
+            {
+              "text": "ب\u200d"
+            },
+            {
+              "text": "ت\u200d"
+            },
+            {
+              "text": "ث\u200d"
+            },
+            {
+              "text": "ن\u200d"
+            },
+            {
+              "text": "ي\u200d"
+            }
+          ]
+        },
+        {
+          "title": "Cim, ḥa, xa",
+          "text": "Bu hərflər əvvəldə və ortada quyruğunu itirir, başı isə qalır.",
+          "examples": [
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ج\u200d"
+            },
+            {
+              "text": "\u200dج\u200d"
+            },
+            {
+              "text": "\u200dج"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ب\u200d"
+          },
+          "options": ["bə", "yə", "tə", "s̱ə"],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dن\u200d"
+          },
+          "options": ["bə", "tə", "s̱ə", "nun"],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ي\u200d"
+          },
+          "options": ["tə", "s̱ə", "nun", "yə"],
+          "answer": 3
+        },
+        {
+          "type": "match_forms",
+          "pairs": [
+            {
+              "isolated": "ت",
+              "form": "ت\u200d"
+            },
+            {
+              "isolated": "ي",
+              "form": "\u200dي\u200d"
+            },
+            {
+              "isolated": "ح",
+              "form": "\u200dح"
+            },
+            {
+              "isolated": "ن",
+              "form": "ن\u200d"
+            }
+          ]
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "tə",
+          "options": [
+            {
+              "text": "ب\u200d"
+            },
+            {
+              "text": "ن\u200d"
+            },
+            {
+              "text": "ط\u200d"
+            },
+            {
+              "text": "ت\u200d"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "s̱ə",
+          "options": [
+            {
+              "text": "\u200dث\u200d"
+            },
+            {
+              "text": "\u200dس\u200d"
+            },
+            {
+              "text": "\u200dن\u200d"
+            },
+            {
+              "text": "\u200dي\u200d"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "cim",
+          "options": [
+            {
+              "text": "س\u200d"
+            },
+            {
+              "text": "ج\u200d"
+            },
+            {
+              "text": "خ\u200d"
+            },
+            {
+              "text": "ح\u200d"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "2:183:8"
+          },
+          "tiles": ["ك", "ت", "ط", "ث", "ب"],
+          "answer": [0, 1, 4]
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "37:102:2"
+          },
+          "tiles": ["ب", "ل", "د", "ك", "غ"],
+          "answer": [0, 1, 4]
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "ب\u200d"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "formalar-2",
+      "titleAz": "Dişli və ilgəkli hərflər",
+      "intro": [
+        {
+          "title": "Sin və ṣad",
+          "text": "Bu hərflər birləşəndə sonundakı qövs itir.",
+          "examples": [
+            {
+              "text": "س"
+            },
+            {
+              "text": "س\u200d"
+            },
+            {
+              "text": "\u200dس\u200d"
+            },
+            {
+              "text": "\u200dس"
+            }
+          ]
+        },
+        {
+          "title": "ʿəyn və ğəyn",
+          "text": "Bu hərflərin ortadakı forması ayrı yazılışına az oxşayır. Diqqətlə baxın.",
+          "examples": [
+            {
+              "text": "ع"
+            },
+            {
+              "text": "ع\u200d"
+            },
+            {
+              "text": "\u200dع\u200d"
+            },
+            {
+              "text": "\u200dع"
+            }
+          ]
+        },
+        {
+          "title": "Kəf və hə",
+          "text": "Kəf və hə də yerinə görə çox dəyişir.",
+          "examples": [
+            {
+              "text": "ك"
+            },
+            {
+              "text": "ك\u200d"
+            },
+            {
+              "text": "\u200dك\u200d"
+            },
+            {
+              "text": "\u200dك"
+            },
+            {
+              "text": "ه"
+            },
+            {
+              "text": "ه\u200d"
+            },
+            {
+              "text": "\u200dه\u200d"
+            },
+            {
+              "text": "\u200dه"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dع\u200d"
+          },
+          "options": ["dəl", "ṭa", "ğəyn", "ʿəyn"],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ه\u200d"
+          },
+          "options": ["sin", "hə", "xa", "ḥa"],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dك\u200d"
+          },
+          "options": ["ləm", "kəf", "ḥa", "qaf"],
+          "answer": 1
+        },
+        {
+          "type": "match_forms",
+          "pairs": [
+            {
+              "isolated": "غ",
+              "form": "\u200dغ\u200d"
+            },
+            {
+              "isolated": "س",
+              "form": "س\u200d"
+            },
+            {
+              "isolated": "ه",
+              "form": "\u200dه"
+            },
+            {
+              "isolated": "ق",
+              "form": "\u200dق\u200d"
+            }
+          ]
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ṣad",
+          "options": [
+            {
+              "text": "\u200dث\u200d"
+            },
+            {
+              "text": "\u200dص\u200d"
+            },
+            {
+              "text": "\u200dس\u200d"
+            },
+            {
+              "text": "\u200dض\u200d"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "fə",
+          "options": [
+            {
+              "text": "ق\u200d"
+            },
+            {
+              "text": "ف\u200d"
+            },
+            {
+              "text": "خ\u200d"
+            },
+            {
+              "text": "م\u200d"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "mim",
+          "options": [
+            {
+              "text": "\u200dم\u200d"
+            },
+            {
+              "text": "\u200dص\u200d"
+            },
+            {
+              "text": "\u200dع\u200d"
+            },
+            {
+              "text": "\u200dن\u200d"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "105:1:4"
+          },
+          "tiles": ["ع", "ف", "خ", "غ", "ل"],
+          "answer": [1, 0, 4]
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "7:160:22"
+          },
+          "tiles": ["ل", "ن", "ع", "م", "ر"],
+          "answer": [2, 0, 3]
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "\u200dع\u200d"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "formalar-3",
+      "titleAz": "Birləşməyən altı hərf",
+      "intro": [
+        {
+          "title": "Soldan birləşməyən hərflər",
+          "text": "Əlif, dəl, ẕəl, ra, zəy və vav özündən sonrakı hərflə birləşmir. Onlardan sonra sözün içində boşluq qalır.",
+          "examples": [
+            {
+              "text": "ا"
+            },
+            {
+              "text": "د"
+            },
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ر"
+            },
+            {
+              "text": "ز"
+            },
+            {
+              "text": "و"
+            }
+          ]
+        },
+        {
+          "title": "Sağdan birləşirlər",
+          "text": "Özündən əvvəlki hərflə isə bu hərflər birləşir.",
+          "examples": [
+            {
+              "text": "\u200dا"
+            },
+            {
+              "text": "\u200dد"
+            },
+            {
+              "text": "\u200dذ"
+            },
+            {
+              "text": "\u200dر"
+            },
+            {
+              "text": "\u200dز"
+            },
+            {
+              "text": "\u200dو"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dد"
+          },
+          "options": ["ẕəl", "ḍad", "ṣad", "dəl"],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dر"
+          },
+          "options": ["əlif", "ra", "zəy", "yə"],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dو"
+          },
+          "options": ["ẓa", "vav", "ḍad", "ḥa"],
+          "answer": 1
+        },
+        {
+          "type": "match_forms",
+          "pairs": [
+            {
+              "isolated": "ا",
+              "form": "\u200dا"
+            },
+            {
+              "isolated": "د",
+              "form": "\u200dد"
+            },
+            {
+              "isolated": "ر",
+              "form": "\u200dر"
+            },
+            {
+              "isolated": "و",
+              "form": "\u200dو"
+            }
+          ]
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "əlif",
+          "options": [
+            {
+              "text": "\u200dا"
+            },
+            {
+              "text": "\u200dذ"
+            },
+            {
+              "text": "\u200dم"
+            },
+            {
+              "text": "\u200dل"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ẕəl",
+          "options": [
+            {
+              "text": "\u200dز"
+            },
+            {
+              "text": "\u200dد"
+            },
+            {
+              "text": "\u200dظ"
+            },
+            {
+              "text": "\u200dذ"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "zəy",
+          "options": [
+            {
+              "text": "\u200dظ"
+            },
+            {
+              "text": "\u200dر"
+            },
+            {
+              "text": "\u200dذ"
+            },
+            {
+              "text": "\u200dز"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "5:9:1"
+          },
+          "tiles": ["ع", "د", "و", "غ", "ث"],
+          "answer": [2, 0, 1]
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "4:11:17"
+          },
+          "tiles": ["ت", "ك", "ر", "ز", "ش"],
+          "answer": [0, 2, 1]
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "\u200dد"
+          }
+        }
+      ],
+      "items": []
+    },
+    {
+      "slug": "formalar-4",
+      "titleAz": "Təkrar: formalar",
+      "intro": [
+        {
+          "title": "Hamısı birlikdə",
+          "text": "Hərfi tanımaq üçün əvvəl nöqtələrə, sonra formaya baxın. Bu dərsdə bütün formalar qarışıqdır.",
+          "examples": []
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dق"
+          },
+          "options": ["kəf", "ẓa", "fə", "qaf"],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ث\u200d"
+          },
+          "options": ["s̱ə", "sin", "bə", "yə"],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "\u200dغ\u200d"
+          },
+          "options": ["ğəyn", "ẕəl", "xa", "ʿəyn"],
+          "answer": 0
+        },
+        {
+          "type": "match_forms",
+          "pairs": [
+            {
+              "isolated": "ف",
+              "form": "\u200dف\u200d"
+            },
+            {
+              "isolated": "ط",
+              "form": "\u200dط"
+            },
+            {
+              "isolated": "ك",
+              "form": "ك\u200d"
+            },
+            {
+              "isolated": "ل",
+              "form": "\u200dل\u200d"
+            }
+          ]
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "xa",
+          "options": [
+            {
+              "text": "\u200dغ"
+            },
+            {
+              "text": "\u200dخ"
+            },
+            {
+              "text": "\u200dج"
+            },
+            {
+              "text": "\u200dح"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ḍad",
+          "options": [
+            {
+              "text": "ش\u200d"
+            },
+            {
+              "text": "خ\u200d"
+            },
+            {
+              "text": "ض\u200d"
+            },
+            {
+              "text": "ص\u200d"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "şin",
+          "options": [
+            {
+              "text": "\u200dش\u200d"
+            },
+            {
+              "text": "\u200dث\u200d"
+            },
+            {
+              "text": "\u200dط\u200d"
+            },
+            {
+              "text": "\u200dس\u200d"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "16:48:5"
+          },
+          "tiles": ["ق", "ث", "ل", "ا", "خ"],
+          "answer": [4, 2, 0]
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "43:17:5"
+          },
+          "tiles": ["ن", "ر", "ب", "ض", "ز"],
+          "answer": [3, 1, 2]
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "\u200dق"
+          }
+        }
+      ],
+      "items": []
+    }
+  ]
+}

@@ -4,13 +4,17 @@
     "description": "Ərəb hərflərini sıfırdan, Azərbaycan dilində transkripsiyanın köməyi ilə addım-addım öyrənin.",
     "read": "Quran oxu",
     "alphabet": "Əlifba",
-    "about": "Haqqında və mənbələr"
+    "about": "Haqqında və mənbələr",
+    "start": "Başla",
+    "sampleTitle": "Dərs belə görünür",
+    "sampleText": "Hərfə baxırsınız, adını seçirsiniz və cavabı dərhal görürsünüz."
   },
   "nav": {
     "label": "Əsas menyu",
     "quran": "Quran",
     "alphabet": "Əlifba",
-    "settings": "Parametrlər"
+    "settings": "Parametrlər",
+    "course": "Kurs"
   },
   "state": {
     "loading": "Yüklənir…",
@@ -171,6 +175,60 @@
     "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "Bu email ilə hesab artıq var.",
     "INVALID_EMAIL": "Email düzgün yazılmayıb.",
     "PASSWORD_TOO_SHORT": "Şifrə ən azı 8 simvol olmalıdır.",
-    "INVALID_TOKEN": "Keçid köhnəlib və ya artıq istifadə olunub."
+    "INVALID_TOKEN": "Keçid köhnəlib və ya artıq istifadə olunub.",
+    "LESSON_LOCKED": "Bu dərs hələ bağlıdır."
+  },
+  "course": {
+    "title": "Kurs",
+    "module": "Modul {number}",
+    "empty": "Dərslər hələ yüklənməyib",
+    "locked": "Bağlıdır",
+    "available": "Açıqdır",
+    "passed": "Keçilib",
+    "placement": "Modulu testlə keç",
+    "guest": "Birinci dərs hamıya açıqdır. Növbəti dərslər və nəticələrin saxlanması üçün qeydiyyatdan keçin.",
+    "lockedTitle": "Bu dərs hələ bağlıdır",
+    "lockedText": "Əvvəlcə əvvəlki dərsi keçin.",
+    "toCourse": "Kursa qayıt"
+  },
+  "lesson": {
+    "close": "Dərsi bağla",
+    "progress": "Dərsin gedişi",
+    "continue": "Davam et",
+    "start": "Tapşırıqlara keç",
+    "check": "Yoxla",
+    "correct": "Düzdür",
+    "wrong": "Səhvdir. Düzgün cavab: {answer}",
+    "wrongMatch": "Səhvdir. Düzgün cütlər göstərilib.",
+    "right": "Düzgün cavab",
+    "yours": "Sizin cavabınız",
+    "see": "Bu necə oxunur?",
+    "choose": "«{prompt}» hansıdır?",
+    "listen": "Eşitdiyinizi seçin",
+    "match": "Hərfi sözdəki forması ilə birləşdirin",
+    "matchHint": "Seçilmiş hərfin formasına toxunun.",
+    "build": "Sözü hərflərdən yığın",
+    "buildHint": "Sağdan sola, birinci hərfdən başlayın.",
+    "built": "Yığılan söz",
+    "undo": "Son hərfi sil",
+    "readAloud": "Ucadan oxuyun",
+    "readAloudHint": "Oxuyun, sonra özünüzü yoxlayın. Bu tapşırıq bala daxil deyil.",
+    "reveal": "Göstər",
+    "readRight": "Düz oxudum",
+    "readWrong": "Səhv etdim",
+    "play": "Dinlə",
+    "audioError": "Audio yüklənmədi.",
+    "resultTitle": "Nəticə",
+    "passedText": "Dərsi keçdiniz!",
+    "failedText": "Keçmək üçün ən azı {percent}% lazımdır. Dərsi bir də təkrarlayın.",
+    "placementPassed": "Modulu keçdiniz!",
+    "placementFailed": "Testi keçmək üçün ən azı {percent}% lazımdır. Dərsləri sıra ilə keçə və ya testi yenidən yoxlaya bilərsiniz.",
+    "saving": "Nəticə saxlanılır…",
+    "score": "{score}%",
+    "next": "Növbəti dərs: {title}",
+    "again": "Yenidən",
+    "guestResult": "Nəticəni saxlamaq və növbəti dərsi açmaq üçün qeydiyyatdan keçin.",
+    "placementTitle": "Test: {title}",
+    "placementIntro": "15 sual. Keçmək üçün ən azı 90% düzgün cavab lazımdır. Cavablar testin sonunda yoxlanılır."
   }
 }

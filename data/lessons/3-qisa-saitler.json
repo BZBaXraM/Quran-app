@@ -1,0 +1,933 @@
+{
+  "slug": "qisa-saitler",
+  "position": 3,
+  "titleAz": "Qısa saitlər",
+  "lessons": [
+    {
+      "slug": "qisa-saitler-1",
+      "titleAz": "Fəthə",
+      "intro": [
+        {
+          "title": "Hərəkələr",
+          "text": "Qısa saitlər hərflə deyil, hərfin üstündə və ya altında kiçik işarə ilə yazılır. Bu işarələrə hərəkə deyilir.",
+          "examples": []
+        },
+        {
+          "title": "Fəthə",
+          "text": "Hərfin üstündəki kiçik maili xətt fəthədir. İncə hərfdən sonra «ə» oxunur.",
+          "examples": [
+            {
+              "text": "بَ"
+            },
+            {
+              "text": "تَ"
+            },
+            {
+              "text": "سَ"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "بَ"
+          },
+          "options": ["nə", "bə", "s̱ə", "yə"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "tə",
+          "options": [
+            {
+              "text": "ثَ"
+            },
+            {
+              "text": "تَ"
+            },
+            {
+              "text": "نَ"
+            },
+            {
+              "text": "طَ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "نَ"
+          },
+          "options": ["nə", "tə", "yə", "s̱ə"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "sə",
+          "options": [
+            {
+              "text": "صَ"
+            },
+            {
+              "text": "شَ"
+            },
+            {
+              "text": "سَ"
+            },
+            {
+              "text": "ثَ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "syllable:ba:fatha",
+          "options": [
+            {
+              "text": "بَ"
+            },
+            {
+              "text": "نَ"
+            },
+            {
+              "text": "يَ"
+            },
+            {
+              "text": "تَ"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "كَ"
+          },
+          "options": ["qa", "ra", "cə", "kə"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "lə",
+          "options": [
+            {
+              "text": "عَ"
+            },
+            {
+              "text": "نَ"
+            },
+            {
+              "text": "لَ"
+            },
+            {
+              "text": "ذَ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "مَ"
+          },
+          "options": ["mə", "şə", "bə", "zə"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "cə",
+          "options": [
+            {
+              "text": "خَ"
+            },
+            {
+              "text": "جَ"
+            },
+            {
+              "text": "كَ"
+            },
+            {
+              "text": "حَ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "فَ"
+          },
+          "options": ["sə", "ḥə", "qa", "fə"],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "4:22:11"
+          }
+        }
+      ],
+      "items": [
+        "syllable:ba:fatha",
+        "syllable:ta:fatha",
+        "syllable:nun:fatha",
+        "syllable:sin:fatha",
+        "syllable:kaf:fatha",
+        "syllable:lam:fatha",
+        "syllable:mim:fatha",
+        "syllable:jim:fatha",
+        "syllable:fa:fatha"
+      ]
+    },
+    {
+      "slug": "qisa-saitler-2",
+      "titleAz": "Kəsrə",
+      "intro": [
+        {
+          "title": "Kəsrə",
+          "text": "Hərfin altındakı kiçik maili xətt kəsrədir. «i» oxunur.",
+          "examples": [
+            {
+              "text": "بِ"
+            },
+            {
+              "text": "تِ"
+            },
+            {
+              "text": "سِ"
+            }
+          ]
+        },
+        {
+          "title": "Üstdə və altda",
+          "text": "Fəthə ilə kəsrənin forması eynidir. Fərq yerindədir: üstdə «ə», altda «i».",
+          "examples": [
+            {
+              "text": "بَ"
+            },
+            {
+              "text": "بِ"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "بِ"
+          },
+          "options": ["bi", "bə", "ni", "s̱i"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "li",
+          "options": [
+            {
+              "text": "مِ"
+            },
+            {
+              "text": "ثِ"
+            },
+            {
+              "text": "لِ"
+            },
+            {
+              "text": "لَ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "مِ"
+          },
+          "options": ["li", "mə", "vi", "mi"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ni",
+          "options": [
+            {
+              "text": "ثِ"
+            },
+            {
+              "text": "نِ"
+            },
+            {
+              "text": "تِ"
+            },
+            {
+              "text": "نَ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "syllable:ba:kasra",
+          "options": [
+            {
+              "text": "نِ"
+            },
+            {
+              "text": "بَ"
+            },
+            {
+              "text": "ثِ"
+            },
+            {
+              "text": "بِ"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "حِ"
+          },
+          "options": ["ḥi", "hi", "ḥə", "ci"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "di",
+          "options": [
+            {
+              "text": "ضِ"
+            },
+            {
+              "text": "ذِ"
+            },
+            {
+              "text": "دِ"
+            },
+            {
+              "text": "دَ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "عِ"
+          },
+          "options": ["ʿi", "ği", "ẕi", "ʿə"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "hi",
+          "options": [
+            {
+              "text": "حِ"
+            },
+            {
+              "text": "هِ"
+            },
+            {
+              "text": "هَ"
+            },
+            {
+              "text": "خِ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "شِ"
+          },
+          "options": ["zi", "si", "şi", "şə"],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "7:160:22"
+          }
+        }
+      ],
+      "items": [
+        "syllable:ba:kasra",
+        "syllable:lam:kasra",
+        "syllable:mim:kasra",
+        "syllable:nun:kasra",
+        "syllable:hha:kasra",
+        "syllable:dal:kasra",
+        "syllable:ayn:kasra",
+        "syllable:ha:kasra",
+        "syllable:shin:kasra"
+      ]
+    },
+    {
+      "slug": "qisa-saitler-3",
+      "titleAz": "Dammə",
+      "intro": [
+        {
+          "title": "Dammə",
+          "text": "Hərfin üstündəki kiçik vav işarəsi dammədir. «u» oxunur.",
+          "examples": [
+            {
+              "text": "بُ"
+            },
+            {
+              "text": "تُ"
+            },
+            {
+              "text": "سُ"
+            }
+          ]
+        },
+        {
+          "title": "Üç hərəkə",
+          "text": "İndi üç qısa saiti bilirsiniz: ə, i, u.",
+          "examples": [
+            {
+              "text": "بَ"
+            },
+            {
+              "text": "بِ"
+            },
+            {
+              "text": "بُ"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "بُ"
+          },
+          "options": ["bi", "bə", "tu", "bu"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ku",
+          "options": [
+            {
+              "text": "كِ"
+            },
+            {
+              "text": "كَ"
+            },
+            {
+              "text": "قُ"
+            },
+            {
+              "text": "كُ"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "هُ"
+          },
+          "options": ["ḥu", "hu", "hə", "hi"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ru",
+          "options": [
+            {
+              "text": "رَ"
+            },
+            {
+              "text": "رُ"
+            },
+            {
+              "text": "رِ"
+            },
+            {
+              "text": "زُ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "syllable:ba:damma",
+          "options": [
+            {
+              "text": "بَ"
+            },
+            {
+              "text": "بُ"
+            },
+            {
+              "text": "بِ"
+            },
+            {
+              "text": "نُ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ذُ"
+          },
+          "options": ["ẕu", "du", "ẕə", "ẕi"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "yu",
+          "options": [
+            {
+              "text": "يِ"
+            },
+            {
+              "text": "يَ"
+            },
+            {
+              "text": "ثُ"
+            },
+            {
+              "text": "يُ"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "تُ"
+          },
+          "options": ["nu", "ti", "tə", "tu"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "cu",
+          "options": [
+            {
+              "text": "جُ"
+            },
+            {
+              "text": "خُ"
+            },
+            {
+              "text": "جَ"
+            },
+            {
+              "text": "جِ"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "فُ"
+          },
+          "options": ["fi", "fu", "fə", "qu"],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "2:183:8"
+          }
+        }
+      ],
+      "items": [
+        "syllable:ba:damma",
+        "syllable:kaf:damma",
+        "syllable:ha:damma",
+        "syllable:ra:damma",
+        "syllable:dhal:damma",
+        "syllable:ya:damma",
+        "syllable:ta:damma",
+        "syllable:jim:damma",
+        "syllable:fa:damma"
+      ]
+    },
+    {
+      "slug": "qisa-saitler-4",
+      "titleAz": "Qalın və incə hərflər",
+      "intro": [
+        {
+          "title": "Səkkiz hərf",
+          "text": "Ṣad, ḍad, ṭa, ẓa, ğəyn, xa, qaf və ra fəthə ilə «ə» deyil, «a» oxunur.",
+          "examples": [
+            {
+              "text": "صَ"
+            },
+            {
+              "text": "ضَ"
+            },
+            {
+              "text": "طَ"
+            },
+            {
+              "text": "ظَ"
+            },
+            {
+              "text": "غَ"
+            },
+            {
+              "text": "خَ"
+            },
+            {
+              "text": "قَ"
+            },
+            {
+              "text": "رَ"
+            }
+          ]
+        },
+        {
+          "title": "Cütləri müqayisə edin",
+          "text": "Eyni işarə, amma başqa səs: incə hərfdən sonra «ə», qalın hərfdən sonra «a».",
+          "examples": [
+            {
+              "text": "سَ"
+            },
+            {
+              "text": "صَ"
+            },
+            {
+              "text": "تَ"
+            },
+            {
+              "text": "طَ"
+            },
+            {
+              "text": "دَ"
+            },
+            {
+              "text": "ضَ"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "صَ"
+          },
+          "options": ["s̱ə", "sə", "ḍa", "ṣa"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "tə",
+          "options": [
+            {
+              "text": "تَ"
+            },
+            {
+              "text": "يَ"
+            },
+            {
+              "text": "ثَ"
+            },
+            {
+              "text": "نَ"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ضَ"
+          },
+          "options": ["ṣa", "də", "nə", "ḍa"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "qa",
+          "options": [
+            {
+              "text": "حَ"
+            },
+            {
+              "text": "كَ"
+            },
+            {
+              "text": "قَ"
+            },
+            {
+              "text": "فَ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "syllable:sad:fatha",
+          "options": [
+            {
+              "text": "سَ"
+            },
+            {
+              "text": "صَ"
+            },
+            {
+              "text": "ثَ"
+            },
+            {
+              "text": "ضَ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ظَ"
+          },
+          "options": ["ẓa", "ṭa", "ẕə", "zə"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "xa",
+          "options": [
+            {
+              "text": "هَ"
+            },
+            {
+              "text": "غَ"
+            },
+            {
+              "text": "خَ"
+            },
+            {
+              "text": "جَ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "غَ"
+          },
+          "options": ["ğa", "ra", "xa", "ʿə"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ra",
+          "options": [
+            {
+              "text": "ظَ"
+            },
+            {
+              "text": "زَ"
+            },
+            {
+              "text": "لَ"
+            },
+            {
+              "text": "رَ"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "سَ"
+          },
+          "options": ["ṣa", "s̱ə", "şə", "sə"],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "43:17:5"
+          }
+        }
+      ],
+      "items": [
+        "syllable:sad:fatha",
+        "syllable:ta:fatha",
+        "syllable:dad:fatha",
+        "syllable:qaf:fatha",
+        "syllable:zza:fatha",
+        "syllable:kha:fatha",
+        "syllable:ghayn:fatha",
+        "syllable:ra:fatha",
+        "syllable:sin:fatha"
+      ]
+    },
+    {
+      "slug": "qisa-saitler-5",
+      "titleAz": "Təkrar: ilk sözlər",
+      "intro": [
+        {
+          "title": "Quran sözləri",
+          "text": "Artıq qısa saitlərlə yazılmış sözləri oxuya bilirsiniz. Hər hərfi öz saiti ilə birlikdə, tələsmədən oxuyun.",
+          "examples": [
+            {
+              "word": "2:183:8"
+            },
+            {
+              "word": "16:48:5"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "16:48:5"
+          },
+          "options": ["16:48:5", "4:22:11", "5:20:11", "4:11:17"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "2:183:8",
+          "options": [
+            {
+              "word": "6:12:9"
+            },
+            {
+              "word": "51:10:1"
+            },
+            {
+              "word": "6:119:6"
+            },
+            {
+              "word": "2:183:8"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "5:20:11"
+          },
+          "tiles": ["ج", "ف", "غ", "ع", "ل"],
+          "answer": [0, 3, 4]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "7:160:22"
+          },
+          "options": ["105:1:4", "9:33:13", "7:160:22", "6:54:16"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "75:33:2",
+          "options": [
+            {
+              "word": "75:33:2"
+            },
+            {
+              "word": "6:151:26"
+            },
+            {
+              "word": "37:102:2"
+            },
+            {
+              "word": "43:17:5"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "6:119:6"
+          },
+          "tiles": ["ر", "ك", "ف", "ق", "ذ"],
+          "answer": [4, 1, 0]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "6:119:6"
+          },
+          "options": ["51:10:1", "6:35:3", "2:183:8", "6:119:6"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "57:16:11",
+          "options": [
+            {
+              "word": "5:32:10"
+            },
+            {
+              "word": "4:11:17"
+            },
+            {
+              "word": "4:22:11"
+            },
+            {
+              "word": "57:16:11"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "build_word",
+          "target": {
+            "word": "16:106:2"
+          },
+          "tiles": ["ر", "ك", "ف", "ظ", "ق"],
+          "answer": [1, 2, 0]
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "word": "51:10:1"
+          },
+          "options": ["2:183:8", "6:119:6", "5:32:10", "51:10:1"],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "5:9:1"
+          }
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "word": "105:1:4"
+          }
+        }
+      ],
+      "items": [
+        "word:2:183:8",
+        "word:16:48:5",
+        "word:5:20:11",
+        "word:7:160:22",
+        "word:75:33:2",
+        "word:6:119:6",
+        "word:57:16:11",
+        "word:16:106:2"
+      ]
+    }
+  ]
+}

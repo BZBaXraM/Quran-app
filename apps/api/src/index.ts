@@ -19,6 +19,7 @@ const app = createApp({
   auth,
   audioBaseUrl: env.AUDIO_BASE_URL,
   trustProxy: env.TRUST_PROXY,
+  uploadDir: env.UPLOAD_DIR,
 });
 
 const server = app.listen(env.API_PORT, (err) => {

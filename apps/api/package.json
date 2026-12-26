@@ -9,7 +9,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "bun --env-file=../../.env scripts/migrate.ts",
     "data:import": "bun --env-file=../../.env scripts/import-quran.ts && bun --env-file=../../.env scripts/import-translation.ts && bun --env-file=../../.env scripts/import-timings.ts && bun --env-file=../../.env scripts/build-translit.ts",
-    "db:seed": "bun --env-file=../../.env scripts/seed-letters.ts",
+    "db:seed": "bun --env-file=../../.env scripts/seed-letters.ts && bun --env-file=../../.env scripts/seed-lessons.ts",
     "admin:grant": "bun --env-file=../../.env scripts/admin-grant.ts"
   },
   "dependencies": {

@@ -1,0 +1,1549 @@
+{
+  "slug": "herfler",
+  "position": 1,
+  "titleAz": "Hərflər",
+  "lessons": [
+    {
+      "slug": "herfler-1",
+      "titleAz": "əlif, bə, tə, s̱ə",
+      "intro": [
+        {
+          "title": "Ərəb yazısı",
+          "text": "Ərəb dilində 28 hərf və həmzə var. Yazı sağdan sola oxunur. Böyük və kiçik hərf fərqi yoxdur.",
+          "examples": []
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "əlif: Özü səs vermir, saiti uzadır\nbə: «b» kimi\ntə: «t» kimi, yumşaq\ns̱ə: Dil ucu dişlərin arasında, ingiliscə «think»",
+          "examples": [
+            {
+              "text": "ا"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ث"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ا"
+          },
+          "options": ["əlif", "s̱ə", "tə", "bə"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "bə",
+          "options": [
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ا"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ت"
+          },
+          "options": ["s̱ə", "bə", "əlif", "tə"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "s̱ə",
+          "options": [
+            {
+              "text": "ا"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ت"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "əlif",
+          "options": [
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ا"
+            },
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ث"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:alif",
+          "options": [
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ا"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ث"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ب"
+          },
+          "options": ["s̱ə", "əlif", "bə", "tə"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "tə",
+          "options": [
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ا"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ث"
+          },
+          "options": ["s̱ə", "bə", "əlif", "tə"],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ا"
+          },
+          "options": ["t", "s̱", "b", "əlif"],
+          "answer": 3
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:ba",
+          "options": [
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ا"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ث"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "ث"
+          }
+        }
+      ],
+      "items": ["letter:alif", "letter:ba", "letter:ta", "letter:tha"]
+    },
+    {
+      "slug": "herfler-2",
+      "titleAz": "cim, ḥa, xa",
+      "intro": [
+        {
+          "title": "Nöqtələrə baxın",
+          "text": "Bu üç hərfin forması eynidir, onları yalnız nöqtə ayırır: ortada nöqtə, nöqtəsiz, üstdə nöqtə.",
+          "examples": []
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "cim: «c» kimi\nḥa: Boğazın ortasından, güclü nəfəslə «h»\nxa: «x» kimi, qalın",
+          "examples": [
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "خ"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ج"
+          },
+          "options": ["cim", "tə", "ḥa", "xa"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ḥa",
+          "options": [
+            {
+              "text": "ت"
+            },
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ح"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "خ"
+          },
+          "options": ["ḥa", "cim", "xa", "tə"],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ج"
+          },
+          "options": ["xa", "əlif", "ḥa", "cim"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ḥa",
+          "options": [
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "خ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:jim",
+          "options": [
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "ج"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "خ"
+          },
+          "options": ["cim", "tə", "xa", "ḥa"],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ج"
+          },
+          "options": ["ḥ", "c", "x", "t"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ḥ",
+          "options": [
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "خ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "خ"
+          },
+          "options": ["x", "c", "t", "ḥ"],
+          "answer": 0
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:hha",
+          "options": [
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "ا"
+            },
+            {
+              "text": "خ"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "خ"
+          }
+        }
+      ],
+      "items": ["letter:jim", "letter:hha", "letter:kha"]
+    },
+    {
+      "slug": "herfler-3",
+      "titleAz": "dəl, ẕəl, ra, zəy",
+      "intro": [
+        {
+          "title": "Bir nöqtənin fərqi",
+          "text": "Dəl ilə ẕəl, ra ilə zəy cüt hərflərdir: ikincinin üstündə bir nöqtə var.",
+          "examples": []
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "dəl: «d» kimi\nẕəl: Dil ucu dişlərin arasında, ingiliscə «this»\nra: «r» kimi\nzəy: «z» kimi",
+          "examples": [
+            {
+              "text": "د"
+            },
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ر"
+            },
+            {
+              "text": "ز"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "د"
+          },
+          "options": ["bə", "əlif", "ẕəl", "dəl"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ẕəl",
+          "options": [
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ز"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "د"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ر"
+          },
+          "options": ["s̱ə", "ra", "zəy", "xa"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "zəy",
+          "options": [
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ر"
+            },
+            {
+              "text": "ز"
+            },
+            {
+              "text": "ذ"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "dəl",
+          "options": [
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ز"
+            },
+            {
+              "text": "د"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:dal",
+          "options": [
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "د"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ذ"
+          },
+          "options": ["dəl", "ẕəl", "zəy", "ra"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ra",
+          "options": [
+            {
+              "text": "ز"
+            },
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "ر"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ز"
+          },
+          "options": ["ra", "bə", "ẕəl", "zəy"],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "د"
+          },
+          "options": ["r", "d", "ẕ", "əlif"],
+          "answer": 1
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:dhal",
+          "options": [
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ز"
+            },
+            {
+              "text": "د"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "ز"
+          }
+        }
+      ],
+      "items": ["letter:dal", "letter:dhal", "letter:ra", "letter:zay"]
+    },
+    {
+      "slug": "herfler-4",
+      "titleAz": "sin, şin, ṣad, ḍad",
+      "intro": [
+        {
+          "title": "İncə və qalın",
+          "text": "Sin ilə şin incə, ṣad ilə ḍad isə qalın oxunur. Qalın hərfdə dilin arxası yuxarı qalxır.",
+          "examples": []
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "sin: «s» kimi\nşin: «ş» kimi\nṣad: Qalın «s»\nḍad: Qalın «d», dilin yanı azı dişlərinə toxunur",
+          "examples": [
+            {
+              "text": "س"
+            },
+            {
+              "text": "ش"
+            },
+            {
+              "text": "ص"
+            },
+            {
+              "text": "ض"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "س"
+          },
+          "options": ["ṣad", "şin", "sin", "s̱ə"],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "şin",
+          "options": [
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ش"
+            },
+            {
+              "text": "س"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ص"
+          },
+          "options": ["ḍad", "sin", "s̱ə", "ṣad"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ḍad",
+          "options": [
+            {
+              "text": "ض"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ص"
+            },
+            {
+              "text": "د"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "sin",
+          "options": [
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ش"
+            },
+            {
+              "text": "س"
+            },
+            {
+              "text": "ص"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:sin",
+          "options": [
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ص"
+            },
+            {
+              "text": "ش"
+            },
+            {
+              "text": "س"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ش"
+          },
+          "options": ["şin", "dəl", "bə", "sin"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ṣad",
+          "options": [
+            {
+              "text": "س"
+            },
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ض"
+            },
+            {
+              "text": "ص"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ض"
+          },
+          "options": ["ṣad", "dəl", "ḍad", "sin"],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "س"
+          },
+          "options": ["s̱", "ṣ", "s", "ş"],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:shin",
+          "options": [
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ش"
+            },
+            {
+              "text": "س"
+            },
+            {
+              "text": "ج"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "ض"
+          }
+        }
+      ],
+      "items": ["letter:sin", "letter:shin", "letter:sad", "letter:dad"]
+    },
+    {
+      "slug": "herfler-5",
+      "titleAz": "ṭa, ẓa, ʿəyn, ğəyn",
+      "intro": [
+        {
+          "title": "Azərbaycan dilində olmayan səslər",
+          "text": "Ṭa və ẓa qalın hərflərdir, ʿəyn boğazda deyilir. Bu səsləri müəllimdən və ya qiraətdən eşidərək öyrənin.",
+          "examples": []
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "ṭa: Qalın «t»\nẓa: «ẕ»nin qalın forması\nʿəyn: Boğazın ortasından sıxılan səs\nğəyn: «ğ» kimi, qalın",
+          "examples": [
+            {
+              "text": "ط"
+            },
+            {
+              "text": "ظ"
+            },
+            {
+              "text": "ع"
+            },
+            {
+              "text": "غ"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ط"
+          },
+          "options": ["şin", "ṭa", "ẓa", "tə"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ẓa",
+          "options": [
+            {
+              "text": "ز"
+            },
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ط"
+            },
+            {
+              "text": "ظ"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ع"
+          },
+          "options": ["ʿəyn", "s̱ə", "ğəyn", "ra"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ğəyn",
+          "options": [
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ع"
+            },
+            {
+              "text": "غ"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ṭa",
+          "options": [
+            {
+              "text": "ظ"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ط"
+            },
+            {
+              "text": "ت"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:tta",
+          "options": [
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ط"
+            },
+            {
+              "text": "ظ"
+            },
+            {
+              "text": "ض"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ظ"
+          },
+          "options": ["ṭa", "zəy", "ẕəl", "ẓa"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ʿəyn",
+          "options": [
+            {
+              "text": "ش"
+            },
+            {
+              "text": "غ"
+            },
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ع"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "غ"
+          },
+          "options": ["ğəyn", "xa", "zəy", "ʿəyn"],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ط"
+          },
+          "options": ["t", "ẓ", "ṭ", "ʿ"],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:zza",
+          "options": [
+            {
+              "text": "ز"
+            },
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ظ"
+            },
+            {
+              "text": "ط"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "غ"
+          }
+        }
+      ],
+      "items": ["letter:tta", "letter:zza", "letter:ayn", "letter:ghayn"]
+    },
+    {
+      "slug": "herfler-6",
+      "titleAz": "fə, qaf, kəf, ləm",
+      "intro": [
+        {
+          "title": "Qaf və kəf",
+          "text": "Qaf dilin kökündən, qalın deyilir. Kəf isə adi «k» kimidir. Onları qarışdırmaq olmaz: sözün mənası dəyişir.",
+          "examples": []
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "fə: «f» kimi\nqaf: Dilin kökündən, kar və qalın. Azərbaycan «q»sı deyil\nkəf: «k» kimi\nləm: «l» kimi, yumşaq",
+          "examples": [
+            {
+              "text": "ف"
+            },
+            {
+              "text": "ق"
+            },
+            {
+              "text": "ك"
+            },
+            {
+              "text": "ل"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ف"
+          },
+          "options": ["fə", "qaf", "sin", "bə"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "qaf",
+          "options": [
+            {
+              "text": "ف"
+            },
+            {
+              "text": "ق"
+            },
+            {
+              "text": "ط"
+            },
+            {
+              "text": "ك"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ك"
+          },
+          "options": ["ğəyn", "kəf", "qaf", "xa"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ləm",
+          "options": [
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ل"
+            },
+            {
+              "text": "ف"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "fə",
+          "options": [
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ق"
+            },
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ف"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:fa",
+          "options": [
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ص"
+            },
+            {
+              "text": "ف"
+            },
+            {
+              "text": "ق"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ق"
+          },
+          "options": ["ṣad", "kəf", "fə", "qaf"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "kəf",
+          "options": [
+            {
+              "text": "ش"
+            },
+            {
+              "text": "ع"
+            },
+            {
+              "text": "ك"
+            },
+            {
+              "text": "ق"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ل"
+          },
+          "options": ["əlif", "ləm", "cim", "ḥa"],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ف"
+          },
+          "options": ["q", "f", "ẕ", "s̱"],
+          "answer": 1
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:qaf",
+          "options": [
+            {
+              "text": "ا"
+            },
+            {
+              "text": "ق"
+            },
+            {
+              "text": "ك"
+            },
+            {
+              "text": "ف"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "ل"
+          }
+        }
+      ],
+      "items": ["letter:fa", "letter:qaf", "letter:kaf", "letter:lam"]
+    },
+    {
+      "slug": "herfler-7",
+      "titleAz": "mim, nun, hə, vav, yə, həmzə",
+      "intro": [
+        {
+          "title": "Son hərflər",
+          "text": "Bu altı hərflə əlifba tamamlanır. Həmzə ayrıca işarədir: səsin qısa kəsilməsini bildirir.",
+          "examples": []
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "mim: «m» kimi\nnun: «n» kimi\nhə: Yüngül «h»",
+          "examples": [
+            {
+              "text": "م"
+            },
+            {
+              "text": "ن"
+            },
+            {
+              "text": "ه"
+            }
+          ]
+        },
+        {
+          "title": "Yeni hərflər",
+          "text": "vav: Dodaqlar yumrulanır, ingiliscə «w»\nyə: «y» kimi\nhəmzə: Səsin qısa kəsilməsi",
+          "examples": [
+            {
+              "text": "و"
+            },
+            {
+              "text": "ي"
+            },
+            {
+              "text": "ء"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "م"
+          },
+          "options": ["ẕəl", "ṣad", "kəf", "mim"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "nun",
+          "options": [
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ب"
+            },
+            {
+              "text": "ن"
+            },
+            {
+              "text": "ت"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ه"
+          },
+          "options": ["hə", "xa", "ṣad", "ḥa"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "vav",
+          "options": [
+            {
+              "text": "ء"
+            },
+            {
+              "text": "ا"
+            },
+            {
+              "text": "و"
+            },
+            {
+              "text": "س"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ي"
+          },
+          "options": ["bə", "yə", "nun", "s̱ə"],
+          "answer": 1
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:mim",
+          "options": [
+            {
+              "text": "ف"
+            },
+            {
+              "text": "ل"
+            },
+            {
+              "text": "ت"
+            },
+            {
+              "text": "م"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "həmzə",
+          "options": [
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ج"
+            },
+            {
+              "text": "ء"
+            },
+            {
+              "text": "ع"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "mim",
+          "options": [
+            {
+              "text": "ه"
+            },
+            {
+              "text": "م"
+            },
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ص"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ن"
+          },
+          "options": ["tə", "nun", "s̱ə", "bə"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "hə",
+          "options": [
+            {
+              "text": "م"
+            },
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "ه"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:nun",
+          "options": [
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ي"
+            },
+            {
+              "text": "ت"
+            },
+            {
+              "text": "ن"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "ء"
+          }
+        }
+      ],
+      "items": ["letter:mim", "letter:nun", "letter:ha", "letter:waw", "letter:ya", "letter:hamza"]
+    },
+    {
+      "slug": "herfler-8",
+      "titleAz": "Təkrar: bütün hərflər",
+      "intro": [
+        {
+          "title": "Oxşar hərflər",
+          "text": "Bu dərsdə yeni hərf yoxdur. Forması və ya səsi oxşar olan hərfləri bir-birindən ayırmağı məşq edin.",
+          "examples": []
+        },
+        {
+          "title": "Səsi oxşar hərflər",
+          "text": "Sin, s̱ə və ṣad azərbaycanlı qulağına eyni gələ bilər, amma ərəbcə bunlar üç ayrı səsdir.",
+          "examples": [
+            {
+              "text": "س"
+            },
+            {
+              "text": "ث"
+            },
+            {
+              "text": "ص"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ث"
+          },
+          "options": ["bə", "s̱ə", "ṣad", "nun"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ṣad",
+          "options": [
+            {
+              "text": "س"
+            },
+            {
+              "text": "ض"
+            },
+            {
+              "text": "ص"
+            },
+            {
+              "text": "ث"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ح"
+          },
+          "options": ["hə", "ḥa", "cim", "xa"],
+          "answer": 1
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "hə",
+          "options": [
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ح"
+            },
+            {
+              "text": "ه"
+            },
+            {
+              "text": "ز"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ذ"
+          },
+          "options": ["ẕəl", "ẓa", "zəy", "dəl"],
+          "answer": 0
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ẓa",
+          "options": [
+            {
+              "text": "ظ"
+            },
+            {
+              "text": "ذ"
+            },
+            {
+              "text": "ط"
+            },
+            {
+              "text": "ز"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ق"
+          },
+          "options": ["kəf", "ḍad", "fə", "qaf"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "həmzə",
+          "options": [
+            {
+              "text": "ع"
+            },
+            {
+              "text": "ك"
+            },
+            {
+              "text": "ء"
+            },
+            {
+              "text": "ش"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "see_choose_translit",
+          "prompt": {
+            "text": "ض"
+          },
+          "options": ["ra", "dəl", "ṣad", "ḍad"],
+          "answer": 3
+        },
+        {
+          "type": "translit_choose_arabic",
+          "prompt": "ğəyn",
+          "options": [
+            {
+              "text": "خ"
+            },
+            {
+              "text": "ع"
+            },
+            {
+              "text": "غ"
+            },
+            {
+              "text": "د"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen_choose",
+          "audioKey": "letter:qaf",
+          "options": [
+            {
+              "text": "ر"
+            },
+            {
+              "text": "ك"
+            },
+            {
+              "text": "ق"
+            },
+            {
+              "text": "ف"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "type": "read_aloud",
+          "prompt": {
+            "text": "ع"
+          }
+        }
+      ],
+      "items": []
+    }
+  ]
+}

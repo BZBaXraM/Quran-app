@@ -7,10 +7,19 @@ import {
 } from "@oxu/shared";
 import { eq, sql } from "drizzle-orm";
 import { runMigrations } from "../src/db/migrate";
-import { session, translitOverrides, user, verification } from "../src/db/schema";
+import {
+  lessonAttempts,
+  lessons,
+  session,
+  translitOverrides,
+  user,
+  verification,
+} from "../src/db/schema";
 import { describeError } from "../src/logger";
 import { grantAdmin } from "../src/modules/account/repo";
-import { importQuran } from "../src/modules/quran/import/service";
+import { seedLessons } from "../src/modules/lessons/seed";
+import { seedLetters } from "../src/modules/letters/service";
+import { buildTranslit, importQuran } from "../src/modules/quran/import/service";
 import { createVisitor, startTestServer, type TestServer } from "./server";
 
 let api: TestServer;
@@ -18,6 +27,9 @@ beforeAll(async () => {
   api = await startTestServer();
   await runMigrations(api.db);
   await importQuran(api.db);
+  await buildTranslit(api.db);
+  await seedLetters(api.db);
+  await seedLessons(api.db);
 }, 30_000);
 afterAll(async () => {
   await api.db.delete(user);
@@ -282,6 +294,12 @@ describe("удаление аккаунта", () => {
 
     const tokensOf = () => api.db.select().from(verification).where(eq(verification.value, id));
     expect(await tokensOf()).toHaveLength(1);
+
+    const [lesson] = await api.db.select({ id: lessons.id }).from(lessons);
+    const attempt = { id: crypto.randomUUID(), userId: id, lessonId: lesson?.id ?? 0 };
+    await api.db
+      .insert(lessonAttempts)
+      .values({ ...attempt, answers: {}, score: 0, passed: false });
 
     const before = await rowsOf(id);
     expect(Object.keys(before).length).toBeGreaterThanOrEqual(6);

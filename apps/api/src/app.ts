@@ -7,10 +7,11 @@ import { limitBody } from "./middleware/body-limit";
 import { errorHandler, notFound } from "./middleware/error";
 import { limitByIp } from "./middleware/rate-limit";
 import { requestLog } from "./middleware/request-log";
-import { requireUser } from "./middleware/session";
+import { optionalUser, requireUser } from "./middleware/session";
 import { accountRoutes } from "./modules/account/routes";
 import { bookmarkRoutes } from "./modules/bookmarks/routes";
 import { healthRoutes } from "./modules/health/routes";
+import { lessonRoutes } from "./modules/lessons/routes";
 import { letterRoutes } from "./modules/letters/routes";
 import { quranRoutes } from "./modules/quran/routes";
 import { readingRoutes } from "./modules/reading/routes";
@@ -32,10 +33,12 @@ type AppOptions = {
   /** Без него аудио аятов не отдаётся, и плеер скрыт. */
   audioBaseUrl?: string | undefined;
   trustProxy?: string;
+  /** Папка с загруженным аудио букв. */
+  uploadDir: string;
 };
 
 /** Собирает приложение без listen, чтобы тесты могли поднять его сами. */
-export function createApp({ db, auth, audioBaseUrl, trustProxy }: AppOptions): Express {
+export function createApp({ db, auth, audioBaseUrl, trustProxy, uploadDir }: AppOptions): Express {
   const app = express();
   app.set("trust proxy", trustProxy ?? "loopback");
   app.use(helmet());
@@ -45,6 +48,8 @@ export function createApp({ db, auth, audioBaseUrl, trustProxy }: AppOptions): E
   // Обязательно до express.json(): Better Auth читает тело запроса сам.
   app.all("/api/auth/*splat", limitBody, toNodeHandler(auth));
   app.use(express.json({ limit: "100kb" }));
+
+  app.use("/api/v1/audio", express.static(uploadDir, { index: false, maxAge: "1h" }));
 
   const onlyUser = requireUser(auth);
   app.use(
@@ -56,6 +61,7 @@ export function createApp({ db, auth, audioBaseUrl, trustProxy }: AppOptions): E
     bookmarkRoutes(db, onlyUser),
     readingRoutes(db, onlyUser),
     accountRoutes(auth, onlyUser),
+    lessonRoutes(db, { requireUser: onlyUser, optionalUser: optionalUser(auth), audioBaseUrl }),
   );
   app.use(notFound);
   app.use(errorHandler);

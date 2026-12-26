@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { type RefObject, useLayoutEffect } from "react";
+import { type RefObject, useLayoutEffect, useRef } from "react";
 import { useSession } from "@/features/account/session";
 import { request } from "@/lib/client";
 import { positionQuery } from "./position";
@@ -21,10 +21,11 @@ export function useReadingPosition(root: RefObject<HTMLElement | null>, firstAya
   const queryClient = useQueryClient();
   const { data: session } = useSession();
   const isSignedIn = Boolean(session);
+  // Прокрутка могла случиться раньше, чем пришёл ответ о входе: её нельзя потерять.
+  const wasActive = useRef(false);
 
   // Layout: при уходе со страницы очистка должна успеть, пока аяты ещё в документе.
   useLayoutEffect(() => {
-    if (!isSignedIn) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let saved: number | undefined;
 
@@ -42,12 +43,15 @@ export function useReadingPosition(root: RefObject<HTMLElement | null>, firstAya
         });
     };
     const onActivity = () => {
+      wasActive.current = true;
+      if (!isSignedIn) return;
       timer ??= setTimeout(save, SAVE_EVERY_MS);
     };
     const onLeave = () => {
       if (timer && document.visibilityState === "hidden") save();
     };
 
+    if (wasActive.current) onActivity();
     window.addEventListener("scroll", onActivity, { passive: true });
     window.addEventListener("click", onActivity);
     document.addEventListener("visibilitychange", onLeave);

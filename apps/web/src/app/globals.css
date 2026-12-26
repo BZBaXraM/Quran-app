@@ -105,6 +105,24 @@ body {
   display: none;
 }
 
+.progress {
+  appearance: none;
+  height: 0.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--line);
+}
+.progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
 .skeleton {
   border-radius: 0.5rem;
   background: var(--line);

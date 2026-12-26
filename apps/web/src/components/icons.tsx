@@ -10,6 +10,11 @@ const PATHS = {
   settings: "M4 6h9V4h2v2h5v2h-5v2h-2V8H4zM4 16h3v-2h2v2h11v2H9v2H7v-2H4z",
   bookmark: "M6 3h12v18l-6-4-6 4zm2 2v12.300l4-2.700 4 2.700V5z",
   bookmarked: "M6 3h12v18l-6-4-6 4z",
+  course: "M12 3 1 9l11 6 9-4.900V17h2V9zM5 13.200v4L12 21l7-3.800v-4L12 17z",
+  lock: "M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2 0h6V7a3 3 0 0 0-6 0z",
+  check: "m9 16.200-3.500-3.500L4 14.100l5 5 11-11-1.400-1.400z",
+  cross:
+    "M18.300 7.100 16.900 5.700 12 10.600 7.100 5.700 5.700 7.100l4.900 4.900-4.900 4.900 1.400 1.400 4.900-4.900 4.900 4.900 1.400-1.400-4.900-4.900z",
 } as const;
 
 export function Icon({ name }: { name: keyof typeof PATHS }) {

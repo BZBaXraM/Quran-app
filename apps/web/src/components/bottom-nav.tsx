@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Icon } from "./icons";
 
-// Panel, Kurs и Təkrar добавятся вместе со своими экранами.
+// Panel и Təkrar добавятся вместе со своими экранами.
 const ITEMS = [
+  { href: "/kurs", icon: "course", label: "course" },
   { href: "/quran", icon: "book", label: "quran" },
   { href: "/elifba", icon: "letters", label: "alphabet" },
   { href: "/parametrler", icon: "settings", label: "settings" },
