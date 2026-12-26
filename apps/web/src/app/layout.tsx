@@ -18,6 +18,9 @@ const amiriQuran = localFont({
   variable: "--font-amiri-quran",
 });
 
+// До первой отрисовки, иначе тёмная тема мигнёт светлой. Ключ тот же, что в features/settings/store.ts.
+const THEME_SCRIPT = `try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("oxu.reader")).theme||"system"}catch{}`;
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("home");
   return {
@@ -28,7 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="az" className={`${notoSans.variable} ${amiriQuran.variable}`}>
+    <html
+      lang="az"
+      className={`${notoSans.variable} ${amiriQuran.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: постоянная строка из этого файла */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="font-sans antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

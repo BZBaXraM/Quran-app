@@ -6,6 +6,8 @@ const DEV_DATABASE_URL = "postgres://oxu:oxu@localhost:5432/oxu";
 // в разработке. Адрес everyayah.com без www не отвечает.
 const DEV_AUDIO_BASE_URL = "https://www.everyayah.com/data";
 
+const DEV_AUTH_SECRET = "oxu-development-only-secret-do-not-deploy";
+
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
 
 const envSchema = z
@@ -19,10 +21,18 @@ const envSchema = z
     REVALIDATE_SECRET: z.string().min(16).optional(),
     UPLOAD_DIR: z.string().default("./uploads"),
     SMTP_URL: z.url().optional(),
+    EMAIL_FROM: z.string().optional(),
+    /** Адреса прокси перед API: по ним Express находит настоящий IP посетителя. */
+    TRUST_PROXY: z.string().default("loopback"),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== "production") return;
-    for (const key of ["DATABASE_URL", "BETTER_AUTH_SECRET", "REVALIDATE_SECRET"] as const) {
+    for (const key of [
+      "DATABASE_URL",
+      "BETTER_AUTH_SECRET",
+      "REVALIDATE_SECRET",
+      "SMTP_URL",
+    ] as const) {
       if (!env[key]) {
         ctx.addIssue({
           code: "custom",
@@ -35,6 +45,8 @@ const envSchema = z
   .transform((env) => ({
     ...env,
     DATABASE_URL: env.DATABASE_URL ?? DEV_DATABASE_URL,
+    BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET ?? DEV_AUTH_SECRET,
+    EMAIL_FROM: env.EMAIL_FROM ?? `Oxu <no-reply@${new URL(env.BETTER_AUTH_URL).hostname}>`,
     AUDIO_BASE_URL:
       env.AUDIO_BASE_URL ?? (env.NODE_ENV === "development" ? DEV_AUDIO_BASE_URL : undefined),
   }));

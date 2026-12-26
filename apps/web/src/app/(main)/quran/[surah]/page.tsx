@@ -26,7 +26,7 @@ export default async function SurahPage({ params }: PageProps<"/quran/[surah]">)
   const tracks = ayahs.flatMap(({ number, audio }) => (audio ? [{ number, ...audio }] : []));
 
   return (
-    <Reader tracks={tracks}>
+    <Reader tracks={tracks} firstAyahId={ayahs[0]?.id ?? 1}>
       <header className="mb-6 text-center">
         <h1 className="font-semibold text-2xl">
           {surah.id}. {surah.nameAz}

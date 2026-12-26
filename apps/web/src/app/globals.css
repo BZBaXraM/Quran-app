@@ -2,29 +2,24 @@
 
 :root {
   color-scheme: light dark;
-  --background: #fbfaf7;
-  --surface: #ffffff;
-  --foreground: #1c1b19;
-  --muted: #5c5a55;
-  --line: #dedbd3;
-  --control: #85827a;
-  --accent: #0f6b57;
-  --on-accent: #ffffff;
-  --highlight: #d5ece4;
+  --background: light-dark(#fbfaf7, #141513);
+  --surface: light-dark(#ffffff, #1d1f1c);
+  --foreground: light-dark(#1c1b19, #eeece6);
+  --muted: light-dark(#5c5a55, #aaa79f);
+  --line: light-dark(#dedbd3, #353733);
+  --control: light-dark(#85827a, #7d7f79);
+  --accent: light-dark(#0f6b57, #6cc7ae);
+  --highlight: light-dark(#d5ece4, #1f463b);
+  --danger: light-dark(#a3261d, #f2a49c);
+  --on-accent: light-dark(#ffffff, #10201b);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #141513;
-    --surface: #1d1f1c;
-    --foreground: #eeece6;
-    --muted: #aaa79f;
-    --line: #353733;
-    --control: #7d7f79;
-    --accent: #6cc7ae;
-    --on-accent: #10201b;
-    --highlight: #1f463b;
-  }
+/* Выбор ученика важнее темы устройства. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -37,6 +32,7 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-highlight: var(--highlight);
+  --color-danger: var(--danger);
   --font-sans: var(--font-noto-sans), sans-serif;
 }
 
@@ -102,6 +98,11 @@ body {
 
 .word[data-active] {
   background: var(--highlight);
+}
+
+.bookmark[aria-pressed="false"] .bookmark-on,
+.bookmark[aria-pressed="true"] .bookmark-off {
+  display: none;
 }
 
 .skeleton {

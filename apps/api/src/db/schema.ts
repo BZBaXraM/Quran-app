@@ -1,4 +1,4 @@
-import type { WordTiming } from "@oxu/shared";
+import type { Settings, WordTiming } from "@oxu/shared";
 import {
   boolean,
   index,
@@ -12,6 +12,9 @@ import {
   timestamp,
   unique,
 } from "drizzle-orm/pg-core";
+import { user } from "./auth-schema";
+
+export * from "./auth-schema";
 
 export const surahs = pgTable("surahs", {
   id: smallint().primaryKey(),
@@ -57,16 +60,19 @@ export const words = pgTable(
   (t) => [unique().on(t.ayahId, t.position)],
 );
 
-export const translitOverrides = pgTable("translit_overrides", {
-  wordId: integer()
-    .primaryKey()
-    .references(() => words.id),
-  translitFull: text().notNull(),
-  note: text(),
-  // Этап 5: внешний ключ на user.id с ON DELETE SET NULL.
-  authorId: text(),
-  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-});
+export const translitOverrides = pgTable(
+  "translit_overrides",
+  {
+    wordId: integer()
+      .primaryKey()
+      .references(() => words.id),
+    translitFull: text().notNull(),
+    note: text(),
+    authorId: text().references(() => user.id, { onDelete: "set null" }),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.authorId)],
+);
 
 export const translations = pgTable("translations", {
   id: serial().primaryKey(),
@@ -123,3 +129,43 @@ export const letters = pgTable("letters", {
   joinsLeft: boolean().notNull(),
   hintAz: text().notNull(),
 });
+
+const ownerId = () =>
+  text()
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" });
+
+export const userSettings = pgTable("user_settings", {
+  userId: ownerId().primaryKey(),
+  translitMode: text().$type<Settings["translitMode"]>().notNull(),
+  translitVisibility: text().$type<Settings["translitVisibility"]>().notNull(),
+  showTranslation: boolean().notNull(),
+  arabicSize: smallint().notNull(),
+  theme: text().$type<Settings["theme"]>().notNull(),
+  timezone: text().notNull(),
+  newCardsPerDay: smallint().notNull(),
+});
+
+export const bookmarks = pgTable(
+  "bookmarks",
+  {
+    userId: ownerId(),
+    ayahId: integer()
+      .notNull()
+      .references(() => ayahs.id),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.ayahId] }), index().on(t.ayahId)],
+);
+
+export const readingPosition = pgTable(
+  "reading_position",
+  {
+    userId: ownerId().primaryKey(),
+    ayahId: integer()
+      .notNull()
+      .references(() => ayahs.id),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.ayahId)],
+);

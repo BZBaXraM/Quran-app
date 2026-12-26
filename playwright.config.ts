@@ -23,7 +23,11 @@ export default defineConfig({
       cwd: "apps/api",
       url: `${API_URL}/api/v1/health`,
       // Тесты перехватывают этот адрес и отдают тишину: сеть и чужие записи им не нужны.
-      env: { API_PORT: "4010", AUDIO_BASE_URL: `${WEB_URL}/e2e-audio` },
+      env: {
+        API_PORT: "4010",
+        BETTER_AUTH_URL: WEB_URL,
+        AUDIO_BASE_URL: `${WEB_URL}/e2e-audio`,
+      },
     },
     {
       // Кеш ответов API переживает сборку, а в нём могут быть данные другого запуска.

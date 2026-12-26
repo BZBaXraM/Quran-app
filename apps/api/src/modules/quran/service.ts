@@ -1,6 +1,7 @@
 import { SURAH_COUNT, type SurahListItem, type SurahResponse } from "@oxu/shared";
 import type { Db } from "../../db/client";
 import { ApiError } from "../../middleware/error";
+import { AYAH_COUNT } from "./import/parse";
 import { RECITER, TRANSLATION_KEY } from "./import/service";
 import * as repo from "./repo";
 
@@ -48,4 +49,9 @@ export async function getSurah(
       : null,
     reciter: reciter && audioBase ? { name: reciter.name } : null,
   };
+}
+
+/** Номера аятов сквозные, от 1 до 6236. */
+export function assertAyahExists(ayahId: number) {
+  if (ayahId > AYAH_COUNT) throw new ApiError(404, "NOT_FOUND", "Ayah not found");
 }

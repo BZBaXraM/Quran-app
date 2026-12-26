@@ -6,6 +6,7 @@ const production = {
   DATABASE_URL: "postgres://u:p@db:5432/oxu",
   BETTER_AUTH_SECRET: "x".repeat(32),
   REVALIDATE_SECRET: "y".repeat(16),
+  SMTP_URL: "smtp://mail:25",
 };
 
 describe("parseEnv", () => {
@@ -28,7 +29,7 @@ describe("parseEnv", () => {
     expect(parseEnv(production).NODE_ENV).toBe("production");
   });
 
-  test.each(["DATABASE_URL", "BETTER_AUTH_SECRET", "REVALIDATE_SECRET"])(
+  test.each(["DATABASE_URL", "BETTER_AUTH_SECRET", "REVALIDATE_SECRET", "SMTP_URL"])(
     "в продакшене требует %s",
     (key) => {
       expect(() => parseEnv({ ...production, [key]: "" })).toThrow(key);

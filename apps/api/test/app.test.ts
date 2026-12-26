@@ -1,8 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { errorResponseSchema, healthResponseSchema } from "@oxu/shared";
-import { startTestServer } from "./server";
-
-type TestServer = Awaited<ReturnType<typeof startTestServer>>;
+import { startTestServer, type TestServer } from "./server";
 
 describe("API", () => {
   let api: TestServer;

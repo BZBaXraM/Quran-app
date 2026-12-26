@@ -6,7 +6,12 @@
     "alphabet": "Əlifba",
     "about": "Haqqında və mənbələr"
   },
-  "nav": { "label": "Əsas menyu", "quran": "Quran", "alphabet": "Əlifba" },
+  "nav": {
+    "label": "Əsas menyu",
+    "quran": "Quran",
+    "alphabet": "Əlifba",
+    "settings": "Parametrlər"
+  },
   "state": {
     "loading": "Yüklənir…",
     "errorTitle": "Məlumat yüklənmədi",
@@ -34,7 +39,8 @@
     "recitedBy": "Qiraət: {name}",
     "surahNav": "Surələr arasında keçid",
     "previousSurah": "Əvvəlki surə",
-    "nextSurah": "Növbəti surə"
+    "nextSurah": "Növbəti surə",
+    "bookmark": "{number}. ayəyə əlfəcin"
   },
   "readerSettings": {
     "title": "Görünüş",
@@ -46,7 +52,13 @@
     "tap": "Toxunanda",
     "hidden": "Gizlət",
     "translation": "Tərcüməni göstər",
-    "size": "Ərəb şriftinin ölçüsü: {size}"
+    "size": "Ərəb şriftinin ölçüsü: {size}",
+    "theme": "Tema",
+    "system": "Cihazdakı kimi",
+    "light": "Açıq",
+    "dark": "Tünd",
+    "timezone": "Saat qurşağı",
+    "timezoneHint": "Günlük hesab bu vaxtla aparılır."
   },
   "player": {
     "label": "Pleyer",
@@ -90,9 +102,75 @@
       "title": "Azərbaycan dilinə tərcümə: Əlixan Musayev",
       "terms": "Tərcümə dəyişdirilmədən göstərilir."
     },
-    "audio": { "title": "Ayələrin audiosu: Mahmud Xəlil əl-Husari", "terms": "Tədris qiraəti." },
-    "timings": { "title": "Sözlərin audioda vaxtı", "terms": "CC BY 4.0." },
-    "arabicFont": { "title": "Ərəb şrifti", "terms": "SIL Open Font License 1.1." },
-    "interfaceFont": { "title": "İnterfeys şrifti", "terms": "SIL Open Font License 1.1." }
+    "audio": {
+      "title": "Ayələrin audiosu: Mahmud Xəlil əl-Husari",
+      "terms": "Tədris qiraəti."
+    },
+    "timings": {
+      "title": "Sözlərin audioda vaxtı",
+      "terms": "CC BY 4.0."
+    },
+    "arabicFont": {
+      "title": "Ərəb şrifti",
+      "terms": "SIL Open Font License 1.1."
+    },
+    "interfaceFont": {
+      "title": "İnterfeys şrifti",
+      "terms": "SIL Open Font License 1.1."
+    }
+  },
+  "settings": {
+    "title": "Parametrlər",
+    "reading": "Oxu",
+    "appearance": "Görünüş",
+    "account": "Hesab"
+  },
+  "places": {
+    "continue": "Oxumağa davam et",
+    "place": "{surah}, {number}. ayə",
+    "bookmarks": "Əlfəcinlər",
+    "noBookmarks": "Hələ əlfəcin yoxdur. Ayənin yanındakı əlfəcin düyməsinə toxunun."
+  },
+  "account": {
+    "signIn": "Daxil ol",
+    "signUp": "Qeydiyyatdan keç",
+    "signOut": "Çıxış",
+    "forgot": "Şifrəni unutmusunuz?",
+    "haveAccount": "Hesabınız var? Daxil olun",
+    "name": "Ad",
+    "email": "Email",
+    "password": "Şifrə",
+    "newPassword": "Yeni şifrə (ən azı 8 simvol)",
+    "pending": "Gözləyin…",
+    "guest": "Əlfəcinləri, oxuduğunuz yeri və parametrləri bütün cihazlarda saxlamaq üçün daxil olun.",
+    "resetTitle": "Şifrənin bərpası",
+    "resetIntro": "Emailinizi yazın, yeni şifrə üçün keçid göndərək.",
+    "sendReset": "Keçid göndər",
+    "resetSent": "Bu email ilə hesab varsa, məktub göndərildi. Keçid 1 saat etibarlıdır.",
+    "savePassword": "Şifrəni saxla",
+    "resetDone": "Şifrə dəyişdirildi. Yeni şifrə ilə daxil olun.",
+    "newLink": "Yeni keçid istə",
+    "delete": "Hesabı sil",
+    "deleteWarning": "Hesabınız, əlfəcinləriniz və parametrləriniz həmişəlik silinəcək. Bunu geri qaytarmaq olmaz.",
+    "deleteConfirm": "Həmişəlik sil",
+    "invalid": {
+      "required": "Bütün sahələri doldurun.",
+      "email": "Email düzgün yazılmayıb.",
+      "newPassword": "Şifrə ən azı 8 simvol olmalıdır."
+    }
+  },
+  "errors": {
+    "INTERNAL": "Xəta baş verdi. Bir az sonra yenidən cəhd edin.",
+    "NETWORK": "Serverə qoşulmaq alınmadı. İnternet bağlantısını yoxlayın.",
+    "RATE_LIMITED": "Həddindən çox cəhd. Bir az sonra yenidən yoxlayın.",
+    "UNAUTHORIZED": "Əvvəlcə daxil olun.",
+    "FORBIDDEN": "Şifrə yanlışdır.",
+    "VALIDATION": "Məlumat düzgün deyil.",
+    "NOT_FOUND": "Tapılmadı.",
+    "INVALID_EMAIL_OR_PASSWORD": "Email və ya şifrə yanlışdır.",
+    "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "Bu email ilə hesab artıq var.",
+    "INVALID_EMAIL": "Email düzgün yazılmayıb.",
+    "PASSWORD_TOO_SHORT": "Şifrə ən azı 8 simvol olmalıdır.",
+    "INVALID_TOKEN": "Keçid köhnəlib və ya artıq istifadə olunub."
   }
 }

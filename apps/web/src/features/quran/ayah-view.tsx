@@ -22,12 +22,26 @@ export function AyahView({ surahId, ayah }: { surahId: number; ayah: Ayah }) {
           {surahId}:{number}
         </a>
         {!translitReviewed && <span className="translit-note">{t("unreviewed")}</span>}
+        <button
+          type="button"
+          data-bookmark={ayah.id}
+          aria-pressed="false"
+          aria-label={t("bookmark", { number })}
+          className="bookmark ms-auto inline-flex size-11 items-center justify-center rounded-full text-accent"
+        >
+          <span className="bookmark-off">
+            <Icon name="bookmark" />
+          </span>
+          <span className="bookmark-on">
+            <Icon name="bookmarked" />
+          </span>
+        </button>
         {audio && (
           <button
             type="button"
             data-play={number}
             aria-label={t("playAyah", { number })}
-            className="ms-auto inline-flex size-11 items-center justify-center rounded-full text-accent"
+            className="inline-flex size-11 items-center justify-center rounded-full text-accent"
           >
             <Icon name="play" />
           </button>

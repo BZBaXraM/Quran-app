@@ -15,9 +15,7 @@ import {
   importTimings,
   importTranslation,
 } from "../src/modules/quran/import/service";
-import { startTestServer } from "./server";
-
-type TestServer = Awaited<ReturnType<typeof startTestServer>>;
+import { startTestServer, type TestServer } from "./server";
 
 describe("чтение", () => {
   let api: TestServer;

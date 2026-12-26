@@ -1,12 +1,27 @@
 import { createApp } from "./app";
+import { createAuth } from "./auth";
 import { createDb } from "./db/client";
+import { createEmailSender } from "./email";
 import { parseEnv } from "./env";
 import { logger } from "./logger";
 
 const env = parseEnv(process.env);
 const db = createDb(env.DATABASE_URL);
 
-const server = createApp({ db, audioBaseUrl: env.AUDIO_BASE_URL }).listen(env.API_PORT, (err) => {
+const auth = createAuth({
+  db,
+  secret: env.BETTER_AUTH_SECRET,
+  baseUrl: env.BETTER_AUTH_URL,
+  sendEmail: createEmailSender(env.SMTP_URL, env.EMAIL_FROM),
+});
+const app = createApp({
+  db,
+  auth,
+  audioBaseUrl: env.AUDIO_BASE_URL,
+  trustProxy: env.TRUST_PROXY,
+});
+
+const server = app.listen(env.API_PORT, (err) => {
   if (err) {
     logger.fatal({ err }, "failed to start");
     process.exit(1);

@@ -9,14 +9,18 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "bun --env-file=../../.env scripts/migrate.ts",
     "data:import": "bun --env-file=../../.env scripts/import-quran.ts && bun --env-file=../../.env scripts/import-translation.ts && bun --env-file=../../.env scripts/import-timings.ts && bun --env-file=../../.env scripts/build-translit.ts",
-    "db:seed": "bun --env-file=../../.env scripts/seed-letters.ts"
+    "db:seed": "bun --env-file=../../.env scripts/seed-letters.ts",
+    "admin:grant": "bun --env-file=../../.env scripts/admin-grant.ts"
   },
   "dependencies": {
     "@oxu/shared": "workspace:*",
     "@oxu/translit": "workspace:*",
+    "better-auth": "~1.7.32",
     "drizzle-orm": "~0.45.4",
     "express": "~5.3.0",
+    "express-rate-limit": "^8.7.6",
     "helmet": "~9.0.0",
+    "nodemailer": "^11.4.0",
     "pino": "~10.4.0",
     "postgres": "~4.4.0",
     "zod": "~4.6.7"
@@ -24,6 +28,7 @@
   "devDependencies": {
     "@types/bun": "^1.5.0",
     "@types/express": "^5.0.6",
+    "@types/nodemailer": "^8.0.2",
     "drizzle-kit": "~0.31.11"
   }
 }

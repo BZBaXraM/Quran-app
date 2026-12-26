@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
+import { SavedPlaces } from "@/features/quran/saved-places";
 import { SurahBrowser } from "@/features/quran/surah-browser";
 import { fetchSurahs } from "@/lib/api";
 
@@ -16,6 +17,7 @@ export default async function QuranPage() {
   return (
     <>
       <h1 className="mb-4 font-semibold text-2xl">{t("title")}</h1>
+      <SavedPlaces />
       <SurahBrowser surahs={surahs} />
     </>
   );

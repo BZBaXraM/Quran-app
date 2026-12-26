@@ -1,26 +1,62 @@
+import { toNodeHandler } from "better-auth/node";
 import express, { type Express } from "express";
 import helmet from "helmet";
+import type { Auth } from "./auth";
 import type { Db } from "./db/client";
+import { limitBody } from "./middleware/body-limit";
 import { errorHandler, notFound } from "./middleware/error";
+import { limitByIp } from "./middleware/rate-limit";
 import { requestLog } from "./middleware/request-log";
+import { requireUser } from "./middleware/session";
+import { accountRoutes } from "./modules/account/routes";
+import { bookmarkRoutes } from "./modules/bookmarks/routes";
 import { healthRoutes } from "./modules/health/routes";
 import { letterRoutes } from "./modules/letters/routes";
 import { quranRoutes } from "./modules/quran/routes";
+import { readingRoutes } from "./modules/reading/routes";
+import { settingsRoutes } from "./modules/settings/routes";
+
+const MINUTE = 60_000;
+
+/** Адреса, где можно подбирать пароль или засыпать письмами. */
+const SENSITIVE = [
+  "/api/auth/sign-in/email",
+  "/api/auth/request-password-reset",
+  "/api/auth/reset-password",
+  "/api/v1/account",
+];
 
 type AppOptions = {
   db: Db;
+  auth: Auth;
   /** Без него аудио аятов не отдаётся, и плеер скрыт. */
   audioBaseUrl?: string | undefined;
+  trustProxy?: string;
 };
 
 /** Собирает приложение без listen, чтобы тесты могли поднять его сами. */
-export function createApp({ db, audioBaseUrl }: AppOptions): Express {
+export function createApp({ db, auth, audioBaseUrl, trustProxy }: AppOptions): Express {
   const app = express();
+  app.set("trust proxy", trustProxy ?? "loopback");
   app.use(helmet());
   app.use(requestLog);
-  // Этап 5: обработчик Better Auth должен стоять здесь, до express.json().
+  app.use(SENSITIVE, limitByIp(10, 15 * MINUTE));
+  app.use("/api", limitByIp(300, MINUTE));
+  // Обязательно до express.json(): Better Auth читает тело запроса сам.
+  app.all("/api/auth/*splat", limitBody, toNodeHandler(auth));
   app.use(express.json({ limit: "100kb" }));
-  app.use("/api/v1", healthRoutes(db), quranRoutes(db, audioBaseUrl), letterRoutes(db));
+
+  const onlyUser = requireUser(auth);
+  app.use(
+    "/api/v1",
+    healthRoutes(db),
+    quranRoutes(db, audioBaseUrl),
+    letterRoutes(db),
+    settingsRoutes(db, onlyUser),
+    bookmarkRoutes(db, onlyUser),
+    readingRoutes(db, onlyUser),
+    accountRoutes(auth, onlyUser),
+  );
   app.use(notFound);
   app.use(errorHandler);
   return app;

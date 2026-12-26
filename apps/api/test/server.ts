@@ -1,7 +1,11 @@
 import type { AddressInfo } from "node:net";
 import { createApp } from "../src/app";
+import { createAuth } from "../src/auth";
 import { createDb } from "../src/db/client";
+import type { Email } from "../src/email";
 import { parseEnv } from "../src/env";
+
+const WEB_URL = "http://localhost:3000";
 
 export async function startTestServer({
   databaseUrl = parseEnv(process.env).DATABASE_URL,
@@ -11,15 +15,74 @@ export async function startTestServer({
   audioBaseUrl?: string;
 } = {}) {
   const db = createDb(databaseUrl);
-  const server = createApp({ db, audioBaseUrl }).listen(0);
+  const emails: Email[] = [];
+  const auth = createAuth({
+    db,
+    secret: "test-secret-test-secret-test-secret",
+    baseUrl: WEB_URL,
+    sendEmail: async (email) => {
+      emails.push(email);
+    },
+  });
+  const server = createApp({ db, auth, audioBaseUrl }).listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   const { port } = server.address() as AddressInfo;
+  const origin = `http://localhost:${port}`;
   return {
-    url: `http://localhost:${port}/api/v1`,
+    db,
+    emails,
+    origin,
+    url: `${origin}/api/v1`,
     async stop() {
       server.closeAllConnections();
       server.close();
       await db.$client.end({ timeout: 1 });
+    },
+  };
+}
+
+export type TestServer = Awaited<ReturnType<typeof startTestServer>>;
+
+/** Посетитель со своими cookie. */
+export function createVisitor(server: TestServer) {
+  let cookies = new Map<string, string>();
+  return {
+    get cookie() {
+      return [...cookies].map(([name, value]) => `${name}=${value}`).join("; ");
+    },
+    copyCookies(cookie: string) {
+      cookies = new Map(
+        cookie.split("; ").map((c) => c.split(/=(.*)/s).slice(0, 2) as [string, string]),
+      );
+    },
+    async request(
+      method: string,
+      path: string,
+      body?: unknown,
+      headers: Record<string, string> = {},
+    ) {
+      const res = await fetch(server.origin + path, {
+        method,
+        headers: {
+          Origin: WEB_URL,
+          Cookie: this.cookie,
+          ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+          ...headers,
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      });
+      for (const line of res.headers.getSetCookie()) {
+        const [, name = "", value = ""] = line.match(/^([^=]+)=([^;]*)/) ?? [];
+        if (value === "" || /max-age=0/i.test(line)) cookies.delete(name);
+        else cookies.set(name, value);
+      }
+      return res;
+    },
+    async signUp(extra: Record<string, unknown> = {}) {
+      const email = `${crypto.randomUUID()}@example.com`;
+      const body = { name: "Test", email, password: "correct-password", ...extra };
+      const res = await this.request("POST", "/api/auth/sign-up/email", body);
+      return { email, status: res.status };
     },
   };
 }

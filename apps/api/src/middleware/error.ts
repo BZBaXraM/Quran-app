@@ -1,6 +1,6 @@
 import type { ErrorCode, ErrorResponse } from "@oxu/shared";
 import type { ErrorRequestHandler, RequestHandler } from "express";
-import { logger } from "../logger";
+import { describeError, logger } from "../logger";
 
 export class ApiError extends Error {
   constructor(
@@ -36,7 +36,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
     return;
   }
   const apiError = toApiError(err);
-  if (apiError.status >= 500) logger.error({ err }, "unhandled error");
+  if (apiError.status >= 500) logger.error({ err: describeError(err) }, "unhandled error");
   const body: ErrorResponse = {
     error: {
       code: apiError.code,
