@@ -1,6 +1,5 @@
-import type { WordTiming } from "../../../db/schema";
+import { SURAH_COUNT, type WordTiming } from "@oxu/shared";
 
-export const SURAH_COUNT = 114;
 export const AYAH_COUNT = 6236;
 
 export function assert(condition: unknown, message: string): asserts condition {

@@ -41,7 +41,7 @@ describe("API", () => {
 });
 
 test("GET /health отвечает 503, когда база недоступна", async () => {
-  const api = await startTestServer("postgres://oxu:oxu@localhost:1/oxu");
+  const api = await startTestServer({ databaseUrl: "postgres://oxu:oxu@localhost:1/oxu" });
   try {
     const res = await fetch(`${api.url}/health`);
     expect(res.status).toBe(503);

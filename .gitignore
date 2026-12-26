@@ -7,3 +7,5 @@ next-env.d.ts
 !.env.example
 uploads/
 .DS_Store
+test-results/
+playwright-report/

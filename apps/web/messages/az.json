@@ -1,6 +1,98 @@
 {
   "home": {
     "title": "Quranı ərəbcə oxumağı öyrənin",
-    "description": "Ərəb hərflərini sıfırdan, Azərbaycan dilində transkripsiyanın köməyi ilə addım-addım öyrənin."
+    "description": "Ərəb hərflərini sıfırdan, Azərbaycan dilində transkripsiyanın köməyi ilə addım-addım öyrənin.",
+    "read": "Quran oxu",
+    "alphabet": "Əlifba",
+    "about": "Haqqında və mənbələr"
+  },
+  "nav": { "label": "Əsas menyu", "quran": "Quran", "alphabet": "Əlifba" },
+  "state": {
+    "loading": "Yüklənir…",
+    "errorTitle": "Məlumat yüklənmədi",
+    "errorText": "İnternet bağlantısını yoxlayın və yenidən cəhd edin.",
+    "retry": "Yenidən cəhd et",
+    "notFoundTitle": "Səhifə tapılmadı",
+    "toQuran": "Surələrin siyahısı"
+  },
+  "surahs": {
+    "title": "Surələr",
+    "search": "Nömrə və ya ad",
+    "juz": "Cüz",
+    "allJuz": "Hamısı",
+    "empty": "Heç nə tapılmadı",
+    "found": "Tapıldı: {count}",
+    "ayahCount": "{count} ayə",
+    "meccan": "Məkkə",
+    "medinan": "Mədinə"
+  },
+  "reader": {
+    "playAyah": "{number}. ayəni dinlə",
+    "unreviewed": "Yoxlanılır",
+    "footnotes": "Qeydlər",
+    "translationBy": "Tərcümə: {name},",
+    "recitedBy": "Qiraət: {name}",
+    "surahNav": "Surələr arasında keçid",
+    "previousSurah": "Əvvəlki surə",
+    "nextSurah": "Növbəti surə"
+  },
+  "readerSettings": {
+    "title": "Görünüş",
+    "mode": "Transkripsiya",
+    "full": "Dəqiq",
+    "simple": "Sadə",
+    "visibility": "Transkripsiyanı göstər",
+    "always": "Həmişə",
+    "tap": "Toxunanda",
+    "hidden": "Gizlət",
+    "translation": "Tərcüməni göstər",
+    "size": "Ərəb şriftinin ölçüsü: {size}"
+  },
+  "player": {
+    "label": "Pleyer",
+    "ayah": "Ayə {number}",
+    "play": "Dinlə",
+    "pause": "Dayandır",
+    "previous": "Əvvəlki ayə",
+    "next": "Növbəti ayə",
+    "repeat": "Ayənin təkrarı",
+    "times": "{count} dəfə",
+    "repeatForever": "Sonsuz",
+    "rate": "Sürət",
+    "rateValue": "{rate}×",
+    "loading": "Audio yüklənir",
+    "error": "Audio yüklənmədi. Mətni oxumağa davam edə bilərsiniz."
+  },
+  "alphabet": {
+    "title": "Ərəb əlifbası",
+    "intro": "Ərəb yazısı sağdan sola oxunur. Hərfin forması sözdəki yerindən asılıdır.",
+    "empty": "Hərflər hələ yüklənməyib",
+    "isolated": "Ayrı",
+    "initial": "Əvvəldə",
+    "medial": "Ortada",
+    "final": "Sonda",
+    "sun": "Şəmsi hərf",
+    "moon": "Qəməri hərf",
+    "heavy": "Qalın",
+    "light": "İncə",
+    "doesNotJoin": "Sonrakı hərflə birləşmir",
+    "audioPending": "Audio hazırlanır"
+  },
+  "about": {
+    "title": "Haqqında",
+    "intro": "Bu tətbiq ərəb hərflərini bilməyənlərə Quranı ərəbcə oxumağı öyrədir.",
+    "sources": "Mənbələr və lisenziyalar",
+    "text": {
+      "title": "Quranın ərəbcə mətni",
+      "terms": "CC BY 3.0. Mətn dəyişdirilmədən göstərilir."
+    },
+    "translation": {
+      "title": "Azərbaycan dilinə tərcümə: Əlixan Musayev",
+      "terms": "Tərcümə dəyişdirilmədən göstərilir."
+    },
+    "audio": { "title": "Ayələrin audiosu: Mahmud Xəlil əl-Husari", "terms": "Tədris qiraəti." },
+    "timings": { "title": "Sözlərin audioda vaxtı", "terms": "CC BY 4.0." },
+    "arabicFont": { "title": "Ərəb şrifti", "terms": "SIL Open Font License 1.1." },
+    "interfaceFont": { "title": "İnterfeys şrifti", "terms": "SIL Open Font License 1.1." }
   }
 }

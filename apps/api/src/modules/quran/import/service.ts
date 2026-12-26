@@ -1,3 +1,4 @@
+import { SURAH_COUNT } from "@oxu/shared";
 import { splitAyah, toSimple, transliterateAyah } from "@oxu/translit";
 import type { Db } from "../../../db/client";
 import {
@@ -9,13 +10,13 @@ import {
   parseTanzil,
   placeOf,
   type SourceTiming,
-  SURAH_COUNT,
   toSearchText,
 } from "./parse";
 import * as repo from "./repo";
 import { readSource } from "./sources";
 
-const RECITER = { key: "husary_muallim", name: "Mahmud Xəlil əl-Husari (Muallim)" };
+export const RECITER = { key: "husary_muallim", name: "Mahmud Xəlil əl-Husari (Muallim)" };
+export const TRANSLATION_KEY = "azeri_musayev";
 const RECITER_DIR = "Husary_Muallim_128kbps";
 
 const joinWords = (
@@ -90,7 +91,7 @@ export async function importTranslation(db: Db) {
     );
     return { ayahId: i + 1, text: ayah.text, footnotes: ayah.footnotes };
   });
-  const meta = { key: "azeri_musayev", name: "Əlixan Musayev", version, sourceUrl };
+  const meta = { key: TRANSLATION_KEY, name: "Əlixan Musayev", version, sourceUrl };
   await db.transaction((tx) => repo.saveTranslation(tx, meta, rows));
   return { version, ayahs: rows.length };
 }

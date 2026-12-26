@@ -2,6 +2,10 @@ import { z } from "zod";
 
 const DEV_DATABASE_URL = "postgres://oxu:oxu@localhost:5432/oxu";
 
+// Разрешения чтеца на публичный запуск пока нет (ТЗ, раздел 15): без настройки аудио есть только
+// в разработке. Адрес everyayah.com без www не отвечает.
+const DEV_AUDIO_BASE_URL = "https://www.everyayah.com/data";
+
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
 
 const envSchema = z
@@ -31,6 +35,8 @@ const envSchema = z
   .transform((env) => ({
     ...env,
     DATABASE_URL: env.DATABASE_URL ?? DEV_DATABASE_URL,
+    AUDIO_BASE_URL:
+      env.AUDIO_BASE_URL ?? (env.NODE_ENV === "development" ? DEV_AUDIO_BASE_URL : undefined),
   }));
 
 export type Env = z.output<typeof envSchema>;

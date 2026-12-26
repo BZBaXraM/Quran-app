@@ -1,3 +1,4 @@
+import type { WordTiming } from "@oxu/shared";
 import {
   boolean,
   index,
@@ -96,9 +97,6 @@ export const reciters = pgTable("reciters", {
   name: text().notNull(),
 });
 
-/** Позиция слова (с 1), начало и конец в миллисекундах. */
-export type WordTiming = [position: number, startMs: number, endMs: number];
-
 export const ayahAudio = pgTable(
   "ayah_audio",
   {
@@ -113,3 +111,15 @@ export const ayahAudio = pgTable(
   },
   (t) => [primaryKey({ columns: [t.reciterId, t.ayahId] }), index().on(t.ayahId)],
 );
+
+export const letters = pgTable("letters", {
+  id: smallint().primaryKey(),
+  char: text().notNull(),
+  nameAz: text().notNull(),
+  translitFull: text().notNull(),
+  translitSimple: text().notNull(),
+  isSun: boolean().notNull(),
+  isHeavy: boolean().notNull(),
+  joinsLeft: boolean().notNull(),
+  hintAz: text().notNull(),
+});

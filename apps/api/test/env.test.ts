@@ -15,6 +15,11 @@ describe("parseEnv", () => {
     expect(env.DATABASE_URL).toContain("localhost:5432/oxu");
   });
 
+  test("аудио по умолчанию есть только в разработке", () => {
+    expect(parseEnv({}).AUDIO_BASE_URL).toStartWith("https://");
+    expect(parseEnv({ ...production, AUDIO_BASE_URL: "" }).AUDIO_BASE_URL).toBeUndefined();
+  });
+
   test("пустая строка считается незаданной", () => {
     expect(parseEnv({ BETTER_AUTH_SECRET: "", SMTP_URL: "" }).SMTP_URL).toBeUndefined();
   });

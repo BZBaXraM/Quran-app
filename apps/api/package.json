@@ -8,7 +8,8 @@
     "test": "bun test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "bun --env-file=../../.env scripts/migrate.ts",
-    "data:import": "bun --env-file=../../.env scripts/import-quran.ts && bun --env-file=../../.env scripts/import-translation.ts && bun --env-file=../../.env scripts/import-timings.ts && bun --env-file=../../.env scripts/build-translit.ts"
+    "data:import": "bun --env-file=../../.env scripts/import-quran.ts && bun --env-file=../../.env scripts/import-translation.ts && bun --env-file=../../.env scripts/import-timings.ts && bun --env-file=../../.env scripts/build-translit.ts",
+    "db:seed": "bun --env-file=../../.env scripts/seed-letters.ts"
   },
   "dependencies": {
     "@oxu/shared": "workspace:*",

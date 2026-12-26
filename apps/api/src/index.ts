@@ -6,7 +6,7 @@ import { logger } from "./logger";
 const env = parseEnv(process.env);
 const db = createDb(env.DATABASE_URL);
 
-const server = createApp({ db }).listen(env.API_PORT, (err) => {
+const server = createApp({ db, audioBaseUrl: env.AUDIO_BASE_URL }).listen(env.API_PORT, (err) => {
   if (err) {
     logger.fatal({ err }, "failed to start");
     process.exit(1);
