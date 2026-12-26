@@ -1,0 +1,47 @@
+import { describe, expect, test } from "bun:test";
+import { parseEnv } from "../src/env";
+
+const production = {
+  NODE_ENV: "production",
+  DATABASE_URL: "postgres://u:p@db:5432/oxu",
+  BETTER_AUTH_SECRET: "x".repeat(32),
+  REVALIDATE_SECRET: "y".repeat(16),
+};
+
+describe("parseEnv", () => {
+  test("в разработке работает без .env", () => {
+    const env = parseEnv({});
+    expect(env.API_PORT).toBe(4000);
+    expect(env.DATABASE_URL).toContain("localhost:5432/oxu");
+  });
+
+  test("пустая строка считается незаданной", () => {
+    expect(parseEnv({ BETTER_AUTH_SECRET: "", SMTP_URL: "" }).SMTP_URL).toBeUndefined();
+  });
+
+  test("принимает полный набор для продакшена", () => {
+    expect(parseEnv(production).NODE_ENV).toBe("production");
+  });
+
+  test.each(["DATABASE_URL", "BETTER_AUTH_SECRET", "REVALIDATE_SECRET"])(
+    "в продакшене требует %s",
+    (key) => {
+      expect(() => parseEnv({ ...production, [key]: "" })).toThrow(key);
+    },
+  );
+
+  test("называет неверную переменную, но не печатает её значение", () => {
+    let message = "";
+    try {
+      parseEnv({ DATABASE_URL: "mysql://root:hunter2@localhost/oxu" });
+    } catch (err) {
+      message = String(err);
+    }
+    expect(message).toContain("DATABASE_URL");
+    expect(message).not.toContain("hunter2");
+  });
+
+  test("отклоняет неверный порт", () => {
+    expect(() => parseEnv({ API_PORT: "abc" })).toThrow("API_PORT");
+  });
+});

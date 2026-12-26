@@ -1,0 +1,47 @@
+import { z } from "zod";
+
+const DEV_DATABASE_URL = "postgres://oxu:oxu@localhost:5432/oxu";
+
+const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
+
+const envSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    DATABASE_URL: postgresUrl.optional(),
+    BETTER_AUTH_SECRET: z.string().min(32).optional(),
+    BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
+    API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
+    AUDIO_BASE_URL: z.url().optional(),
+    REVALIDATE_SECRET: z.string().min(16).optional(),
+    UPLOAD_DIR: z.string().default("./uploads"),
+    SMTP_URL: z.url().optional(),
+  })
+  .superRefine((env, ctx) => {
+    if (env.NODE_ENV !== "production") return;
+    for (const key of ["DATABASE_URL", "BETTER_AUTH_SECRET", "REVALIDATE_SECRET"] as const) {
+      if (!env[key]) {
+        ctx.addIssue({
+          code: "custom",
+          path: [key],
+          message: "обязательна в продакшене",
+        });
+      }
+    }
+  })
+  .transform((env) => ({
+    ...env,
+    DATABASE_URL: env.DATABASE_URL ?? DEV_DATABASE_URL,
+  }));
+
+export type Env = z.output<typeof envSchema>;
+
+/** Пустая строка в .env означает «не задано». Значения переменных в текст ошибки не попадают. */
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const filled = Object.fromEntries(Object.entries(source).filter(([, value]) => value !== ""));
+  const result = envSchema.safeParse(filled);
+  if (!result.success) {
+    const lines = result.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`);
+    throw new Error(`Неверные переменные окружения:\n${lines.join("\n")}`);
+  }
+  return result.data;
+}
