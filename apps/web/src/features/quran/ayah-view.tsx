@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { Translit } from "@/components/translit";
 
 /**
- * Серверный компонент. Нажатия ловит Reader по атрибутам data-word и data-play:
+ * Серверный компонент. Нажатия ловит Reader по атрибутам data-word, data-play и data-tafsir:
  * так в суре 2 нет шести тысяч клиентских компонентов.
  */
 export function AyahView({ surahId, ayah }: { surahId: number; ayah: Ayah }) {
@@ -76,6 +76,15 @@ export function AyahView({ surahId, ayah }: { surahId: number; ayah: Ayah }) {
           )}
         </div>
       )}
+      <details data-tafsir={ayah.id} className="mt-2">
+        <summary
+          aria-label={t("tafsirOf", { number })}
+          className="inline-flex min-h-11 cursor-pointer items-center text-accent underline"
+        >
+          {t("tafsir")}
+        </summary>
+        <div />
+      </details>
     </li>
   );
 }

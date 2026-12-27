@@ -1,3 +1,4 @@
+import { Database } from "bun:sqlite";
 import { SURAH_COUNT, type WordTiming } from "@oxu/shared";
 
 export const AYAH_COUNT = 6236;
@@ -106,6 +107,30 @@ export function parseQuranEnc(xml: string): SourceTranslation {
     `QuranEnc: переведено ${ayahs.length} аятов из ${AYAH_COUNT}`,
   );
   return { version, sourceUrl, ayahs };
+}
+
+/** XML для тафсира QuranEnc не выпускает, только SQLite. */
+export function parseTafsir(file: Buffer): { surah: number; number: number; text: string }[] {
+  const db = Database.deserialize(file, true);
+  try {
+    const rows = db
+      .query<{ sura: number; aya: number; translation: string | null; footnotes: string }, []>(
+        "select sura, aya, translation, footnotes from translations order by id",
+      )
+      .all();
+    assert(rows.length === AYAH_COUNT, `Тафсир: ${rows.length} аятов из ${AYAH_COUNT}`);
+    return rows.map(({ sura, aya, translation, footnotes }) => {
+      assert(
+        translation !== null && translation.trim() !== "",
+        `Тафсир: нет текста ${sura}:${aya}`,
+      );
+      // В версии 1.0.0 сносок нет, и экран их не показывает. Молча терять их нельзя.
+      assert(!footnotes, `Тафсир: появились сноски ${sura}:${aya}`);
+      return { surah: sura, number: aya, text: translation };
+    });
+  } finally {
+    db.close();
+  }
 }
 
 type Segment = [firstWord: number, afterLastWord: number, startMs: number, endMs: number];

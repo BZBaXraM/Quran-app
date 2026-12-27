@@ -10,6 +10,7 @@ const SOURCES = {
     "https://tanzil.net/download: тип Uthmani, формат XML, отметить pause marks, sajdah signs, rub-el-hizb signs, superscript alefs и tatweel; остальное снять",
   "quran-data.xml": "https://tanzil.net/res/text/metadata/quran-data.xml",
   "azeri_musayev.xml": "https://quranenc.com/en/browse/azeri_musayev, кнопка XML",
+  "azeri_mokhtasar.sqlite": "https://quranenc.com/downloads/sqlite/azeri_mokhtasar.sqlite",
   "sura-names-az.json": "https://quranenc.com/api/v1/translations/sowar_names?iso_code=az",
   "quran-align/Husary_Muallim_128kbps.json":
     "https://github.com/cpfair/quran-align/releases, архив release-2016-11-24",
@@ -18,7 +19,7 @@ const SOURCES = {
 export type SourceName = keyof typeof SOURCES;
 
 /** Читает исходник и сверяет его SHA-256 с data/raw/checksums.json. */
-export async function readSource(name: SourceName, dir: URL = RAW_DIR): Promise<string> {
+export async function readSourceBytes(name: SourceName, dir: URL = RAW_DIR): Promise<Buffer> {
   const file = new URL(name, dir);
   if (!existsSync(file)) {
     throw new Error(`Нет файла data/raw/${name}\nСкачайте его: ${SOURCES[name]}`);
@@ -28,5 +29,9 @@ export async function readSource(name: SourceName, dir: URL = RAW_DIR): Promise<
   if (createHash("sha256").update(content).digest("hex") !== checksums[name]) {
     throw new Error(`data/raw/${name}: SHA-256 не совпадает с checksums.json`);
   }
-  return content.toString("utf8");
+  return content;
+}
+
+export async function readSource(name: SourceName, dir?: URL): Promise<string> {
+  return (await readSourceBytes(name, dir)).toString("utf8");
 }

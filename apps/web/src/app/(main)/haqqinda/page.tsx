@@ -10,6 +10,12 @@ const SOURCES = [
     version: "v1.0.4",
     href: "https://quranenc.com/en/browse/azeri_musayev",
   },
+  {
+    key: "tafsir",
+    name: "QuranEnc.com",
+    version: "v1.0.0",
+    href: "https://quranenc.com/az/browse/azeri_mokhtasar",
+  },
   { key: "audio", name: "EveryAyah", version: "Husary Muallim", href: "https://everyayah.com" },
   {
     key: "timings",

@@ -7,16 +7,24 @@ import {
   checkTiming,
   parseMetadata,
   parseQuranEnc,
+  parseTafsir,
   parseTanzil,
   placeOf,
   type SourceTiming,
   toSearchText,
 } from "./parse";
 import * as repo from "./repo";
-import { readSource } from "./sources";
+import { readSource, readSourceBytes } from "./sources";
 
 export const RECITER = { key: "husary_muallim", name: "Mahmud Xəlil əl-Husari (Muallim)" };
 export const TRANSLATION_KEY = "azeri_musayev";
+/** Версии внутри файла нет, она указана на странице тафсира. Менять вместе с файлом. */
+export const TAFSIR = {
+  key: "azeri_mokhtasar",
+  name: "Tafsir Center for Quranic Studies",
+  version: "v1.0.0",
+  sourceUrl: "https://quranenc.com/az/browse/azeri_mokhtasar",
+};
 const RECITER_DIR = "Husary_Muallim_128kbps";
 
 const joinWords = (
@@ -80,20 +88,32 @@ export async function importQuran(db: Db) {
   return { surahs: surahRows.length, ayahs: ayahRows.length, words: wordRows.length };
 }
 
-export async function importTranslation(db: Db) {
-  const { version, sourceUrl, ayahs } = parseQuranEnc(await readSource("azeri_musayev.xml"));
+/** Добавляет сквозной номер аята. Порядок аятов обязан совпадать с Tanzil. */
+async function withAyahIds<T extends { surah: number; number: number }>(ayahs: T[]) {
   const source = parseTanzil(await readSource("quran-uthmani.xml"));
-  const rows = ayahs.map((ayah, i) => {
+  return ayahs.map(({ surah, number, ...rest }, i) => {
     const original = source[i];
     assert(
-      original?.surah === ayah.surah && original.number === ayah.number,
-      `QuranEnc: порядок аятов нарушен на ${ayah.surah}:${ayah.number}`,
+      original?.surah === surah && original.number === number,
+      `QuranEnc: порядок аятов нарушен на ${surah}:${number}`,
     );
-    return { ayahId: i + 1, text: ayah.text, footnotes: ayah.footnotes };
+    return { ayahId: i + 1, ...rest };
   });
+}
+
+export async function importTranslation(db: Db) {
+  const { version, sourceUrl, ayahs } = parseQuranEnc(await readSource("azeri_musayev.xml"));
+  const rows = await withAyahIds(ayahs);
   const meta = { key: TRANSLATION_KEY, name: "Əlixan Musayev", version, sourceUrl };
   await db.transaction((tx) => repo.saveTranslation(tx, meta, rows));
   return { version, ayahs: rows.length };
+}
+
+/** Тафсир хранится как ещё один перевод: у него такие же ключ, версия и источник. */
+export async function importTafsir(db: Db) {
+  const rows = await withAyahIds(parseTafsir(await readSourceBytes("azeri_mokhtasar.sqlite")));
+  await db.transaction((tx) => repo.saveTranslation(tx, TAFSIR, rows));
+  return { version: TAFSIR.version, ayahs: rows.length };
 }
 
 export type TimingProblem = { ref: string; problem: string };

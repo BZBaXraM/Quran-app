@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 bun run db:up         # PostgreSQL в Docker, базы oxu и oxu_test
 bun run db:migrate
-bun run data:import   # Коран, перевод, тайминги, транскрипция; повторный запуск безопасен
+bun run data:import   # Коран, перевод, тафсир, тайминги, транскрипция; повторный запуск безопасен
 bun run db:seed       # буквы и уроки; нужен data:import
 bun run dev           # api (4000) и web (3000) вместе
 bun run check         # biome + tsc + тесты; нужна запущенная база

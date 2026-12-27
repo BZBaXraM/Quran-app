@@ -5,6 +5,7 @@ import { type CSSProperties, type MouseEvent, type ReactNode, useEffect, useRef 
 import { ReaderFields } from "@/features/settings/fields";
 import { useSettings } from "@/features/settings/use-settings";
 import { PlayerBar } from "./player-bar";
+import { useTafsir } from "./tafsir";
 import { useBookmarkButtons } from "./use-bookmarks";
 import { type Track, usePlayer } from "./use-player";
 import { useReadingPosition } from "./use-reading-position";
@@ -19,6 +20,7 @@ export function Reader({ tracks, firstAyahId, children }: Props) {
   const player = usePlayer(tracks, root);
   const { start } = player;
   const bookmarks = useBookmarkButtons(root);
+  const tafsir = useTafsir(root);
   useReadingPosition(root, firstAyahId);
 
   const onClick = (event: MouseEvent) => {
@@ -26,6 +28,11 @@ export function Reader({ tracks, firstAyahId, children }: Props) {
     const bookmark = event.target.closest("[data-bookmark]");
     if (bookmark) {
       bookmarks.toggle(Number(bookmark.getAttribute("data-bookmark")));
+      return;
+    }
+    const details = event.target.closest("summary")?.closest<HTMLElement>("[data-tafsir]");
+    if (details) {
+      tafsir.open(details);
       return;
     }
     const play = event.target.closest("[data-play]");
@@ -93,6 +100,7 @@ export function Reader({ tracks, firstAyahId, children }: Props) {
         {bookmarks.error}
       </p>
       {children}
+      {tafsir.panels}
       {tracks.length > 0 && (
         <>
           <audio {...player.audioProps} />

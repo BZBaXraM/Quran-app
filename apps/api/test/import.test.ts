@@ -1,3 +1,4 @@
+import { Database } from "bun:sqlite";
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -8,20 +9,27 @@ import { createDb } from "../src/db/client";
 import { runMigrations } from "../src/db/migrate";
 import { ayahAudio, ayahs, surahs, translitOverrides, words } from "../src/db/schema";
 import { parseEnv } from "../src/env";
-import { checkTiming, parseTanzil, toSearchText } from "../src/modules/quran/import/parse";
+import {
+  checkTiming,
+  parseTafsir,
+  parseTanzil,
+  toSearchText,
+} from "../src/modules/quran/import/parse";
 import {
   buildTranslit,
   importQuran,
+  importTafsir,
   importTimings,
   importTranslation,
 } from "../src/modules/quran/import/service";
-import { readSource } from "../src/modules/quran/import/sources";
+import { readSource, readSourceBytes } from "../src/modules/quran/import/sources";
 
 const db = createDb(parseEnv(process.env).DATABASE_URL);
 
 async function importAll() {
   await importQuran(db);
   await importTranslation(db);
+  await importTafsir(db);
   const timings = await importTimings(db);
   await buildTranslit(db);
   return timings;
@@ -60,11 +68,12 @@ describe("импорт", () => {
   }, 30_000);
   afterAll(() => db.$client.end({ timeout: 5 }));
 
-  test("в базе 114 сур, 6236 аятов, и у каждого аята есть перевод", async () => {
+  test("в базе 114 сур, 6236 аятов, и у каждого аята есть перевод и тафсир", async () => {
     expect(await snapshot()).toMatchObject({
       surahs: { rows: 114 },
       ayahs: { rows: 6236 },
-      ayah_translations: { rows: 6236 },
+      translations: { rows: 2 },
+      ayah_translations: { rows: 2 * 6236 },
       ayah_audio: { rows: 6236 },
     });
   });
@@ -158,6 +167,20 @@ describe("проверки исходников", () => {
   test("неполный текст отклоняется", async () => {
     const xml = await readSource("quran-uthmani.xml");
     expect(() => parseTanzil(xml.replace(/<aya index="7"[^>]*>/, ""))).toThrow("6236");
+  });
+
+  test("тафсир: пропавший аят и новые сноски останавливают импорт", async () => {
+    const file = await readSourceBytes("azeri_mokhtasar.sqlite");
+    const edited = (query: string) => {
+      const copy = Database.deserialize(file);
+      copy.run(query);
+      return copy.serialize();
+    };
+    expect(parseTafsir(file)).toHaveLength(6236);
+    expect(() => parseTafsir(edited("delete from translations where id = 7"))).toThrow("6235");
+    expect(() =>
+      parseTafsir(edited("update translations set footnotes = 'x' where id = 7")),
+    ).toThrow("1:7");
   });
 
   test("копия для поиска не содержит огласовок", async () => {

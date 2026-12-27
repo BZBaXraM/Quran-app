@@ -72,6 +72,20 @@ export function listAyahs(
     .orderBy(asc(ayahs.id));
 }
 
+export async function findAyahText(db: Db, ayahId: number, translationKey: string) {
+  const [row] = await db
+    .select({
+      text: ayahTranslations.text,
+      name: translations.name,
+      version: translations.version,
+      sourceUrl: translations.sourceUrl,
+    })
+    .from(ayahTranslations)
+    .innerJoin(translations, eq(translations.id, ayahTranslations.translationId))
+    .where(and(eq(ayahTranslations.ayahId, ayahId), eq(translations.key, translationKey)));
+  return row;
+}
+
 export function listSurahWords(db: Db, surahId: number) {
   return db
     .select({

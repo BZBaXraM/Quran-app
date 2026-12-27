@@ -148,6 +148,36 @@ test("режимы транскрипции сохраняются", async ({ pa
   await expect(page.locator("#ayah-1 .translation")).toBeHidden();
 });
 
+test("тафсир загружается при открытии и показан с источником", async ({ page }) => {
+  let requests = 0;
+  page.on("request", (request) => {
+    if (request.url().includes("/tafsir")) requests++;
+  });
+  await page.goto("/quran/1");
+  const button = page.locator("#ayah-2 summary", { hasText: "Təfsir" });
+  const source = page.locator("#ayah-2").getByRole("link", { name: "QuranEnc.com v1.0.0" });
+  await expect(button).toBeVisible();
+  expect(requests).toBe(0);
+  await page.route("**/tafsir", (route) => route.abort());
+  await button.click();
+  // Запрос повторяется дважды, прежде чем показать ошибку.
+  const retry = page.locator("#ayah-2").getByRole("button", { name: "Yenidən cəhd et" });
+  await expect(retry).toBeVisible({ timeout: 10_000 });
+  await page.unroute("**/tafsir");
+  await retry.click();
+  await expect(source).toBeVisible();
+  const loaded = requests;
+  await button.click();
+  await expect(source).toBeHidden();
+  await button.click();
+  await expect(source).toBeVisible();
+  expect(requests).toBe(loaded);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+});
+
 test("басмала: у суры 1 это аят 1, у суры 9 её нет, у остальных отдельной строкой", async ({
   page,
 }) => {

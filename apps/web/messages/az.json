@@ -41,6 +41,9 @@
     "playAyah": "{number}. ayəni dinlə",
     "unreviewed": "Yoxlanılır",
     "footnotes": "Qeydlər",
+    "tafsir": "Təfsir",
+    "tafsirOf": "Təfsir, {number}. ayə",
+    "tafsirBy": "Mənbə: {name},",
     "translationBy": "Tərcümə: {name},",
     "recitedBy": "Qiraət: {name}",
     "surahNav": "Surələr arasında keçid",
@@ -108,6 +111,10 @@
     "translation": {
       "title": "Azərbaycan dilinə tərcümə: Əlixan Musayev",
       "terms": "Tərcümə dəyişdirilmədən göstərilir."
+    },
+    "tafsir": {
+      "title": "Qısa təfsir (əl-Muxtəsər): Tafsir Center for Quranic Studies",
+      "terms": "Mətn dəyişdirilmədən göstərilir."
     },
     "audio": {
       "title": "Ayələrin audiosu: Mahmud Xəlil əl-Husari",

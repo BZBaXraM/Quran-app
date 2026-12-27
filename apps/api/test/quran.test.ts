@@ -4,17 +4,21 @@ import {
   letterListResponseSchema,
   surahListResponseSchema,
   surahResponseSchema,
+  tafsirResponseSchema,
 } from "@oxu/shared";
 import { createDb } from "../src/db/client";
 import { runMigrations } from "../src/db/migrate";
 import { parseEnv } from "../src/env";
 import { seedLetters } from "../src/modules/letters/service";
+import { parseTafsir } from "../src/modules/quran/import/parse";
 import {
   buildTranslit,
   importQuran,
+  importTafsir,
   importTimings,
   importTranslation,
 } from "../src/modules/quran/import/service";
+import { readSourceBytes } from "../src/modules/quran/import/sources";
 import { startTestServer, type TestServer } from "./server";
 
 describe("чтение", () => {
@@ -25,6 +29,7 @@ describe("чтение", () => {
     await runMigrations(db);
     await importQuran(db);
     await importTranslation(db);
+    await importTafsir(db);
     await importTimings(db);
     await buildTranslit(db);
     await seedLetters(db);
@@ -74,15 +79,37 @@ describe("чтение", () => {
   });
 
   test.each([
-    ["115", 404, "NOT_FOUND"],
-    ["abc", 400, "VALIDATION"],
-    ["0", 400, "VALIDATION"],
-    ["99999999", 404, "NOT_FOUND"],
-  ])("GET /surahs/%s даёт %i", async (id, status, code) => {
-    const res = await fetch(`${api.url}/surahs/${id}`);
+    ["surahs/115", 404, "NOT_FOUND"],
+    ["surahs/abc", 400, "VALIDATION"],
+    ["surahs/0", 400, "VALIDATION"],
+    ["surahs/99999999", 404, "NOT_FOUND"],
+    ["ayahs/6237/tafsir", 404, "NOT_FOUND"],
+    ["ayahs/99999999999/tafsir", 404, "NOT_FOUND"],
+    ["ayahs/abc/tafsir", 400, "VALIDATION"],
+  ])("GET /%s даёт %i", async (path, status, code) => {
+    const res = await fetch(`${api.url}/${path}`);
     expect(res.status).toBe(status);
     expect(errorResponseSchema.parse(await res.json()).error.code as string).toBe(code);
     expect(res.headers.get("cache-control")).toBeNull();
+  });
+
+  test("GET /ayahs/:id/tafsir: текст аята как в исходнике, с источником и версией", async () => {
+    const file = parseTafsir(await readSourceBytes("azeri_mokhtasar.sqlite"));
+    for (const id of [1, 262, 6236]) {
+      const res = await fetch(`${api.url}/ayahs/${id}/tafsir`);
+      const { text, source } = tafsirResponseSchema.parse(await res.json());
+      expect(text).toBe(file[id - 1]?.text ?? "");
+      expect(source).toMatchObject({
+        name: "Tafsir Center for Quranic Studies",
+        version: "v1.0.0",
+      });
+    }
+  });
+
+  test("тафсир не подменяет перевод суры", async () => {
+    const { ayahs, translation } = await getSurah(api, 1);
+    expect(ayahs).toHaveLength(7);
+    expect(translation?.name).toBe("Əlixan Musayev");
   });
 
   test("GET /letters: 29 букв", async () => {
@@ -90,12 +117,15 @@ describe("чтение", () => {
     expect(letterListResponseSchema.parse(await res.json()).letters).toHaveLength(29);
   });
 
-  test.each(["/surahs", "/surahs/1", "/letters"])("%s кешируется и отвечает 304", async (path) => {
-    const res = await fetch(api.url + path);
-    expect(res.headers.get("cache-control")).toBe("public, max-age=3600");
-    const etag = res.headers.get("etag") ?? "";
-    expect(etag).not.toBe("");
-    const again = await fetch(api.url + path, { headers: { "If-None-Match": etag } });
-    expect(again.status).toBe(304);
-  });
+  test.each(["/surahs", "/surahs/1", "/ayahs/1/tafsir", "/letters"])(
+    "%s кешируется и отвечает 304",
+    async (path) => {
+      const res = await fetch(api.url + path);
+      expect(res.headers.get("cache-control")).toBe("public, max-age=3600");
+      const etag = res.headers.get("etag") ?? "";
+      expect(etag).not.toBe("");
+      const again = await fetch(api.url + path, { headers: { "If-None-Match": etag } });
+      expect(again.status).toBe(304);
+    },
+  );
 });

@@ -1,8 +1,13 @@
-import { SURAH_COUNT, type SurahListItem, type SurahResponse } from "@oxu/shared";
+import {
+  SURAH_COUNT,
+  type SurahListItem,
+  type SurahResponse,
+  type TafsirResponse,
+} from "@oxu/shared";
 import type { Db } from "../../db/client";
 import { ApiError } from "../../middleware/error";
 import { AYAH_COUNT } from "./import/parse";
-import { RECITER, TRANSLATION_KEY } from "./import/service";
+import { RECITER, TAFSIR, TRANSLATION_KEY } from "./import/service";
 import * as repo from "./repo";
 
 export async function getSurahs(db: Db): Promise<{ surahs: SurahListItem[] }> {
@@ -49,6 +54,14 @@ export async function getSurah(
       : null,
     reciter: reciter && audioBase ? { name: reciter.name } : null,
   };
+}
+
+export async function getTafsir(db: Db, ayahId: number): Promise<TafsirResponse> {
+  assertAyahExists(ayahId);
+  const row = await repo.findAyahText(db, ayahId, TAFSIR.key);
+  if (!row) throw new ApiError(404, "NOT_FOUND", "Tafsir not found");
+  const { text, ...source } = row;
+  return { text, source };
 }
 
 /** Номера аятов сквозные, от 1 до 6236. */

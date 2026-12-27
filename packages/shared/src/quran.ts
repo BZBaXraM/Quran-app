@@ -56,3 +56,10 @@ export const surahResponseSchema = z.object({
   reciter: z.object({ name: z.string() }).nullable(),
 });
 export type SurahResponse = z.infer<typeof surahResponseSchema>;
+
+/** Источник приходит вместе с текстом: по условиям QuranEnc показывать их можно только рядом. */
+export const tafsirResponseSchema = z.object({
+  text: z.string(),
+  source: z.object({ name: z.string(), version: z.string(), sourceUrl: z.string() }),
+});
+export type TafsirResponse = z.infer<typeof tafsirResponseSchema>;
