@@ -84,7 +84,7 @@ docker compose -f docker-compose.prod.yml exec backup sh /backup.sh restore 2026
 |---|---|---|
 | Арабский текст, версия 1.1, и метаданные | [Tanzil](https://tanzil.net) | CC BY 3.0, текст не менять |
 | Перевод на азербайджанский, Əlixan Musayev, версия 1.0.4, и названия сур | [QuranEnc.com](https://quranenc.com/en/browse/azeri_musayev) | Не менять, указывать источник и версию |
-| Тафсир «Аль-Мухтасар» на азербайджанском, Tafsir Center for Quranic Studies, версия 1.0.0 | [QuranEnc.com](https://quranenc.com/az/browse/azeri_mokhtasar) | Не менять, указывать центр, источник и версию |
+| Тафсир «Аль-Мухтасар» на азербайджанском, Tafsir Center for Quranic Studies, версия 1.0.0 | [QuranEnc.com](https://quranenc.com/az/browse/azeri_mokhtasar) | Не менять, кроме трёх аятов с опечатками (разрешено, см. `docs/decisions.md`), указывать центр, источник и версию |
 | Тайминги слов, выпуск 2016-11-24 | [cpfair/quran-align](https://github.com/cpfair/quran-align) | CC BY 4.0 |
 | Аудио аятов, Хусари (Muallim) | [EveryAyah](https://everyayah.com) | Только для разработки: перед публичным запуском нужно разрешение |
 | Шрифты Amiri Quran и Noto Sans | [Amiri](https://github.com/aliftype/amiri), [Noto](https://fonts.google.com/noto) | SIL OFL 1.1, тексты лицензий рядом со шрифтами |

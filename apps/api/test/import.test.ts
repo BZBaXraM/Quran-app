@@ -23,6 +23,7 @@ import {
   importTranslation,
 } from "../src/modules/quran/import/service";
 import { readSource, readSourceBytes } from "../src/modules/quran/import/sources";
+import { fixTafsir } from "../src/modules/quran/import/tafsir-fixes";
 
 const db = createDb(parseEnv(process.env).DATABASE_URL);
 
@@ -181,6 +182,19 @@ describe("проверки исходников", () => {
     expect(() =>
       parseTafsir(edited("update translations set footnotes = 'x' where id = 7")),
     ).toThrow("1:7");
+  });
+
+  test("тафсир: исправлены только разрешённые опечатки", async () => {
+    const source = parseTafsir(await readSourceBytes("azeri_mokhtasar.sqlite"));
+    const fixed = fixTafsir(source);
+    const changed = fixed.filter((ayah, i) => ayah.text !== source[i]?.text);
+    expect(changed.map((a) => `${a.surah}:${a.number}`)).toEqual(["2:63", "4:163", "6:47"]);
+    expect(changed[0]?.text).toContain("çəkindirmək");
+    expect(changed[0]?.text).toContain("Uca Allahın");
+    expect(changed[1]?.text).toStartWith("Ey Peyğəmbər!");
+    expect(changed[2]?.text).toStartWith("Ey Peyğəmbər!");
+    // Так будет, когда QuranEnc выпустит исправленный текст.
+    expect(() => fixTafsir(fixed)).toThrow("уберите правку");
   });
 
   test("копия для поиска не содержит огласовок", async () => {

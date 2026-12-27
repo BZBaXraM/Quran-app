@@ -15,6 +15,7 @@ import {
 } from "./parse";
 import * as repo from "./repo";
 import { readSource, readSourceBytes } from "./sources";
+import { fixTafsir } from "./tafsir-fixes";
 
 export const RECITER = { key: "husary_muallim", name: "Mahmud Xəlil əl-Husari (Muallim)" };
 export const TRANSLATION_KEY = "azeri_musayev";
@@ -111,7 +112,8 @@ export async function importTranslation(db: Db) {
 
 /** Тафсир хранится как ещё один перевод: у него такие же ключ, версия и источник. */
 export async function importTafsir(db: Db) {
-  const rows = await withAyahIds(parseTafsir(await readSourceBytes("azeri_mokhtasar.sqlite")));
+  const source = parseTafsir(await readSourceBytes("azeri_mokhtasar.sqlite"));
+  const rows = await withAyahIds(fixTafsir(source));
   await db.transaction((tx) => repo.saveTranslation(tx, TAFSIR, rows));
   return { version: TAFSIR.version, ayahs: rows.length };
 }
